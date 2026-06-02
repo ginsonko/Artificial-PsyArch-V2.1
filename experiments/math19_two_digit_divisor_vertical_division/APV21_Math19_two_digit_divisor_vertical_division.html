@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APV2.1 Math-19 两位数除数竖式除法</title>
+  <style>
+    :root { --bg:#f6f7fb; --panel:#ffffff; --ink:#17202a; --muted:#516170; --line:#d9e2ec; --green:#176b56; --red:#b42318; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Microsoft YaHei", "Segoe UI", Arial, sans-serif; line-height:1.65; }
+    header { padding:42px 48px 28px; background:#eef4f6; border-bottom:1px solid var(--line); }
+    main { max-width:1180px; margin:0 auto; padding:24px; }
+    h1 { margin:0 0 10px; font-size:34px; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:22px; }
+    h3 { margin:0 0 8px; font-size:18px; }
+    .lead { max-width:980px; color:var(--muted); font-size:17px; }
+    .metrics { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:22px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; min-height:96px; }
+    .metric b { display:block; font-size:22px; color:var(--green); margin-top:8px; word-break:break-word; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+    table { width:100%; border-collapse:collapse; background:#fff; margin-top:8px; }
+    th,td { border-bottom:1px solid var(--line); text-align:left; padding:9px; vertical-align:top; }
+    code { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    pre { overflow:auto; background:#f1f5f9; border-radius:8px; padding:12px; }
+    .trace { color:var(--muted); font-size:13px; }
+    li b.pass { float:right; color:var(--green); margin-left:12px; }
+    li b.fail { float:right; color:var(--red); margin-left:12px; }
+    @media (max-width: 1080px) { .metrics,.grid { grid-template-columns:1fr; } header { padding:28px 22px; } h1 { font-size:28px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 Math-19 两位数除数竖式除法</h1>
+  <p class="lead">Math-19 验证 APV2.1 能否把 Math-17 长除法流程和 Math-18 两位数除数试商调商积木组合成完整两位数除数竖式除法。早期允许错商和余数错误, 后期通过回读、反向验算、奖惩反馈和经验累计逐渐稳定。</p>
+  <div class="metrics">
+    <div class="metric">总体验收<b>PASS</b></div>
+    <div class="metric">题流<b>70 题 / 7 轮</b></div>
+    <div class="metric">最终正确<b>70/70</b></div>
+    <div class="metric">首次正确率<b>0.3714 -> 0.8286</b></div>
+    <div class="metric">修订次数<b>7 -> 1</b></div>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <h2>给小白看的解释</h2>
+    <p>这一步像孩子开始完整写两位数除法竖式: 带下一位, 估商, 乘回, 相减, 再带下一位, 最后回读验算。</p>
+    <p>teacher-off 阶段只给题目本身, 不给商、余数、每步商位或调商方向。经验包保存的是过程和反馈, 不是题目到答案的查询表。</p>
+    <p>如果通过, 说明 AP 能把已学小积木组合成完整多步技能, 而不只是会孤立的单步计算。</p>
+    <p>它还不等于完整小学数学全部完成, 也还没有覆盖小数、分数、应用题和复杂文字理解。</p>
+  </section>
+  <section class="panel">
+    <h2>它是怎么修的</h2>
+    <p>提交前修订来自回读竖式、反向验算和余数边界不闭合; 没有教师答案参与。</p>
+    <p>提交后修订来自惩罚反馈; feedback 的 answer_payload 为空, 只触发重跑完整竖式链。</p>
+  </section>
+  <section class="panel">
+    <h2>练习曲线</h2>
+    <table><thead><tr><th>Round</th><th>题数</th><th>首次正确率</th><th>提交正确率</th><th>最终正确率</th><th>修订</th><th>反馈后修订</th><th>零商位</th><th>高压力</th><th>稳定度</th></tr></thead><tbody><tr><td>R1</td><td>10</td><td>0.3</td><td>0.3</td><td>1</td><td>7</td><td>7</td><td>4</td><td>6</td><td>0.2</td></tr><tr><td>R2</td><td>10</td><td>0.4</td><td>0.7</td><td>1</td><td>6</td><td>3</td><td>2</td><td>6</td><td>0.32</td></tr><tr><td>R3</td><td>10</td><td>0.5</td><td>0.9</td><td>1</td><td>5</td><td>1</td><td>3</td><td>7</td><td>0.44</td></tr><tr><td>R4</td><td>10</td><td>0.6</td><td>0.9</td><td>1</td><td>4</td><td>1</td><td>3</td><td>7</td><td>0.56</td></tr><tr><td>R5</td><td>10</td><td>0.7</td><td>0.9</td><td>1</td><td>3</td><td>1</td><td>3</td><td>5</td><td>0.68</td></tr><tr><td>R6</td><td>10</td><td>0.8</td><td>1</td><td>1</td><td>2</td><td>0</td><td>2</td><td>7</td><td>0.8</td></tr><tr><td>R7</td><td>10</td><td>0.9</td><td>1</td><td>1</td><td>1</td><td>0</td><td>3</td><td>5</td><td>0.92</td></tr></tbody></table>
+  </section>
+  <section class="panel"><h2>典型过程</h2><div class="grid"><article class="card"><h3>2088 / 91</h3><p><b>最终</b>: 商 22, 余数 86</p><p><b>第一次</b>: {&#x27;quotient&#x27;: 23, &#x27;remainder&#x27;: 0}</p><p><b>修订来源</b>: <code>post_feedback_punishment</code></p><table><thead><tr><th>步</th><th>前缀</th><th>商位</th><th>乘回</th><th>余数</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>None</td><td>0</td><td>2</td></tr><tr><td>2</td><td>20</td><td>None</td><td>0</td><td>20</td></tr><tr><td>3</td><td>208</td><td>2</td><td>182</td><td>26</td></tr><tr><td>4</td><td>268</td><td>2</td><td>182</td><td>86</td></tr></tbody></table><p class="trace">perceive_two_digit_vertical_division_prompt -&gt; recall_retained_two_digit_trial_adjust_chain -&gt; bring_down_digit -&gt; bring_down_digit -&gt; bring_down_digit -&gt; estimate_two_digit_trial_quotient_digit -&gt; trial_multiply_estimated_digit -&gt; compare_trial_product_to_prefix -&gt; multiply_back_quotient_digit -&gt; subtract_trial_product</p></article><article class="card"><h3>11151 / 97</h3><p><b>最终</b>: 商 114, 余数 93</p><p><b>第一次</b>: {&#x27;quotient&#x27;: 113, &#x27;remainder&#x27;: 190}</p><p><b>修订来源</b>: <code>post_feedback_punishment</code></p><table><thead><tr><th>步</th><th>前缀</th><th>商位</th><th>乘回</th><th>余数</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>None</td><td>0</td><td>1</td></tr><tr><td>2</td><td>11</td><td>None</td><td>0</td><td>11</td></tr><tr><td>3</td><td>111</td><td>1</td><td>97</td><td>14</td></tr><tr><td>4</td><td>145</td><td>1</td><td>97</td><td>48</td></tr><tr><td>5</td><td>481</td><td>4</td><td>388</td><td>93</td></tr></tbody></table><p class="trace">perceive_two_digit_vertical_division_prompt -&gt; recall_retained_two_digit_trial_adjust_chain -&gt; bring_down_digit -&gt; bring_down_digit -&gt; bring_down_digit -&gt; estimate_two_digit_trial_quotient_digit -&gt; trial_multiply_estimated_digit -&gt; compare_trial_product_to_prefix -&gt; multiply_back_quotient_digit -&gt; subtract_trial_product</p></article><article class="card"><h3>1476 / 82</h3><p><b>最终</b>: 商 18, 余数 0</p><p><b>第一次</b>: {&#x27;quotient&#x27;: 17, &#x27;remainder&#x27;: 82}</p><p><b>修订来源</b>: <code>post_feedback_punishment</code></p><table><thead><tr><th>步</th><th>前缀</th><th>商位</th><th>乘回</th><th>余数</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>None</td><td>0</td><td>1</td></tr><tr><td>2</td><td>14</td><td>None</td><td>0</td><td>14</td></tr><tr><td>3</td><td>147</td><td>1</td><td>82</td><td>65</td></tr><tr><td>4</td><td>656</td><td>8</td><td>656</td><td>0</td></tr></tbody></table><p class="trace">perceive_two_digit_vertical_division_prompt -&gt; recall_retained_two_digit_trial_adjust_chain -&gt; bring_down_digit -&gt; bring_down_digit -&gt; bring_down_digit -&gt; estimate_two_digit_trial_quotient_digit -&gt; trial_multiply_estimated_digit -&gt; compare_trial_product_to_prefix -&gt; multiply_back_quotient_digit -&gt; subtract_trial_product</p></article><article class="card"><h3>530 / 15</h3><p><b>最终</b>: 商 35, 余数 5</p><p><b>第一次</b>: {&#x27;quotient&#x27;: 36, &#x27;remainder&#x27;: 0}</p><p><b>修订来源</b>: <code>post_feedback_punishment</code></p><table><thead><tr><th>步</th><th>前缀</th><th>商位</th><th>乘回</th><th>余数</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>None</td><td>0</td><td>5</td></tr><tr><td>2</td><td>53</td><td>3</td><td>45</td><td>8</td></tr><tr><td>3</td><td>80</td><td>5</td><td>75</td><td>5</td></tr></tbody></table><p class="trace">perceive_two_digit_vertical_division_prompt -&gt; recall_retained_two_digit_trial_adjust_chain -&gt; bring_down_digit -&gt; bring_down_digit -&gt; estimate_two_digit_trial_quotient_digit -&gt; trial_multiply_estimated_digit -&gt; compare_trial_product_to_prefix -&gt; multiply_back_quotient_digit -&gt; subtract_trial_product -&gt; check_partial_remainder_boundary</p></article><article class="card"><h3>6626 / 97</h3><p><b>最终</b>: 商 68, 余数 30</p><p><b>第一次</b>: {&#x27;quotient&#x27;: 67, &#x27;remainder&#x27;: 127}</p><p><b>修订来源</b>: <code>post_feedback_punishment</code></p><table><thead><tr><th>步</th><th>前缀</th><th>商位</th><th>乘回</th><th>余数</th></tr></thead><tbody><tr><td>1</td><td>6</td><td>None</td><td>0</td><td>6</td></tr><tr><td>2</td><td>66</td><td>None</td><td>0</td><td>66</td></tr><tr><td>3</td><td>662</td><td>6</td><td>582</td><td>80</td></tr><tr><td>4</td><td>806</td><td>8</td><td>776</td><td>30</td></tr></tbody></table><p class="trace">perceive_two_digit_vertical_division_prompt -&gt; recall_retained_two_digit_trial_adjust_chain -&gt; bring_down_digit -&gt; bring_down_digit -&gt; bring_down_digit -&gt; estimate_two_digit_trial_quotient_digit -&gt; trial_multiply_estimated_digit -&gt; compare_trial_product_to_prefix -&gt; multiply_back_quotient_digit -&gt; subtract_trial_product</p></article><article class="card"><h3>16255 / 52</h3><p><b>最终</b>: 商 312, 余数 31</p><p><b>第一次</b>: {&#x27;quotient&#x27;: 311, &#x27;remainder&#x27;: 83}</p><p><b>修订来源</b>: <code>post_feedback_punishment</code></p><table><thead><tr><th>步</th><th>前缀</th><th>商位</th><th>乘回</th><th>余数</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>None</td><td>0</td><td>1</td></tr><tr><td>2</td><td>16</td><td>None</td><td>0</td><td>16</td></tr><tr><td>3</td><td>162</td><td>3</td><td>156</td><td>6</td></tr><tr><td>4</td><td>65</td><td>1</td><td>52</td><td>13</td></tr><tr><td>5</td><td>135</td><td>2</td><td>104</td><td>31</td></tr></tbody></table><p class="trace">perceive_two_digit_vertical_division_prompt -&gt; recall_retained_two_digit_trial_adjust_chain -&gt; bring_down_digit -&gt; bring_down_digit -&gt; bring_down_digit -&gt; estimate_two_digit_trial_quotient_digit -&gt; trial_multiply_estimated_digit -&gt; compare_trial_product_to_prefix -&gt; multiply_back_quotient_digit -&gt; subtract_trial_product</p></article><article class="card"><h3>21097 / 69</h3><p><b>最终</b>: 商 305, 余数 52</p><p><b>第一次</b>: {&#x27;quotient&#x27;: 35, &#x27;remainder&#x27;: 52}</p><p><b>修订来源</b>: <code>post_feedback_punishment</code></p><table><thead><tr><th>步</th><th>前缀</th><th>商位</th><th>乘回</th><th>余数</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>None</td><td>0</td><td>2</td></tr><tr><td>2</td><td>21</td><td>None</td><td>0</td><td>21</td></tr><tr><td>3</td><td>210</td><td>3</td><td>207</td><td>3</td></tr><tr><td>4</td><td>39</td><td>0</td><td>0</td><td>39</td></tr><tr><td>5</td><td>397</td><td>5</td><td>345</td><td>52</td></tr></tbody></table><p class="trace">perceive_two_digit_vertical_division_prompt -&gt; recall_retained_two_digit_trial_adjust_chain -&gt; bring_down_digit -&gt; bring_down_digit -&gt; bring_down_digit -&gt; estimate_two_digit_trial_quotient_digit -&gt; trial_multiply_estimated_digit -&gt; compare_trial_product_to_prefix -&gt; multiply_back_quotient_digit -&gt; subtract_trial_product</p></article><article class="card"><h3>37013 / 61</h3><p><b>最终</b>: 商 606, 余数 47</p><p><b>第一次</b>: {&#x27;quotient&#x27;: 606, &#x27;remainder&#x27;: 47}</p><p><b>修订来源</b>: <code>none</code></p><table><thead><tr><th>步</th><th>前缀</th><th>商位</th><th>乘回</th><th>余数</th></tr></thead><tbody><tr><td>1</td><td>3</td><td>None</td><td>0</td><td>3</td></tr><tr><td>2</td><td>37</td><td>None</td><td>0</td><td>37</td></tr><tr><td>3</td><td>370</td><td>6</td><td>366</td><td>4</td></tr><tr><td>4</td><td>41</td><td>0</td><td>0</td><td>41</td></tr><tr><td>5</td><td>413</td><td>6</td><td>366</td><td>47</td></tr></tbody></table><p class="trace">perceive_two_digit_vertical_division_prompt -&gt; recall_retained_two_digit_trial_adjust_chain -&gt; bring_down_digit -&gt; bring_down_digit -&gt; bring_down_digit -&gt; estimate_two_digit_trial_quotient_digit -&gt; trial_multiply_estimated_digit -&gt; compare_trial_product_to_prefix -&gt; multiply_back_quotient_digit -&gt; subtract_trial_product</p></article></div></section>
+  <section class="panel"><h2>后续规划</h2><ul><li>Math-20: 两位数除数竖式随机保持曲线。</li><li>Math-21: 除法应用题和验算式书写。</li><li>后续: 小数除法、分数、单位换算和混合运算。</li></ul></section>
+  <section class="panel">
+    <h2>累计经验包</h2>
+    <p><b>策略</b>: <code>cumulative_skill_experience_two_digit_divisor_vertical_division_only</code></p>
+    <p><b>路径</b>: <code>H:\AP原型实验第二期\APV2.1版本原型测试\experiments\math19_two_digit_divisor_vertical_division\math19_skill_experience_package_v19.json</code></p>
+    <pre>{
+  &quot;practice_count&quot;: 70,
+  &quot;first_correct_count&quot;: 42,
+  &quot;first_correct_rate&quot;: 0.6,
+  &quot;submitted_correct_count&quot;: 57,
+  &quot;submitted_correct_rate&quot;: 0.8143,
+  &quot;final_correct_count&quot;: 70,
+  &quot;final_correct_rate&quot;: 1.0,
+  &quot;vertical_step_event_count&quot;: 307,
+  &quot;trial_adjust_event_count&quot;: 181,
+  &quot;multiply_back_event_count&quot;: 181,
+  &quot;partial_subtraction_event_count&quot;: 181,
+  &quot;reverse_check_event_count&quot;: 140,
+  &quot;remainder_boundary_event_count&quot;: 140,
+  &quot;local_recompute_count&quot;: 28,
+  &quot;revision_count&quot;: 28,
+  &quot;feedback_count&quot;: 83,
+  &quot;reward_count&quot;: 70,
+  &quot;punishment_count&quot;: 13,
+  &quot;process_stability_event_count&quot;: 70,
+  &quot;retention_round_summary_count&quot;: 7,
+  &quot;inherited_event_count&quot;: 927,
+  &quot;new_event_count&quot;: 1416,
+  &quot;cumulative_event_count&quot;: 2343
+}</pre>
+  </section>
+  <section class="panel"><h2>哲学护栏</h2><ul><li>通用为主: Math-19 组合 Math-17 长除法流程和 Math-18 试商调商, 不新增完整答案表。</li><li>all-SA: 题目、步骤、局部前缀、商位、乘回、相减、认知感受、反馈和奖惩都作为状态场材料。</li><li>soft bias: 修订来自回读、反向验算、余数边界和奖惩反馈, 不是固定规则强制改答案。</li><li>teacher-off: 当前题目阶段 state_items/action_biases/feedback 全为空; 奖惩只在提交后出现。</li><li>practice curve: 早期允许错商、余数边界错和漏零商位, 验收重点是首次正确率上升、修订减少和最终闭环。</li><li>parameterized action: 行动参数保留 dividend、divisor、current_prefix、quotient_digit、trial_product、partial_remainder。</li><li>经验包累计: v19 保存完整竖式过程、局部调商、回读修订、反馈和曲线, 不保存按题目直接查结果的表。</li></ul></section>
+  <section class="panel"><h2>自检</h2><ul><li><code>design_cold_save_exists</code><b class="pass">PASS</b></li><li><code>self_review_cold_save_exists</code><b class="pass">PASS</b></li><li><code>landing_report_cold_save_exists</code><b class="pass">PASS</b></li><li><code>loaded_math18_package</code><b class="pass">PASS</b></li><li><code>source_is_math18_v18</code><b class="pass">PASS</b></li><li><code>cumulative_package_persisted</code><b class="pass">PASS</b></li><li><code>experience_events_accumulated</code><b class="pass">PASS</b></li><li><code>case_count</code><b class="pass">PASS</b></li><li><code>new_random_prompts</code><b class="pass">PASS</b></li><li><code>category_coverage</code><b class="pass">PASS</b></li><li><code>teacher_off_prompt_signals_empty</code><b class="pass">PASS</b></li><li><code>all_final_results_correct</code><b class="pass">PASS</b></li><li><code>early_errors_present</code><b class="pass">PASS</b></li><li><code>first_correct_rate_improves</code><b class="pass">PASS</b></li><li><code>revision_count_decreases</code><b class="pass">PASS</b></li><li><code>pre_submit_revision_recorded</code><b class="pass">PASS</b></li><li><code>post_feedback_revision_recorded</code><b class="pass">PASS</b></li><li><code>local_recompute_recorded</code><b class="pass">PASS</b></li><li><code>vertical_process_recorded</code><b class="pass">PASS</b></li><li><code>reverse_and_remainder_checks_recorded</code><b class="pass">PASS</b></li><li><code>reward_and_punishment_recorded</code><b class="pass">PASS</b></li><li><code>all_cases_have_required_trace</code><b class="pass">PASS</b></li><li><code>corrected_cases_have_recompute_trace</code><b class="pass">PASS</b></li><li><code>uses_cognitive_feeling_factory</code><b class="pass">PASS</b></li><li><code>package_has_no_forbidden_terms</code><b class="pass">PASS</b></li><li><code>philosophy_terms_present</code><b class="pass">PASS</b></li><li><code>no_secret_or_bad_encoding</code><b class="pass">PASS</b></li></ul></section>
+</main>
+</body>
+</html>

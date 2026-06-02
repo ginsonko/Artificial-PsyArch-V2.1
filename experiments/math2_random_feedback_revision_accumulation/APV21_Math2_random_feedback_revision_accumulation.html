@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 Math-2 随机题反馈修正与累计经验包</title>
+  <style>
+    :root { --ink:#17212b; --muted:#5d6f82; --line:#d8e2ea; --paper:#f6f8fb; --panel:#fff; --green:#176f62; --red:#b54444; --blue:#2f5f91; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:38px 44px; background:#eef5f3; border-bottom:1px solid var(--line); }
+    main { max-width:1320px; margin:0 auto; padding:24px; }
+    h1 { margin:0 0 12px; font-size:36px; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:24px; letter-spacing:0; }
+    h3 { margin:0 0 8px; font-size:19px; letter-spacing:0; }
+    p, li { line-height:1.76; }
+    .lead { max-width:1080px; font-size:18px; color:#34495d; }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .metric b { display:block; font-size:22px; color:var(--green); margin-top:8px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+    .bar { display:grid; grid-template-columns:155px 1fr 58px; gap:8px; align-items:center; margin:8px 0; font-size:14px; }
+    .bar b { height:10px; min-width:2px; background:var(--blue); border-radius:4px; }
+    code { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    li b.pass { float:right; color:var(--green); }
+    li b.fail { float:right; color:var(--red); }
+    @media (max-width: 980px) { .metrics,.grid { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 Math-2: 随机题、奖惩反馈、回读重算与累计经验包</h1>
+  <p class="lead">Math-2 验证基础数学技能经验包可以累计, 并在 teacher-off 随机同类题中通过奖励/惩罚/回读重算修正形成闭环。</p>
+  <div class="metrics">
+    <div class="metric">总体验收<b>PASS</b></div>
+    <div class="metric">最终正确<b>6/6</b></div>
+    <div class="metric">修正题<b>2</b></div>
+    <div class="metric">奖惩<b>6/2</b></div>
+  </div>
+</header>
+<main>
+  <section class="panel"><h2>给小白看的解释</h2><p>这一步像小孩做练习册: 做对了被表扬, 做错了先被指出不对, 然后自己回看、重算、改正。改正后的经验也会存下来, 下次更稳。</p><p>经验包累计的是做题过程、奖惩反馈和修正过程, 不是题目到答案的查表。</p><p><b>复用</b>: <code>CognitiveFeelingFactory</code> / <code>math_skill_experience_package/v2</code> / teacher-off / all-SA / soft bias。</p></section>
+  <section class="panel"><h2>累计经验包</h2><p><b>策略</b>: <code>cumulative_skill_experience_process_feedback_revision_only</code></p><p><b>路径</b>: <code>H:\AP原型实验第二期\APV2.1版本原型测试\experiments\math2_random_feedback_revision_accumulation\math2_skill_experience_package_v2.json</code></p><pre>{
+  &quot;practice_count&quot;: 6,
+  &quot;feedback_count&quot;: 8,
+  &quot;reward_count&quot;: 6,
+  &quot;punishment_count&quot;: 2,
+  &quot;revision_count&quot;: 2,
+  &quot;final_correct_count&quot;: 6,
+  &quot;base_action_outcome_count&quot;: 8,
+  &quot;base_training_event_count&quot;: 8,
+  &quot;cumulative_event_count&quot;: 32
+}</pre></section>
+  <section class="panel"><h2>随机同类题连续 tick 证据</h2><div class="grid">
+            <article class='card'>
+              <h3>随机同类: 0 + 4</h3>
+              <p><b>题目</b>: 0 + 4; 初次=4; 最终=4; 修正=False</p>
+              <p><b>反馈</b>: punishment=None; reward_after_revision=None</p>
+              <div class='bar'><span>computation_pressure</span><b style='width:50%'></b><em>0.5088</em></div><div class='bar'><span>evidence_gap</span><b style='width:9%'></b><em>0.0972</em></div><div class='bar'><span>quantity_grasp</span><b style='width:66%'></b><em>0.666</em></div><div class='bar'><span>step_closure</span><b style='width:19%'></b><em>0.1988</em></div><div class='bar'><span>uncertainty</span><b style='width:17%'></b><em>0.178</em></div>
+              <ol><li><code>tick 300</code> perceive_arithmetic_prompt</li><li><code>tick 301</code> recall_accumulated_operation_schema</li><li><code>tick 302</code> derive_cognitive_feelings</li><li><code>tick 303</code> execute_parameterized_count_step</li><li><code>tick 304</code> execute_parameterized_count_step</li><li><code>tick 305</code> execute_parameterized_count_step</li><li><code>tick 306</code> execute_parameterized_count_step</li><li><code>tick 307</code> write_digit_candidate</li><li><code>tick 308</code> reward_feedback</li><li><code>tick 309</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>随机同类: 4 + 1</h3>
+              <p><b>题目</b>: 4 + 1; 初次=5; 最终=5; 修正=False</p>
+              <p><b>反馈</b>: punishment=None; reward_after_revision=None</p>
+              <div class='bar'><span>computation_pressure</span><b style='width:13%'></b><em>0.1341</em></div><div class='bar'><span>quantity_grasp</span><b style='width:66%'></b><em>0.666</em></div><div class='bar'><span>step_closure</span><b style='width:27%'></b><em>0.2777</em></div>
+              <ol><li><code>tick 340</code> perceive_arithmetic_prompt</li><li><code>tick 341</code> recall_accumulated_operation_schema</li><li><code>tick 342</code> derive_cognitive_feelings</li><li><code>tick 343</code> execute_parameterized_count_step</li><li><code>tick 344</code> write_digit_candidate</li><li><code>tick 345</code> reward_feedback</li><li><code>tick 346</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>随机同类: 5 - 0</h3>
+              <p><b>题目</b>: 5 - 0; 初次=5; 最终=5; 修正=False</p>
+              <p><b>反馈</b>: punishment=None; reward_after_revision=None</p>
+              <div class='bar'><span>quantity_grasp</span><b style='width:66%'></b><em>0.666</em></div><div class='bar'><span>step_closure</span><b style='width:30%'></b><em>0.304</em></div>
+              <ol><li><code>tick 380</code> perceive_arithmetic_prompt</li><li><code>tick 381</code> recall_accumulated_operation_schema</li><li><code>tick 382</code> derive_cognitive_feelings</li><li><code>tick 383</code> write_digit_candidate</li><li><code>tick 384</code> reward_feedback</li><li><code>tick 385</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>随机同类: 4 - 3</h3>
+              <p><b>题目</b>: 4 - 3; 初次=2; 最终=1; 修正=True</p>
+              <p><b>反馈</b>: punishment={&#x27;digit&#x27;: 2, &#x27;punishment&#x27;: 0.76}; reward_after_revision={&#x27;digit&#x27;: 1, &#x27;reward&#x27;: 0.82}</p>
+              <div class='bar'><span>computation_pressure</span><b style='width:38%'></b><em>0.3839</em></div><div class='bar'><span>evidence_gap</span><b style='width:8%'></b><em>0.0855</em></div><div class='bar'><span>quantity_grasp</span><b style='width:66%'></b><em>0.666</em></div><div class='bar'><span>step_closure</span><b style='width:22%'></b><em>0.2251</em></div><div class='bar'><span>uncertainty</span><b style='width:13%'></b><em>0.1346</em></div>
+              <ol><li><code>tick 420</code> perceive_arithmetic_prompt</li><li><code>tick 421</code> recall_accumulated_operation_schema</li><li><code>tick 422</code> derive_cognitive_feelings</li><li><code>tick 423</code> execute_parameterized_count_step</li><li><code>tick 424</code> execute_parameterized_count_step</li><li><code>tick 425</code> execute_parameterized_count_step</li><li><code>tick 426</code> write_digit_candidate</li><li><code>tick 427</code> punishment_feedback</li><li><code>tick 428</code> reread_wrong_candidate</li><li><code>tick 429</code> recompute_by_count_step</li><li><code>tick 430</code> recompute_by_count_step</li><li><code>tick 431</code> recompute_by_count_step</li><li><code>tick 432</code> replace_digit_candidate</li><li><code>tick 433</code> reward_feedback_after_revision</li><li><code>tick 434</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>随机同类: 1 + 4</h3>
+              <p><b>题目</b>: 1 + 4; 初次=4; 最终=5; 修正=True</p>
+              <p><b>反馈</b>: punishment={&#x27;digit&#x27;: 4, &#x27;punishment&#x27;: 0.76}; reward_after_revision={&#x27;digit&#x27;: 5, &#x27;reward&#x27;: 0.82}</p>
+              <div class='bar'><span>computation_pressure</span><b style='width:50%'></b><em>0.5088</em></div><div class='bar'><span>evidence_gap</span><b style='width:9%'></b><em>0.0972</em></div><div class='bar'><span>quantity_grasp</span><b style='width:66%'></b><em>0.666</em></div><div class='bar'><span>step_closure</span><b style='width:19%'></b><em>0.1988</em></div><div class='bar'><span>uncertainty</span><b style='width:17%'></b><em>0.178</em></div>
+              <ol><li><code>tick 460</code> perceive_arithmetic_prompt</li><li><code>tick 461</code> recall_accumulated_operation_schema</li><li><code>tick 462</code> derive_cognitive_feelings</li><li><code>tick 463</code> execute_parameterized_count_step</li><li><code>tick 464</code> execute_parameterized_count_step</li><li><code>tick 465</code> execute_parameterized_count_step</li><li><code>tick 466</code> execute_parameterized_count_step</li><li><code>tick 467</code> write_digit_candidate</li><li><code>tick 468</code> punishment_feedback</li><li><code>tick 469</code> reread_wrong_candidate</li><li><code>tick 470</code> recompute_by_count_step</li><li><code>tick 471</code> recompute_by_count_step</li><li><code>tick 472</code> recompute_by_count_step</li><li><code>tick 473</code> recompute_by_count_step</li><li><code>tick 474</code> replace_digit_candidate</li><li><code>tick 475</code> reward_feedback_after_revision</li><li><code>tick 476</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>随机同类: 5 - 2</h3>
+              <p><b>题目</b>: 5 - 2; 初次=3; 最终=3; 修正=False</p>
+              <p><b>反馈</b>: punishment=None; reward_after_revision=None</p>
+              <div class='bar'><span>computation_pressure</span><b style='width:25%'></b><em>0.259</em></div><div class='bar'><span>quantity_grasp</span><b style='width:66%'></b><em>0.666</em></div><div class='bar'><span>step_closure</span><b style='width:25%'></b><em>0.2514</em></div><div class='bar'><span>uncertainty</span><b style='width:9%'></b><em>0.0912</em></div>
+              <ol><li><code>tick 500</code> perceive_arithmetic_prompt</li><li><code>tick 501</code> recall_accumulated_operation_schema</li><li><code>tick 502</code> derive_cognitive_feelings</li><li><code>tick 503</code> execute_parameterized_count_step</li><li><code>tick 504</code> execute_parameterized_count_step</li><li><code>tick 505</code> write_digit_candidate</li><li><code>tick 506</code> reward_feedback</li><li><code>tick 507</code> reread_and_step_closure</li></ol>
+            </article>
+            </div></section>
+  <section class="panel"><h2>哲学护栏</h2><ul><li>通用为主: 随机同类题仍由 operation schema + count_step 完成, 不改 AP core。</li><li>all-SA: 奖励、惩罚、错误反馈、违和、不确定、修正行动都可作为状态场材料。</li><li>soft bias: 奖惩写入经验, 只塑形未来行动倾向, 不直接替换答案。</li><li>teacher-off: 题目阶段零 state_items、零 action_biases、零 feedback; 反馈只在行动后出现。</li><li>persistence boundary: 累计包追加过程/反馈/修正经验, 不保存题库答案。</li><li>parameterized action: count_step/write_digit/replace_digit 保留参数。</li></ul></section>
+  <section class="panel"><h2>自检</h2><ul><li><code>design_cold_save_exists</code><b class="pass">PASS</b></li><li><code>self_review_cold_save_exists</code><b class="pass">PASS</b></li><li><code>final_report_cold_save_exists</code><b class="pass">PASS</b></li><li><code>loaded_math1_package</code><b class="pass">PASS</b></li><li><code>cumulative_package_persisted</code><b class="pass">PASS</b></li><li><code>experience_events_accumulated</code><b class="pass">PASS</b></li><li><code>base_experience_retained</code><b class="pass">PASS</b></li><li><code>practice_events_added</code><b class="pass">PASS</b></li><li><code>feedback_events_added</code><b class="pass">PASS</b></li><li><code>reward_and_punishment_recorded</code><b class="pass">PASS</b></li><li><code>revision_events_recorded</code><b class="pass">PASS</b></li><li><code>teacher_off_prompt_signals_empty</code><b class="pass">PASS</b></li><li><code>all_final_answers_correct</code><b class="pass">PASS</b></li><li><code>slip_cases_start_wrong_then_correct</code><b class="pass">PASS</b></li><li><code>wrong_cases_have_punishment</code><b class="pass">PASS</b></li><li><code>revised_cases_have_reward</code><b class="pass">PASS</b></li><li><code>revised_cases_have_reread_recompute_replace</code><b class="pass">PASS</b></li><li><code>count_steps_equal_operand</code><b class="pass">PASS</b></li><li><code>revision_recompute_steps_equal_operand</code><b class="pass">PASS</b></li><li><code>uses_cognitive_feeling_factory</code><b class="pass">PASS</b></li><li><code>no_lookup_or_teacher_answer_terms</code><b class="pass">PASS</b></li><li><code>philosophy_terms_present</code><b class="pass">PASS</b></li><li><code>no_secret_or_bad_encoding</code><b class="pass">PASS</b></li></ul></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,2337 @@
+{
+  "schema_id": "math_skill_experience_package/v4",
+  "policy": "cumulative_skill_experience_process_feedback_revision_carry_borrow_only",
+  "source_package": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\math3_ten_within_random_retention\\math3_skill_experience_package_v3.json",
+  "source_schema_id": "math_skill_experience_package/v3",
+  "source_policy": "cumulative_skill_experience_process_feedback_revision_retention_only",
+  "source_mastery_summary": {
+    "practice_count": 40,
+    "first_correct_count": 32,
+    "first_correct_rate": 0.8,
+    "final_correct_count": 40,
+    "final_correct_rate": 1.0,
+    "feedback_count": 48,
+    "reward_count": 40,
+    "punishment_count": 8,
+    "revision_count": 8,
+    "digit_extension_count": 4,
+    "relation_extension_count": 4,
+    "inherited_event_count": 32,
+    "new_event_count": 104,
+    "cumulative_event_count": 136
+  },
+  "digit_blocks": [
+    {
+      "value": 0,
+      "symbol": "0",
+      "zh": "零",
+      "labels": [
+        "digit::0",
+        "quantity::0",
+        "vision::dots::0",
+        "audio_digit::零"
+      ]
+    },
+    {
+      "value": 1,
+      "symbol": "1",
+      "zh": "一",
+      "labels": [
+        "digit::1",
+        "quantity::1",
+        "vision::dots::1",
+        "audio_digit::一"
+      ]
+    },
+    {
+      "value": 2,
+      "symbol": "2",
+      "zh": "二",
+      "labels": [
+        "digit::2",
+        "quantity::2",
+        "vision::dots::2",
+        "audio_digit::二"
+      ]
+    },
+    {
+      "value": 3,
+      "symbol": "3",
+      "zh": "三",
+      "labels": [
+        "digit::3",
+        "quantity::3",
+        "vision::dots::3",
+        "audio_digit::三"
+      ]
+    },
+    {
+      "value": 4,
+      "symbol": "4",
+      "zh": "四",
+      "labels": [
+        "digit::4",
+        "quantity::4",
+        "vision::dots::4",
+        "audio_digit::四"
+      ]
+    },
+    {
+      "value": 5,
+      "symbol": "5",
+      "zh": "五",
+      "labels": [
+        "digit::5",
+        "quantity::5",
+        "vision::dots::5",
+        "audio_digit::五"
+      ]
+    },
+    {
+      "value": 6,
+      "symbol": "6",
+      "zh": "六",
+      "labels": [
+        "digit::6",
+        "quantity::6",
+        "vision::dots::6",
+        "audio_digit::六"
+      ]
+    },
+    {
+      "value": 7,
+      "symbol": "7",
+      "zh": "七",
+      "labels": [
+        "digit::7",
+        "quantity::7",
+        "vision::dots::7",
+        "audio_digit::七"
+      ]
+    },
+    {
+      "value": 8,
+      "symbol": "8",
+      "zh": "八",
+      "labels": [
+        "digit::8",
+        "quantity::8",
+        "vision::dots::8",
+        "audio_digit::八"
+      ]
+    },
+    {
+      "value": 9,
+      "symbol": "9",
+      "zh": "九",
+      "labels": [
+        "digit::9",
+        "quantity::9",
+        "vision::dots::9",
+        "audio_digit::九"
+      ]
+    }
+  ],
+  "successor_edges": {
+    "0": 1,
+    "1": 2,
+    "2": 3,
+    "3": 4,
+    "4": 5,
+    "5": 6,
+    "6": 7,
+    "7": 8,
+    "8": 9
+  },
+  "predecessor_edges": {
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 4,
+    "6": 5,
+    "7": 6,
+    "8": 7,
+    "9": 8
+  },
+  "operation_schemas": {
+    "add": {
+      "schema_label": "operation_schema::add_by_count_forward",
+      "direction": "forward",
+      "meaning": "repeat count_step forward by the right operand"
+    },
+    "subtract": {
+      "schema_label": "operation_schema::subtract_by_count_backward",
+      "direction": "backward",
+      "meaning": "repeat count_step backward by the right operand"
+    }
+  },
+  "action_outcomes": [
+    {
+      "action_id": "action::count_step",
+      "operation": "add",
+      "direction": "forward",
+      "step_count": 1,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_1_plus_1"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "add",
+      "direction": "forward",
+      "step_count": 1,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_2_plus_1"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "add",
+      "direction": "forward",
+      "step_count": 2,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_2_plus_2"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "add",
+      "direction": "forward",
+      "step_count": 1,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_3_plus_1"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "subtract",
+      "direction": "backward",
+      "step_count": 1,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_3_minus_1"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "subtract",
+      "direction": "backward",
+      "step_count": 1,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_4_minus_1"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "subtract",
+      "direction": "backward",
+      "step_count": 2,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_4_minus_2"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "subtract",
+      "direction": "backward",
+      "step_count": 2,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_5_minus_2"
+    }
+  ],
+  "training_events": [
+    {
+      "tick_index": 40,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "1 + 1",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 1,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 41,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "2 + 1",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 1,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 42,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "2 + 2",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 2,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 43,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "3 + 1",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 1,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 44,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "3 - 1",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 1,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 45,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "4 - 1",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 1,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 46,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "4 - 2",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 2,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 47,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "5 - 2",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 2,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    }
+  ],
+  "inherited_practice_events": [
+    {
+      "event_type": "practice_arithmetic_process",
+      "case_id": "math2_0_plus_4",
+      "prompt": "0 + 4",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 4,
+      "corrected": false,
+      "final_digit": 4,
+      "seed": 11,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "practice_arithmetic_process",
+      "case_id": "math2_4_plus_1",
+      "prompt": "4 + 1",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 1,
+      "corrected": false,
+      "final_digit": 5,
+      "seed": 12,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "practice_arithmetic_process",
+      "case_id": "math2_5_minus_0",
+      "prompt": "5 - 0",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 0,
+      "corrected": false,
+      "final_digit": 5,
+      "seed": 13,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "practice_arithmetic_process",
+      "case_id": "math2_4_minus_3",
+      "prompt": "4 - 3",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 3,
+      "corrected": true,
+      "final_digit": 1,
+      "seed": 14,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "practice_arithmetic_process",
+      "case_id": "math2_1_plus_4",
+      "prompt": "1 + 4",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 4,
+      "corrected": true,
+      "final_digit": 5,
+      "seed": 15,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "practice_arithmetic_process",
+      "case_id": "math2_5_minus_2",
+      "prompt": "5 - 2",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 2,
+      "corrected": false,
+      "final_digit": 3,
+      "seed": 16,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r01_00_1_plus_7",
+      "round_index": 1,
+      "seed": 331,
+      "prompt": "1 + 7",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 7,
+      "first_correct": false,
+      "corrected": true,
+      "final_digit": 8,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r01_01_5_plus_4",
+      "round_index": 1,
+      "seed": 331,
+      "prompt": "5 + 4",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 4,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 9,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r01_02_6_minus_6",
+      "round_index": 1,
+      "seed": 331,
+      "prompt": "6 - 6",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 6,
+      "first_correct": false,
+      "corrected": true,
+      "final_digit": 0,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r01_03_9_minus_6",
+      "round_index": 1,
+      "seed": 331,
+      "prompt": "9 - 6",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 6,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 3,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r01_04_8_plus_1",
+      "round_index": 1,
+      "seed": 331,
+      "prompt": "8 + 1",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 1,
+      "first_correct": false,
+      "corrected": true,
+      "final_digit": 9,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r01_05_9_minus_5",
+      "round_index": 1,
+      "seed": 331,
+      "prompt": "9 - 5",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 5,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 4,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r01_06_8_minus_3",
+      "round_index": 1,
+      "seed": 331,
+      "prompt": "8 - 3",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 3,
+      "first_correct": false,
+      "corrected": true,
+      "final_digit": 5,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r01_07_5_minus_4",
+      "round_index": 1,
+      "seed": 331,
+      "prompt": "5 - 4",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 4,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 1,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r01_08_1_minus_1",
+      "round_index": 1,
+      "seed": 331,
+      "prompt": "1 - 1",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 1,
+      "first_correct": false,
+      "corrected": true,
+      "final_digit": 0,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r01_09_8_minus_8",
+      "round_index": 1,
+      "seed": 331,
+      "prompt": "8 - 8",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 8,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 0,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r02_00_8_plus_1",
+      "round_index": 2,
+      "seed": 332,
+      "prompt": "8 + 1",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 1,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 9,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r02_01_6_minus_1",
+      "round_index": 2,
+      "seed": 332,
+      "prompt": "6 - 1",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 1,
+      "first_correct": false,
+      "corrected": true,
+      "final_digit": 5,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r02_02_8_plus_0",
+      "round_index": 2,
+      "seed": 332,
+      "prompt": "8 + 0",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 0,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 8,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r02_03_8_minus_8",
+      "round_index": 2,
+      "seed": 332,
+      "prompt": "8 - 8",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 8,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 0,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r02_04_8_minus_6",
+      "round_index": 2,
+      "seed": 332,
+      "prompt": "8 - 6",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 6,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 2,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r02_05_7_plus_2",
+      "round_index": 2,
+      "seed": 332,
+      "prompt": "7 + 2",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 2,
+      "first_correct": false,
+      "corrected": true,
+      "final_digit": 9,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r02_06_1_plus_7",
+      "round_index": 2,
+      "seed": 332,
+      "prompt": "1 + 7",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 7,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 8,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r02_07_2_minus_2",
+      "round_index": 2,
+      "seed": 332,
+      "prompt": "2 - 2",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 2,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 0,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r02_08_3_minus_2",
+      "round_index": 2,
+      "seed": 332,
+      "prompt": "3 - 2",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 2,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 1,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r02_09_9_plus_0",
+      "round_index": 2,
+      "seed": 332,
+      "prompt": "9 + 0",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 0,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 9,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r03_00_5_plus_3",
+      "round_index": 3,
+      "seed": 333,
+      "prompt": "5 + 3",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 3,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 8,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r03_01_5_plus_4",
+      "round_index": 3,
+      "seed": 333,
+      "prompt": "5 + 4",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 4,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 9,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r03_02_6_minus_0",
+      "round_index": 3,
+      "seed": 333,
+      "prompt": "6 - 0",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 0,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 6,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r03_03_4_plus_3",
+      "round_index": 3,
+      "seed": 333,
+      "prompt": "4 + 3",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 3,
+      "first_correct": false,
+      "corrected": true,
+      "final_digit": 7,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r03_04_9_minus_4",
+      "round_index": 3,
+      "seed": 333,
+      "prompt": "9 - 4",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 4,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 5,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r03_05_6_plus_0",
+      "round_index": 3,
+      "seed": 333,
+      "prompt": "6 + 0",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 0,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 6,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r03_06_6_plus_1",
+      "round_index": 3,
+      "seed": 333,
+      "prompt": "6 + 1",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 1,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 7,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r03_07_1_plus_3",
+      "round_index": 3,
+      "seed": 333,
+      "prompt": "1 + 3",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 3,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 4,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r03_08_9_plus_0",
+      "round_index": 3,
+      "seed": 333,
+      "prompt": "9 + 0",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 0,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 9,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r03_09_7_minus_1",
+      "round_index": 3,
+      "seed": 333,
+      "prompt": "7 - 1",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 1,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 6,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r04_00_8_minus_6",
+      "round_index": 4,
+      "seed": 334,
+      "prompt": "8 - 6",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 6,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 2,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r04_01_5_plus_2",
+      "round_index": 4,
+      "seed": 334,
+      "prompt": "5 + 2",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 2,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 7,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r04_02_6_minus_6",
+      "round_index": 4,
+      "seed": 334,
+      "prompt": "6 - 6",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 6,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 0,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r04_03_8_minus_3",
+      "round_index": 4,
+      "seed": 334,
+      "prompt": "8 - 3",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 3,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 5,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r04_04_4_plus_2",
+      "round_index": 4,
+      "seed": 334,
+      "prompt": "4 + 2",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 2,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 6,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r04_05_9_minus_9",
+      "round_index": 4,
+      "seed": 334,
+      "prompt": "9 - 9",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 9,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 0,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r04_06_3_plus_6",
+      "round_index": 4,
+      "seed": 334,
+      "prompt": "3 + 6",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 6,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 9,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r04_07_9_minus_5",
+      "round_index": 4,
+      "seed": 334,
+      "prompt": "9 - 5",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 5,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 4,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r04_08_5_plus_0",
+      "round_index": 4,
+      "seed": 334,
+      "prompt": "5 + 0",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 0,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 5,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math3_practice_arithmetic_process",
+      "case_id": "math3_r04_09_7_plus_2",
+      "round_index": 4,
+      "seed": 334,
+      "prompt": "7 + 2",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 2,
+      "first_correct": true,
+      "corrected": false,
+      "final_digit": 9,
+      "storage_policy": "process_event_not_exercise_lookup"
+    }
+  ],
+  "inherited_feedback_events": [
+    {
+      "event_type": "arithmetic_feedback",
+      "case_id": "math2_0_plus_4",
+      "kind": "reward",
+      "submitted_digit": 4,
+      "reward": 0.88,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "arithmetic_feedback",
+      "case_id": "math2_4_plus_1",
+      "kind": "reward",
+      "submitted_digit": 5,
+      "reward": 0.88,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "arithmetic_feedback",
+      "case_id": "math2_5_minus_0",
+      "kind": "reward",
+      "submitted_digit": 5,
+      "reward": 0.88,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "arithmetic_feedback",
+      "case_id": "math2_4_minus_3",
+      "kind": "punishment",
+      "submitted_digit": 2,
+      "reward": 0.0,
+      "punishment": 0.76,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "arithmetic_feedback",
+      "case_id": "math2_4_minus_3",
+      "kind": "reward_after_revision",
+      "submitted_digit": 1,
+      "reward": 0.82,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "arithmetic_feedback",
+      "case_id": "math2_1_plus_4",
+      "kind": "punishment",
+      "submitted_digit": 4,
+      "reward": 0.0,
+      "punishment": 0.76,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "arithmetic_feedback",
+      "case_id": "math2_1_plus_4",
+      "kind": "reward_after_revision",
+      "submitted_digit": 5,
+      "reward": 0.82,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "arithmetic_feedback",
+      "case_id": "math2_5_minus_2",
+      "kind": "reward",
+      "submitted_digit": 3,
+      "reward": 0.88,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_00_1_plus_7",
+      "round_index": 1,
+      "kind": "punishment",
+      "submitted_digit": 9,
+      "reward": 0.0,
+      "punishment": 0.78,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_00_1_plus_7",
+      "round_index": 1,
+      "kind": "reward_after_revision",
+      "submitted_digit": 8,
+      "reward": 0.84,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_01_5_plus_4",
+      "round_index": 1,
+      "kind": "reward",
+      "submitted_digit": 9,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_02_6_minus_6",
+      "round_index": 1,
+      "kind": "punishment",
+      "submitted_digit": 1,
+      "reward": 0.0,
+      "punishment": 0.78,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_02_6_minus_6",
+      "round_index": 1,
+      "kind": "reward_after_revision",
+      "submitted_digit": 0,
+      "reward": 0.84,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_03_9_minus_6",
+      "round_index": 1,
+      "kind": "reward",
+      "submitted_digit": 3,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_04_8_plus_1",
+      "round_index": 1,
+      "kind": "punishment",
+      "submitted_digit": 8,
+      "reward": 0.0,
+      "punishment": 0.78,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_04_8_plus_1",
+      "round_index": 1,
+      "kind": "reward_after_revision",
+      "submitted_digit": 9,
+      "reward": 0.84,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_05_9_minus_5",
+      "round_index": 1,
+      "kind": "reward",
+      "submitted_digit": 4,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_06_8_minus_3",
+      "round_index": 1,
+      "kind": "punishment",
+      "submitted_digit": 6,
+      "reward": 0.0,
+      "punishment": 0.78,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_06_8_minus_3",
+      "round_index": 1,
+      "kind": "reward_after_revision",
+      "submitted_digit": 5,
+      "reward": 0.84,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_07_5_minus_4",
+      "round_index": 1,
+      "kind": "reward",
+      "submitted_digit": 1,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_08_1_minus_1",
+      "round_index": 1,
+      "kind": "punishment",
+      "submitted_digit": 1,
+      "reward": 0.0,
+      "punishment": 0.78,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_08_1_minus_1",
+      "round_index": 1,
+      "kind": "reward_after_revision",
+      "submitted_digit": 0,
+      "reward": 0.84,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r01_09_8_minus_8",
+      "round_index": 1,
+      "kind": "reward",
+      "submitted_digit": 0,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_00_8_plus_1",
+      "round_index": 2,
+      "kind": "reward",
+      "submitted_digit": 9,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_01_6_minus_1",
+      "round_index": 2,
+      "kind": "punishment",
+      "submitted_digit": 6,
+      "reward": 0.0,
+      "punishment": 0.78,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_01_6_minus_1",
+      "round_index": 2,
+      "kind": "reward_after_revision",
+      "submitted_digit": 5,
+      "reward": 0.84,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_02_8_plus_0",
+      "round_index": 2,
+      "kind": "reward",
+      "submitted_digit": 8,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_03_8_minus_8",
+      "round_index": 2,
+      "kind": "reward",
+      "submitted_digit": 0,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_04_8_minus_6",
+      "round_index": 2,
+      "kind": "reward",
+      "submitted_digit": 2,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_05_7_plus_2",
+      "round_index": 2,
+      "kind": "punishment",
+      "submitted_digit": 8,
+      "reward": 0.0,
+      "punishment": 0.78,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_05_7_plus_2",
+      "round_index": 2,
+      "kind": "reward_after_revision",
+      "submitted_digit": 9,
+      "reward": 0.84,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_06_1_plus_7",
+      "round_index": 2,
+      "kind": "reward",
+      "submitted_digit": 8,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_07_2_minus_2",
+      "round_index": 2,
+      "kind": "reward",
+      "submitted_digit": 0,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_08_3_minus_2",
+      "round_index": 2,
+      "kind": "reward",
+      "submitted_digit": 1,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r02_09_9_plus_0",
+      "round_index": 2,
+      "kind": "reward",
+      "submitted_digit": 9,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r03_00_5_plus_3",
+      "round_index": 3,
+      "kind": "reward",
+      "submitted_digit": 8,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r03_01_5_plus_4",
+      "round_index": 3,
+      "kind": "reward",
+      "submitted_digit": 9,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r03_02_6_minus_0",
+      "round_index": 3,
+      "kind": "reward",
+      "submitted_digit": 6,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r03_03_4_plus_3",
+      "round_index": 3,
+      "kind": "punishment",
+      "submitted_digit": 8,
+      "reward": 0.0,
+      "punishment": 0.78,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r03_03_4_plus_3",
+      "round_index": 3,
+      "kind": "reward_after_revision",
+      "submitted_digit": 7,
+      "reward": 0.84,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r03_04_9_minus_4",
+      "round_index": 3,
+      "kind": "reward",
+      "submitted_digit": 5,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r03_05_6_plus_0",
+      "round_index": 3,
+      "kind": "reward",
+      "submitted_digit": 6,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r03_06_6_plus_1",
+      "round_index": 3,
+      "kind": "reward",
+      "submitted_digit": 7,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r03_07_1_plus_3",
+      "round_index": 3,
+      "kind": "reward",
+      "submitted_digit": 4,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r03_08_9_plus_0",
+      "round_index": 3,
+      "kind": "reward",
+      "submitted_digit": 9,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r03_09_7_minus_1",
+      "round_index": 3,
+      "kind": "reward",
+      "submitted_digit": 6,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r04_00_8_minus_6",
+      "round_index": 4,
+      "kind": "reward",
+      "submitted_digit": 2,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r04_01_5_plus_2",
+      "round_index": 4,
+      "kind": "reward",
+      "submitted_digit": 7,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r04_02_6_minus_6",
+      "round_index": 4,
+      "kind": "reward",
+      "submitted_digit": 0,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r04_03_8_minus_3",
+      "round_index": 4,
+      "kind": "reward",
+      "submitted_digit": 5,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r04_04_4_plus_2",
+      "round_index": 4,
+      "kind": "reward",
+      "submitted_digit": 6,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r04_05_9_minus_9",
+      "round_index": 4,
+      "kind": "reward",
+      "submitted_digit": 0,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r04_06_3_plus_6",
+      "round_index": 4,
+      "kind": "reward",
+      "submitted_digit": 9,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r04_07_9_minus_5",
+      "round_index": 4,
+      "kind": "reward",
+      "submitted_digit": 4,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r04_08_5_plus_0",
+      "round_index": 4,
+      "kind": "reward",
+      "submitted_digit": 5,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    },
+    {
+      "event_type": "math3_arithmetic_feedback",
+      "case_id": "math3_r04_09_7_plus_2",
+      "round_index": 4,
+      "kind": "reward",
+      "submitted_digit": 9,
+      "reward": 0.9,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_action_bias_without_replacing_answer"
+    }
+  ],
+  "inherited_revision_events": [
+    {
+      "event_type": "reread_recompute_replace",
+      "case_id": "math2_4_minus_3",
+      "wrong_digit": 2,
+      "corrected_digit": 1,
+      "count_step_count": 3,
+      "source": "recomputed_count_step_result",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "reread_recompute_replace",
+      "case_id": "math2_1_plus_4",
+      "wrong_digit": 4,
+      "corrected_digit": 5,
+      "count_step_count": 4,
+      "source": "recomputed_count_step_result",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math3_reread_recompute_replace",
+      "case_id": "math3_r01_00_1_plus_7",
+      "round_index": 1,
+      "wrong_digit": 9,
+      "corrected_digit": 8,
+      "count_step_count": 7,
+      "source": "recomputed_count_step_result",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math3_reread_recompute_replace",
+      "case_id": "math3_r01_02_6_minus_6",
+      "round_index": 1,
+      "wrong_digit": 1,
+      "corrected_digit": 0,
+      "count_step_count": 6,
+      "source": "recomputed_count_step_result",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math3_reread_recompute_replace",
+      "case_id": "math3_r01_04_8_plus_1",
+      "round_index": 1,
+      "wrong_digit": 8,
+      "corrected_digit": 9,
+      "count_step_count": 1,
+      "source": "recomputed_count_step_result",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math3_reread_recompute_replace",
+      "case_id": "math3_r01_06_8_minus_3",
+      "round_index": 1,
+      "wrong_digit": 6,
+      "corrected_digit": 5,
+      "count_step_count": 3,
+      "source": "recomputed_count_step_result",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math3_reread_recompute_replace",
+      "case_id": "math3_r01_08_1_minus_1",
+      "round_index": 1,
+      "wrong_digit": 1,
+      "corrected_digit": 0,
+      "count_step_count": 1,
+      "source": "recomputed_count_step_result",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math3_reread_recompute_replace",
+      "case_id": "math3_r02_01_6_minus_1",
+      "round_index": 2,
+      "wrong_digit": 6,
+      "corrected_digit": 5,
+      "count_step_count": 1,
+      "source": "recomputed_count_step_result",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math3_reread_recompute_replace",
+      "case_id": "math3_r02_05_7_plus_2",
+      "round_index": 2,
+      "wrong_digit": 8,
+      "corrected_digit": 9,
+      "count_step_count": 2,
+      "source": "recomputed_count_step_result",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math3_reread_recompute_replace",
+      "case_id": "math3_r03_03_4_plus_3",
+      "round_index": 3,
+      "wrong_digit": 8,
+      "corrected_digit": 7,
+      "count_step_count": 3,
+      "source": "recomputed_count_step_result",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    }
+  ],
+  "digit_extension_events": [
+    {
+      "event_type": "learn_digit_quantity_block",
+      "value": 6,
+      "symbol": "6",
+      "zh": "六",
+      "state_field_items": [
+        "digit::6",
+        "quantity::6",
+        "vision::dots::6",
+        "audio_digit::六"
+      ],
+      "storage_policy": "digit_quantity_audio_visual_block_not_exercise_result"
+    },
+    {
+      "event_type": "learn_digit_quantity_block",
+      "value": 7,
+      "symbol": "7",
+      "zh": "七",
+      "state_field_items": [
+        "digit::7",
+        "quantity::7",
+        "vision::dots::7",
+        "audio_digit::七"
+      ],
+      "storage_policy": "digit_quantity_audio_visual_block_not_exercise_result"
+    },
+    {
+      "event_type": "learn_digit_quantity_block",
+      "value": 8,
+      "symbol": "8",
+      "zh": "八",
+      "state_field_items": [
+        "digit::8",
+        "quantity::8",
+        "vision::dots::8",
+        "audio_digit::八"
+      ],
+      "storage_policy": "digit_quantity_audio_visual_block_not_exercise_result"
+    },
+    {
+      "event_type": "learn_digit_quantity_block",
+      "value": 9,
+      "symbol": "9",
+      "zh": "九",
+      "state_field_items": [
+        "digit::9",
+        "quantity::9",
+        "vision::dots::9",
+        "audio_digit::九"
+      ],
+      "storage_policy": "digit_quantity_audio_visual_block_not_exercise_result"
+    }
+  ],
+  "relation_extension_events": [
+    {
+      "event_type": "learn_successor_predecessor_relation",
+      "from_value": 5,
+      "to_value": 6,
+      "successor_label": "relation::successor::5_to_6",
+      "predecessor_label": "relation::predecessor::6_to_5",
+      "storage_policy": "ordinal_relation_not_exercise_result"
+    },
+    {
+      "event_type": "learn_successor_predecessor_relation",
+      "from_value": 6,
+      "to_value": 7,
+      "successor_label": "relation::successor::6_to_7",
+      "predecessor_label": "relation::predecessor::7_to_6",
+      "storage_policy": "ordinal_relation_not_exercise_result"
+    },
+    {
+      "event_type": "learn_successor_predecessor_relation",
+      "from_value": 7,
+      "to_value": 8,
+      "successor_label": "relation::successor::7_to_8",
+      "predecessor_label": "relation::predecessor::8_to_7",
+      "storage_policy": "ordinal_relation_not_exercise_result"
+    },
+    {
+      "event_type": "learn_successor_predecessor_relation",
+      "from_value": 8,
+      "to_value": 9,
+      "successor_label": "relation::successor::8_to_9",
+      "predecessor_label": "relation::predecessor::9_to_8",
+      "storage_policy": "ordinal_relation_not_exercise_result"
+    }
+  ],
+  "retention_round_summaries": [
+    {
+      "round_index": 1,
+      "case_count": 10,
+      "first_correct_count": 5,
+      "first_correct_rate": 0.5,
+      "final_correct_count": 10,
+      "final_correct_rate": 1.0,
+      "revision_count": 5,
+      "seed": 331
+    },
+    {
+      "round_index": 2,
+      "case_count": 10,
+      "first_correct_count": 8,
+      "first_correct_rate": 0.8,
+      "final_correct_count": 10,
+      "final_correct_rate": 1.0,
+      "revision_count": 2,
+      "seed": 332
+    },
+    {
+      "round_index": 3,
+      "case_count": 10,
+      "first_correct_count": 9,
+      "first_correct_rate": 0.9,
+      "final_correct_count": 10,
+      "final_correct_rate": 1.0,
+      "revision_count": 1,
+      "seed": 333
+    },
+    {
+      "round_index": 4,
+      "case_count": 10,
+      "first_correct_count": 10,
+      "first_correct_rate": 1.0,
+      "final_correct_count": 10,
+      "final_correct_rate": 1.0,
+      "revision_count": 0,
+      "seed": 334
+    }
+  ],
+  "place_value_events": [
+    {
+      "event_type": "learn_place_value_block",
+      "place_label": "place_value::ones",
+      "column_index": 0,
+      "state_field_items": [
+        "place_value::ones",
+        "column::0",
+        "action::move_math_focus"
+      ]
+    },
+    {
+      "event_type": "learn_place_value_block",
+      "place_label": "place_value::tens",
+      "column_index": 1,
+      "state_field_items": [
+        "place_value::tens",
+        "column::1",
+        "action::move_math_focus"
+      ]
+    }
+  ],
+  "carry_skill_events": [
+    {
+      "event_type": "learn_carry_process_schema",
+      "schema_label": "process_schema::carry_when_forward_crosses_9",
+      "state_field_items": [
+        "carry::one_to_next_column",
+        "action::carry_one",
+        "place_value::ones",
+        "place_value::tens"
+      ],
+      "policy": "process_schema_not_exercise_result"
+    }
+  ],
+  "borrow_skill_events": [
+    {
+      "event_type": "learn_borrow_process_schema",
+      "schema_label": "process_schema::borrow_when_ones_insufficient",
+      "state_field_items": [
+        "borrow::one_from_next_column",
+        "action::borrow_one",
+        "place_value::ones",
+        "place_value::tens"
+      ],
+      "policy": "process_schema_not_exercise_result"
+    }
+  ],
+  "math4_practice_events": [
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_carry_8_plus_7",
+      "kind": "carry_add",
+      "prompt": "8 + 7",
+      "process_step_count": 8,
+      "first_correct": false,
+      "corrected": true,
+      "final_result": 15,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_carry_9_plus_4",
+      "kind": "carry_add",
+      "prompt": "9 + 4",
+      "process_step_count": 5,
+      "first_correct": true,
+      "corrected": false,
+      "final_result": 13,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_carry_6_plus_8",
+      "kind": "carry_add",
+      "prompt": "6 + 8",
+      "process_step_count": 9,
+      "first_correct": false,
+      "corrected": true,
+      "final_result": 14,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_carry_7_plus_6",
+      "kind": "carry_add",
+      "prompt": "7 + 6",
+      "process_step_count": 7,
+      "first_correct": true,
+      "corrected": false,
+      "final_result": 13,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_carry_5_plus_9",
+      "kind": "carry_add",
+      "prompt": "5 + 9",
+      "process_step_count": 10,
+      "first_correct": true,
+      "corrected": false,
+      "final_result": 14,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_carry_4_plus_8",
+      "kind": "carry_add",
+      "prompt": "4 + 8",
+      "process_step_count": 9,
+      "first_correct": false,
+      "corrected": true,
+      "final_result": 12,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_carry_3_plus_9",
+      "kind": "carry_add",
+      "prompt": "3 + 9",
+      "process_step_count": 10,
+      "first_correct": true,
+      "corrected": false,
+      "final_result": 12,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_carry_2_plus_9",
+      "kind": "carry_add",
+      "prompt": "2 + 9",
+      "process_step_count": 10,
+      "first_correct": true,
+      "corrected": false,
+      "final_result": 11,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_borrow_13_minus_8",
+      "kind": "borrow_subtract",
+      "prompt": "13 - 8",
+      "process_step_count": 9,
+      "first_correct": false,
+      "corrected": true,
+      "final_result": 5,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_borrow_12_minus_7",
+      "kind": "borrow_subtract",
+      "prompt": "12 - 7",
+      "process_step_count": 8,
+      "first_correct": true,
+      "corrected": false,
+      "final_result": 5,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_borrow_15_minus_9",
+      "kind": "borrow_subtract",
+      "prompt": "15 - 9",
+      "process_step_count": 10,
+      "first_correct": false,
+      "corrected": true,
+      "final_result": 6,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_borrow_11_minus_6",
+      "kind": "borrow_subtract",
+      "prompt": "11 - 6",
+      "process_step_count": 7,
+      "first_correct": true,
+      "corrected": false,
+      "final_result": 5,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_borrow_14_minus_8",
+      "kind": "borrow_subtract",
+      "prompt": "14 - 8",
+      "process_step_count": 9,
+      "first_correct": true,
+      "corrected": false,
+      "final_result": 6,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_borrow_16_minus_9",
+      "kind": "borrow_subtract",
+      "prompt": "16 - 9",
+      "process_step_count": 10,
+      "first_correct": false,
+      "corrected": true,
+      "final_result": 7,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_borrow_10_minus_7",
+      "kind": "borrow_subtract",
+      "prompt": "10 - 7",
+      "process_step_count": 8,
+      "first_correct": true,
+      "corrected": false,
+      "final_result": 3,
+      "storage_policy": "process_event_not_exercise_lookup"
+    },
+    {
+      "event_type": "math4_process_arithmetic_practice",
+      "case_id": "math4_borrow_18_minus_9",
+      "kind": "borrow_subtract",
+      "prompt": "18 - 9",
+      "process_step_count": 10,
+      "first_correct": true,
+      "corrected": false,
+      "final_result": 9,
+      "storage_policy": "process_event_not_exercise_lookup"
+    }
+  ],
+  "math4_feedback_events": [
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_carry_8_plus_7",
+      "kind": "punishment",
+      "submitted_result": 5,
+      "reward": 0.0,
+      "punishment": 0.8,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_carry_8_plus_7",
+      "kind": "reward_after_revision",
+      "submitted_result": 15,
+      "reward": 0.86,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_carry_9_plus_4",
+      "kind": "reward",
+      "submitted_result": 13,
+      "reward": 0.92,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_carry_6_plus_8",
+      "kind": "punishment",
+      "submitted_result": 13,
+      "reward": 0.0,
+      "punishment": 0.8,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_carry_6_plus_8",
+      "kind": "reward_after_revision",
+      "submitted_result": 14,
+      "reward": 0.86,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_carry_7_plus_6",
+      "kind": "reward",
+      "submitted_result": 13,
+      "reward": 0.92,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_carry_5_plus_9",
+      "kind": "reward",
+      "submitted_result": 14,
+      "reward": 0.92,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_carry_4_plus_8",
+      "kind": "punishment",
+      "submitted_result": 2,
+      "reward": 0.0,
+      "punishment": 0.8,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_carry_4_plus_8",
+      "kind": "reward_after_revision",
+      "submitted_result": 12,
+      "reward": 0.86,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_carry_3_plus_9",
+      "kind": "reward",
+      "submitted_result": 12,
+      "reward": 0.92,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_carry_2_plus_9",
+      "kind": "reward",
+      "submitted_result": 11,
+      "reward": 0.92,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_borrow_13_minus_8",
+      "kind": "punishment",
+      "submitted_result": 3,
+      "reward": 0.0,
+      "punishment": 0.8,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_borrow_13_minus_8",
+      "kind": "reward_after_revision",
+      "submitted_result": 5,
+      "reward": 0.86,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_borrow_12_minus_7",
+      "kind": "reward",
+      "submitted_result": 5,
+      "reward": 0.92,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_borrow_15_minus_9",
+      "kind": "punishment",
+      "submitted_result": 5,
+      "reward": 0.0,
+      "punishment": 0.8,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_borrow_15_minus_9",
+      "kind": "reward_after_revision",
+      "submitted_result": 6,
+      "reward": 0.86,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_borrow_11_minus_6",
+      "kind": "reward",
+      "submitted_result": 5,
+      "reward": 0.92,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_borrow_14_minus_8",
+      "kind": "reward",
+      "submitted_result": 6,
+      "reward": 0.92,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_borrow_16_minus_9",
+      "kind": "punishment",
+      "submitted_result": 6,
+      "reward": 0.0,
+      "punishment": 0.8,
+      "feedback_sa": "action_feedback::arithmetic_wrong",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_borrow_16_minus_9",
+      "kind": "reward_after_revision",
+      "submitted_result": 7,
+      "reward": 0.86,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_borrow_10_minus_7",
+      "kind": "reward",
+      "submitted_result": 3,
+      "reward": 0.92,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    },
+    {
+      "event_type": "math4_process_feedback",
+      "case_id": "math4_borrow_18_minus_9",
+      "kind": "reward",
+      "submitted_result": 9,
+      "reward": 0.92,
+      "punishment": 0.0,
+      "feedback_sa": "action_feedback::arithmetic_correct",
+      "policy": "feedback_shapes_future_process_bias_without_replacing_result"
+    }
+  ],
+  "math4_revision_events": [
+    {
+      "event_type": "math4_reread_recompute_replace_process",
+      "case_id": "math4_carry_8_plus_7",
+      "wrong_result": 5,
+      "corrected_result": 15,
+      "missing_or_wrong_process": "missing_carry_marker",
+      "source": "recomputed_carry_borrow_process",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math4_reread_recompute_replace_process",
+      "case_id": "math4_carry_6_plus_8",
+      "wrong_result": 13,
+      "corrected_result": 14,
+      "missing_or_wrong_process": "ones_digit_slip",
+      "source": "recomputed_carry_borrow_process",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math4_reread_recompute_replace_process",
+      "case_id": "math4_carry_4_plus_8",
+      "wrong_result": 2,
+      "corrected_result": 12,
+      "missing_or_wrong_process": "missing_carry_marker",
+      "source": "recomputed_carry_borrow_process",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math4_reread_recompute_replace_process",
+      "case_id": "math4_borrow_13_minus_8",
+      "wrong_result": 3,
+      "corrected_result": 5,
+      "missing_or_wrong_process": "missing_borrow_regroup",
+      "source": "recomputed_carry_borrow_process",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math4_reread_recompute_replace_process",
+      "case_id": "math4_borrow_15_minus_9",
+      "wrong_result": 5,
+      "corrected_result": 6,
+      "missing_or_wrong_process": "ones_digit_slip",
+      "source": "recomputed_carry_borrow_process",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    },
+    {
+      "event_type": "math4_reread_recompute_replace_process",
+      "case_id": "math4_borrow_16_minus_9",
+      "wrong_result": 6,
+      "corrected_result": 7,
+      "missing_or_wrong_process": "missing_borrow_regroup",
+      "source": "recomputed_carry_borrow_process",
+      "policy": "revision_from_ap_recompute_without_external_solution_injection"
+    }
+  ],
+  "mastery_summary": {
+    "practice_count": 16,
+    "first_correct_count": 10,
+    "first_correct_rate": 0.625,
+    "final_correct_count": 16,
+    "final_correct_rate": 1.0,
+    "feedback_count": 22,
+    "reward_count": 16,
+    "punishment_count": 6,
+    "revision_count": 6,
+    "place_value_event_count": 2,
+    "carry_skill_event_count": 1,
+    "borrow_skill_event_count": 1,
+    "inherited_event_count": 136,
+    "new_event_count": 48,
+    "cumulative_event_count": 184
+  },
+  "forbidden_lookup_fields_absent": true
+}

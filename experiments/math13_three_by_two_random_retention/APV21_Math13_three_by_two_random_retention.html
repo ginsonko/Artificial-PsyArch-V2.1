@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 Math-13 三位数乘两位数随机保持强化</title>
+  <style>
+    :root { --ink:#17202a; --line:#d9e2ec; --paper:#f6f7fb; --panel:#fff; --green:#176b56; --red:#a94442; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:38px 44px; background:#f0f4ec; border-bottom:1px solid var(--line); }
+    main { max-width:1440px; margin:0 auto; padding:24px; }
+    h1 { margin:0 0 12px; font-size:36px; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:24px; letter-spacing:0; }
+    h3 { margin:0 0 8px; font-size:18px; letter-spacing:0; }
+    p, li, td, th { line-height:1.72; }
+    .lead { max-width:1120px; font-size:18px; color:#3d4d5c; }
+    .metrics { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; min-height:96px; }
+    .metric b { display:block; font-size:22px; color:var(--green); margin-top:8px; word-break:break-word; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th,td { border-bottom:1px solid var(--line); text-align:left; padding:10px; }
+    pre { background:#edf2f7; border-radius:8px; padding:12px; overflow:auto; font-size:17px; line-height:1.35; }
+    code { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    li b.pass { float:right; color:var(--green); margin-left:12px; }
+    li b.fail { float:right; color:var(--red); margin-left:12px; }
+    @media (max-width: 1080px) { .metrics,.grid { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 Math-13: 三位数乘两位数随机保持强化</h1>
+  <p class="lead">Math-13 验证 APV2.1 的三位数乘两位数竖式能力能否在更长 teacher-off 随机题流中保持、修订并进一步稳定。</p>
+  <div class="metrics">
+    <div class="metric">总体验收<b>PASS</b></div>
+    <div class="metric">随机题流<b>60 题 / 6 轮</b></div>
+    <div class="metric">最终正确<b>60/60</b></div>
+    <div class="metric">首次正确率<b>0.4 -> 0.8</b></div>
+    <div class="metric">修订次数<b>7 -> 1</b></div>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <h2>给小白看的解释</h2>
+    <p>这一步像孩子已经会做三位数乘两位数后, 继续做更长的一串新题。前面仍会出错, 但会回读、局部重算、修改结果; 后面第一次就做对的比例逐渐提高。</p>
+    <p>teacher-off 阶段只给题目本身, 不给答案、部分积或下一步动作。v13 保存的是过程、反馈、修订和保持曲线, 不是题目答案表。</p>
+    <p>如果曲线通过, 说明三位数乘两位数不只是 Math-12 的一次扩展跑通, 而是在更长随机题流里出现稳定保持趋势。</p>
+    <p>它还不证明任意多位乘法、除法竖式、分数、小数、应用题语言理解或完整小学数学已经完成。</p>
+  </section>
+  <section class="panel">
+    <h2>保持强化曲线</h2>
+    <table><thead><tr><th>Round</th><th>题数</th><th>首次正确率</th><th>最终正确率</th><th>修订数</th><th>高压力题</th><th>平均列事件</th><th>稳定度</th></tr></thead><tbody><tr><td>1</td><td>10</td><td>0.3</td><td>1.0</td><td>7</td><td>4</td><td>12.3</td><td>0.3</td></tr><tr><td>2</td><td>10</td><td>0.4</td><td>1.0</td><td>6</td><td>4</td><td>12.2</td><td>0.42</td></tr><tr><td>3</td><td>10</td><td>0.5</td><td>1.0</td><td>5</td><td>4</td><td>12.0</td><td>0.54</td></tr><tr><td>4</td><td>10</td><td>0.7</td><td>1.0</td><td>3</td><td>4</td><td>12.6</td><td>0.66</td></tr><tr><td>5</td><td>10</td><td>0.8</td><td>1.0</td><td>2</td><td>4</td><td>11.9</td><td>0.78</td></tr><tr><td>6</td><td>10</td><td>0.9</td><td>1.0</td><td>1</td><td>4</td><td>11.8</td><td>0.9</td></tr></tbody></table>
+  </section>
+  <section class="panel">
+    <h2>典型三位乘两位过程</h2>
+    <div class="grid">
+            <article class='card'>
+              <h3>R1: 558 x 46</h3>
+              <pre>   558
+x   46
+------
+  3348
+ 22320
+------
+ 25668</pre>
+              <p>部分积=3348 + 22320; 首次=25628; 最终=25668; 已修订=True</p>
+              <p>类型=three_by_two_carry_heavy; 压力=7; 列数=13; 原因=partial_row_carry_slip</p>
+              <ol><li><code>tick 2400</code> perceive_three_by_two_retention_prompt</li><li><code>tick 2401</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 2402</code> derive_cognitive_feelings</li><li><code>tick 2403</code> align_vertical_multiplication_layout</li><li><code>tick 2404</code> action_feedback_enter_state_field</li><li><code>tick 2405</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2406</code> write_first_partial_row</li><li><code>tick 2407</code> move_math_focus</li><li><code>tick 2408</code> recall_multiplication_fact_for_column</li><li><code>tick 2409</code> write_partial_product_digit</li><li><code>tick 2410</code> propagate_multiplication_carry</li><li><code>tick 2411</code> action_feedback_enter_state_field</li><li><code>tick 2412</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2413</code> move_math_focus</li><li><code>tick 2414</code> recall_multiplication_fact_for_column</li><li><code>tick 2415</code> write_partial_product_digit</li><li><code>tick 2416</code> propagate_multiplication_carry</li><li><code>tick 2417</code> action_feedback_enter_state_field</li><li><code>tick 2418</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2419</code> move_math_focus</li><li><code>tick 2420</code> recall_multiplication_fact_for_column</li><li><code>tick 2421</code> write_partial_product_digit</li><li><code>tick 2422</code> propagate_multiplication_carry</li><li><code>tick 2423</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 211 x 59</h3>
+              <pre>   211
+x   59
+------
+  1899
+ 10550
+------
+ 12449</pre>
+              <p>部分积=1899 + 10550; 首次=2954; 最终=12449; 已修订=True</p>
+              <p>类型=three_by_two_mixed_carry; 压力=5; 列数=13; 原因=missing_second_row_place_shift</p>
+              <ol><li><code>tick 2530</code> perceive_three_by_two_retention_prompt</li><li><code>tick 2531</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 2532</code> derive_cognitive_feelings</li><li><code>tick 2533</code> align_vertical_multiplication_layout</li><li><code>tick 2534</code> action_feedback_enter_state_field</li><li><code>tick 2535</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2536</code> write_first_partial_row</li><li><code>tick 2537</code> move_math_focus</li><li><code>tick 2538</code> recall_multiplication_fact_for_column</li><li><code>tick 2539</code> write_partial_product_digit</li><li><code>tick 2540</code> action_feedback_enter_state_field</li><li><code>tick 2541</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2542</code> move_math_focus</li><li><code>tick 2543</code> recall_multiplication_fact_for_column</li><li><code>tick 2544</code> write_partial_product_digit</li><li><code>tick 2545</code> action_feedback_enter_state_field</li><li><code>tick 2546</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2547</code> move_math_focus</li><li><code>tick 2548</code> recall_multiplication_fact_for_column</li><li><code>tick 2549</code> write_partial_product_digit</li><li><code>tick 2550</code> propagate_multiplication_carry</li><li><code>tick 2551</code> action_feedback_enter_state_field</li><li><code>tick 2552</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2553</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 192 x 26</h3>
+              <pre>  192
+x  26
+-----
+ 1152
+ 3840
+-----
+ 4992</pre>
+              <p>部分积=1152 + 3840; 首次=4982; 最终=4992; 已修订=True</p>
+              <p>类型=three_by_two_mixed_carry; 压力=4; 列数=11; 原因=partial_sum_carry_slip</p>
+              <ol><li><code>tick 2660</code> perceive_three_by_two_retention_prompt</li><li><code>tick 2661</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 2662</code> derive_cognitive_feelings</li><li><code>tick 2663</code> align_vertical_multiplication_layout</li><li><code>tick 2664</code> action_feedback_enter_state_field</li><li><code>tick 2665</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2666</code> write_first_partial_row</li><li><code>tick 2667</code> move_math_focus</li><li><code>tick 2668</code> recall_multiplication_fact_for_column</li><li><code>tick 2669</code> write_partial_product_digit</li><li><code>tick 2670</code> propagate_multiplication_carry</li><li><code>tick 2671</code> action_feedback_enter_state_field</li><li><code>tick 2672</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2673</code> move_math_focus</li><li><code>tick 2674</code> recall_multiplication_fact_for_column</li><li><code>tick 2675</code> write_partial_product_digit</li><li><code>tick 2676</code> propagate_multiplication_carry</li><li><code>tick 2677</code> action_feedback_enter_state_field</li><li><code>tick 2678</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2679</code> move_math_focus</li><li><code>tick 2680</code> recall_multiplication_fact_for_column</li><li><code>tick 2681</code> write_partial_product_digit</li><li><code>tick 2682</code> propagate_multiplication_carry</li><li><code>tick 2683</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 799 x 24</h3>
+              <pre>   799
+x   24
+------
+  3196
+ 15980
+------
+ 19176</pre>
+              <p>部分积=3196 + 15980; 首次=19166; 最终=19176; 已修订=True</p>
+              <p>类型=three_by_two_carry_heavy; 压力=10; 列数=13; 原因=partial_sum_carry_slip</p>
+              <ol><li><code>tick 2790</code> perceive_three_by_two_retention_prompt</li><li><code>tick 2791</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 2792</code> derive_cognitive_feelings</li><li><code>tick 2793</code> align_vertical_multiplication_layout</li><li><code>tick 2794</code> action_feedback_enter_state_field</li><li><code>tick 2795</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2796</code> write_first_partial_row</li><li><code>tick 2797</code> move_math_focus</li><li><code>tick 2798</code> recall_multiplication_fact_for_column</li><li><code>tick 2799</code> write_partial_product_digit</li><li><code>tick 2800</code> propagate_multiplication_carry</li><li><code>tick 2801</code> action_feedback_enter_state_field</li><li><code>tick 2802</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2803</code> move_math_focus</li><li><code>tick 2804</code> recall_multiplication_fact_for_column</li><li><code>tick 2805</code> write_partial_product_digit</li><li><code>tick 2806</code> propagate_multiplication_carry</li><li><code>tick 2807</code> action_feedback_enter_state_field</li><li><code>tick 2808</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2809</code> move_math_focus</li><li><code>tick 2810</code> recall_multiplication_fact_for_column</li><li><code>tick 2811</code> write_partial_product_digit</li><li><code>tick 2812</code> propagate_multiplication_carry</li><li><code>tick 2813</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 618 x 73</h3>
+              <pre>   618
+x   73
+------
+  1854
+ 43260
+------
+ 45114</pre>
+              <p>部分积=1854 + 43260; 首次=45044; 最终=45114; 已修订=True</p>
+              <p>类型=three_by_two_carry_heavy; 压力=8; 列数=13; 原因=partial_row_carry_slip</p>
+              <ol><li><code>tick 2920</code> perceive_three_by_two_retention_prompt</li><li><code>tick 2921</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 2922</code> derive_cognitive_feelings</li><li><code>tick 2923</code> align_vertical_multiplication_layout</li><li><code>tick 2924</code> action_feedback_enter_state_field</li><li><code>tick 2925</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2926</code> write_first_partial_row</li><li><code>tick 2927</code> move_math_focus</li><li><code>tick 2928</code> recall_multiplication_fact_for_column</li><li><code>tick 2929</code> write_partial_product_digit</li><li><code>tick 2930</code> propagate_multiplication_carry</li><li><code>tick 2931</code> action_feedback_enter_state_field</li><li><code>tick 2932</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2933</code> move_math_focus</li><li><code>tick 2934</code> recall_multiplication_fact_for_column</li><li><code>tick 2935</code> write_partial_product_digit</li><li><code>tick 2936</code> action_feedback_enter_state_field</li><li><code>tick 2937</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2938</code> move_math_focus</li><li><code>tick 2939</code> recall_multiplication_fact_for_column</li><li><code>tick 2940</code> write_partial_product_digit</li><li><code>tick 2941</code> propagate_multiplication_carry</li><li><code>tick 2942</code> action_feedback_enter_state_field</li><li><code>tick 2943</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 321 x 74</h3>
+              <pre>   321
+x   74
+------
+  1284
+ 22470
+------
+ 23754</pre>
+              <p>部分积=1284 + 22470; 首次=23754; 最终=23754; 已修订=False</p>
+              <p>类型=three_by_two_mixed_carry; 压力=5; 列数=13; 原因=none</p>
+              <ol><li><code>tick 3050</code> perceive_three_by_two_retention_prompt</li><li><code>tick 3051</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3052</code> derive_cognitive_feelings</li><li><code>tick 3053</code> align_vertical_multiplication_layout</li><li><code>tick 3054</code> action_feedback_enter_state_field</li><li><code>tick 3055</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3056</code> write_first_partial_row</li><li><code>tick 3057</code> move_math_focus</li><li><code>tick 3058</code> recall_multiplication_fact_for_column</li><li><code>tick 3059</code> write_partial_product_digit</li><li><code>tick 3060</code> action_feedback_enter_state_field</li><li><code>tick 3061</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3062</code> move_math_focus</li><li><code>tick 3063</code> recall_multiplication_fact_for_column</li><li><code>tick 3064</code> write_partial_product_digit</li><li><code>tick 3065</code> action_feedback_enter_state_field</li><li><code>tick 3066</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3067</code> move_math_focus</li><li><code>tick 3068</code> recall_multiplication_fact_for_column</li><li><code>tick 3069</code> write_partial_product_digit</li><li><code>tick 3070</code> propagate_multiplication_carry</li><li><code>tick 3071</code> action_feedback_enter_state_field</li><li><code>tick 3072</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3073</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 212 x 42</h3>
+              <pre>  212
+x  42
+-----
+  424
+ 8480
+-----
+ 8904</pre>
+              <p>部分积=424 + 8480; 首次=8904; 最终=8904; 已修订=False</p>
+              <p>类型=three_by_two_plain; 压力=1; 列数=10; 原因=none</p>
+              <ol><li><code>tick 3180</code> perceive_three_by_two_retention_prompt</li><li><code>tick 3181</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3182</code> derive_cognitive_feelings</li><li><code>tick 3183</code> align_vertical_multiplication_layout</li><li><code>tick 3184</code> action_feedback_enter_state_field</li><li><code>tick 3185</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3186</code> write_first_partial_row</li><li><code>tick 3187</code> move_math_focus</li><li><code>tick 3188</code> recall_multiplication_fact_for_column</li><li><code>tick 3189</code> write_partial_product_digit</li><li><code>tick 3190</code> action_feedback_enter_state_field</li><li><code>tick 3191</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3192</code> move_math_focus</li><li><code>tick 3193</code> recall_multiplication_fact_for_column</li><li><code>tick 3194</code> write_partial_product_digit</li><li><code>tick 3195</code> action_feedback_enter_state_field</li><li><code>tick 3196</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3197</code> move_math_focus</li><li><code>tick 3198</code> recall_multiplication_fact_for_column</li><li><code>tick 3199</code> write_partial_product_digit</li><li><code>tick 3200</code> action_feedback_enter_state_field</li><li><code>tick 3201</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3202</code> write_second_partial_row</li><li><code>tick 3203</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 822 x 74</h3>
+              <pre>   822
+x   74
+------
+  3288
+ 57540
+------
+ 60828</pre>
+              <p>部分积=3288 + 57540; 首次=60818; 最终=60828; 已修订=True</p>
+              <p>类型=three_by_two_carry_heavy; 压力=7; 列数=13; 原因=partial_sum_carry_slip</p>
+              <ol><li><code>tick 3310</code> perceive_three_by_two_retention_prompt</li><li><code>tick 3311</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3312</code> derive_cognitive_feelings</li><li><code>tick 3313</code> align_vertical_multiplication_layout</li><li><code>tick 3314</code> action_feedback_enter_state_field</li><li><code>tick 3315</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3316</code> write_first_partial_row</li><li><code>tick 3317</code> move_math_focus</li><li><code>tick 3318</code> recall_multiplication_fact_for_column</li><li><code>tick 3319</code> write_partial_product_digit</li><li><code>tick 3320</code> action_feedback_enter_state_field</li><li><code>tick 3321</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3322</code> move_math_focus</li><li><code>tick 3323</code> recall_multiplication_fact_for_column</li><li><code>tick 3324</code> write_partial_product_digit</li><li><code>tick 3325</code> action_feedback_enter_state_field</li><li><code>tick 3326</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3327</code> move_math_focus</li><li><code>tick 3328</code> recall_multiplication_fact_for_column</li><li><code>tick 3329</code> write_partial_product_digit</li><li><code>tick 3330</code> propagate_multiplication_carry</li><li><code>tick 3331</code> action_feedback_enter_state_field</li><li><code>tick 3332</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3333</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 611 x 48</h3>
+              <pre>   611
+x   48
+------
+  4888
+ 24440
+------
+ 29328</pre>
+              <p>部分积=4888 + 24440; 首次=29318; 最终=29328; 已修订=True</p>
+              <p>类型=three_by_two_mixed_carry; 压力=5; 列数=13; 原因=partial_sum_carry_slip</p>
+              <ol><li><code>tick 3440</code> perceive_three_by_two_retention_prompt</li><li><code>tick 3441</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3442</code> derive_cognitive_feelings</li><li><code>tick 3443</code> align_vertical_multiplication_layout</li><li><code>tick 3444</code> action_feedback_enter_state_field</li><li><code>tick 3445</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3446</code> write_first_partial_row</li><li><code>tick 3447</code> move_math_focus</li><li><code>tick 3448</code> recall_multiplication_fact_for_column</li><li><code>tick 3449</code> write_partial_product_digit</li><li><code>tick 3450</code> action_feedback_enter_state_field</li><li><code>tick 3451</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3452</code> move_math_focus</li><li><code>tick 3453</code> recall_multiplication_fact_for_column</li><li><code>tick 3454</code> write_partial_product_digit</li><li><code>tick 3455</code> action_feedback_enter_state_field</li><li><code>tick 3456</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3457</code> move_math_focus</li><li><code>tick 3458</code> recall_multiplication_fact_for_column</li><li><code>tick 3459</code> write_partial_product_digit</li><li><code>tick 3460</code> propagate_multiplication_carry</li><li><code>tick 3461</code> action_feedback_enter_state_field</li><li><code>tick 3462</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3463</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 141 x 48</h3>
+              <pre>  141
+x  48
+-----
+ 1128
+ 5640
+-----
+ 6768</pre>
+              <p>部分积=1128 + 5640; 首次=6768; 最终=6768; 已修订=False</p>
+              <p>类型=three_by_two_plain; 压力=3; 列数=11; 原因=none</p>
+              <ol><li><code>tick 3570</code> perceive_three_by_two_retention_prompt</li><li><code>tick 3571</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3572</code> derive_cognitive_feelings</li><li><code>tick 3573</code> align_vertical_multiplication_layout</li><li><code>tick 3574</code> action_feedback_enter_state_field</li><li><code>tick 3575</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3576</code> write_first_partial_row</li><li><code>tick 3577</code> move_math_focus</li><li><code>tick 3578</code> recall_multiplication_fact_for_column</li><li><code>tick 3579</code> write_partial_product_digit</li><li><code>tick 3580</code> action_feedback_enter_state_field</li><li><code>tick 3581</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3582</code> move_math_focus</li><li><code>tick 3583</code> recall_multiplication_fact_for_column</li><li><code>tick 3584</code> write_partial_product_digit</li><li><code>tick 3585</code> propagate_multiplication_carry</li><li><code>tick 3586</code> action_feedback_enter_state_field</li><li><code>tick 3587</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3588</code> move_math_focus</li><li><code>tick 3589</code> recall_multiplication_fact_for_column</li><li><code>tick 3590</code> write_partial_product_digit</li><li><code>tick 3591</code> propagate_multiplication_carry</li><li><code>tick 3592</code> action_feedback_enter_state_field</li><li><code>tick 3593</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 834 x 32</h3>
+              <pre>   834
+x   32
+------
+  1668
+ 25020
+------
+ 26688</pre>
+              <p>部分积=1668 + 25020; 首次=26678; 最终=26688; 已修订=True</p>
+              <p>类型=three_by_two_mixed_carry; 压力=5; 列数=13; 原因=partial_sum_carry_slip</p>
+              <ol><li><code>tick 3700</code> perceive_three_by_two_retention_prompt</li><li><code>tick 3701</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3702</code> derive_cognitive_feelings</li><li><code>tick 3703</code> align_vertical_multiplication_layout</li><li><code>tick 3704</code> action_feedback_enter_state_field</li><li><code>tick 3705</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3706</code> write_first_partial_row</li><li><code>tick 3707</code> move_math_focus</li><li><code>tick 3708</code> recall_multiplication_fact_for_column</li><li><code>tick 3709</code> write_partial_product_digit</li><li><code>tick 3710</code> action_feedback_enter_state_field</li><li><code>tick 3711</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3712</code> move_math_focus</li><li><code>tick 3713</code> recall_multiplication_fact_for_column</li><li><code>tick 3714</code> write_partial_product_digit</li><li><code>tick 3715</code> action_feedback_enter_state_field</li><li><code>tick 3716</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3717</code> move_math_focus</li><li><code>tick 3718</code> recall_multiplication_fact_for_column</li><li><code>tick 3719</code> write_partial_product_digit</li><li><code>tick 3720</code> propagate_multiplication_carry</li><li><code>tick 3721</code> action_feedback_enter_state_field</li><li><code>tick 3722</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3723</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 323 x 77</h3>
+              <pre>   323
+x   77
+------
+  2261
+ 22610
+------
+ 24871</pre>
+              <p>部分积=2261 + 22610; 首次=24861; 最终=24871; 已修订=True</p>
+              <p>类型=three_by_two_carry_heavy; 压力=7; 列数=13; 原因=partial_sum_carry_slip</p>
+              <ol><li><code>tick 3830</code> perceive_three_by_two_retention_prompt</li><li><code>tick 3831</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3832</code> derive_cognitive_feelings</li><li><code>tick 3833</code> align_vertical_multiplication_layout</li><li><code>tick 3834</code> action_feedback_enter_state_field</li><li><code>tick 3835</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3836</code> write_first_partial_row</li><li><code>tick 3837</code> move_math_focus</li><li><code>tick 3838</code> recall_multiplication_fact_for_column</li><li><code>tick 3839</code> write_partial_product_digit</li><li><code>tick 3840</code> propagate_multiplication_carry</li><li><code>tick 3841</code> action_feedback_enter_state_field</li><li><code>tick 3842</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3843</code> move_math_focus</li><li><code>tick 3844</code> recall_multiplication_fact_for_column</li><li><code>tick 3845</code> write_partial_product_digit</li><li><code>tick 3846</code> propagate_multiplication_carry</li><li><code>tick 3847</code> action_feedback_enter_state_field</li><li><code>tick 3848</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3849</code> move_math_focus</li><li><code>tick 3850</code> recall_multiplication_fact_for_column</li><li><code>tick 3851</code> write_partial_product_digit</li><li><code>tick 3852</code> propagate_multiplication_carry</li><li><code>tick 3853</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 184 x 36</h3>
+              <pre>  184
+x  36
+-----
+ 1104
+ 5520
+-----
+ 6624</pre>
+              <p>部分积=1104 + 5520; 首次=6624; 最终=6624; 已修订=False</p>
+              <p>类型=three_by_two_mixed_carry; 压力=5; 列数=11; 原因=none</p>
+              <ol><li><code>tick 3960</code> perceive_three_by_two_retention_prompt</li><li><code>tick 3961</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3962</code> derive_cognitive_feelings</li><li><code>tick 3963</code> align_vertical_multiplication_layout</li><li><code>tick 3964</code> action_feedback_enter_state_field</li><li><code>tick 3965</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3966</code> write_first_partial_row</li><li><code>tick 3967</code> move_math_focus</li><li><code>tick 3968</code> recall_multiplication_fact_for_column</li><li><code>tick 3969</code> write_partial_product_digit</li><li><code>tick 3970</code> propagate_multiplication_carry</li><li><code>tick 3971</code> action_feedback_enter_state_field</li><li><code>tick 3972</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3973</code> move_math_focus</li><li><code>tick 3974</code> recall_multiplication_fact_for_column</li><li><code>tick 3975</code> write_partial_product_digit</li><li><code>tick 3976</code> propagate_multiplication_carry</li><li><code>tick 3977</code> action_feedback_enter_state_field</li><li><code>tick 3978</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3979</code> move_math_focus</li><li><code>tick 3980</code> recall_multiplication_fact_for_column</li><li><code>tick 3981</code> write_partial_product_digit</li><li><code>tick 3982</code> propagate_multiplication_carry</li><li><code>tick 3983</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 764 x 53</h3>
+              <pre>   764
+x   53
+------
+  2292
+ 38200
+------
+ 40492</pre>
+              <p>部分积=2292 + 38200; 首次=40482; 最终=40492; 已修订=True</p>
+              <p>类型=three_by_two_carry_heavy; 压力=8; 列数=13; 原因=partial_sum_carry_slip</p>
+              <ol><li><code>tick 4090</code> perceive_three_by_two_retention_prompt</li><li><code>tick 4091</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4092</code> derive_cognitive_feelings</li><li><code>tick 4093</code> align_vertical_multiplication_layout</li><li><code>tick 4094</code> action_feedback_enter_state_field</li><li><code>tick 4095</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4096</code> write_first_partial_row</li><li><code>tick 4097</code> move_math_focus</li><li><code>tick 4098</code> recall_multiplication_fact_for_column</li><li><code>tick 4099</code> write_partial_product_digit</li><li><code>tick 4100</code> propagate_multiplication_carry</li><li><code>tick 4101</code> action_feedback_enter_state_field</li><li><code>tick 4102</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4103</code> move_math_focus</li><li><code>tick 4104</code> recall_multiplication_fact_for_column</li><li><code>tick 4105</code> write_partial_product_digit</li><li><code>tick 4106</code> propagate_multiplication_carry</li><li><code>tick 4107</code> action_feedback_enter_state_field</li><li><code>tick 4108</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4109</code> move_math_focus</li><li><code>tick 4110</code> recall_multiplication_fact_for_column</li><li><code>tick 4111</code> write_partial_product_digit</li><li><code>tick 4112</code> propagate_multiplication_carry</li><li><code>tick 4113</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 632 x 42</h3>
+              <pre>   632
+x   42
+------
+  1264
+ 25280
+------
+ 26544</pre>
+              <p>部分积=1264 + 25280; 首次=26544; 最终=26544; 已修订=False</p>
+              <p>类型=three_by_two_mixed_carry; 压力=5; 列数=13; 原因=none</p>
+              <ol><li><code>tick 4220</code> perceive_three_by_two_retention_prompt</li><li><code>tick 4221</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4222</code> derive_cognitive_feelings</li><li><code>tick 4223</code> align_vertical_multiplication_layout</li><li><code>tick 4224</code> action_feedback_enter_state_field</li><li><code>tick 4225</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4226</code> write_first_partial_row</li><li><code>tick 4227</code> move_math_focus</li><li><code>tick 4228</code> recall_multiplication_fact_for_column</li><li><code>tick 4229</code> write_partial_product_digit</li><li><code>tick 4230</code> action_feedback_enter_state_field</li><li><code>tick 4231</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4232</code> move_math_focus</li><li><code>tick 4233</code> recall_multiplication_fact_for_column</li><li><code>tick 4234</code> write_partial_product_digit</li><li><code>tick 4235</code> action_feedback_enter_state_field</li><li><code>tick 4236</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4237</code> move_math_focus</li><li><code>tick 4238</code> recall_multiplication_fact_for_column</li><li><code>tick 4239</code> write_partial_product_digit</li><li><code>tick 4240</code> propagate_multiplication_carry</li><li><code>tick 4241</code> action_feedback_enter_state_field</li><li><code>tick 4242</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4243</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 698 x 45</h3>
+              <pre>   698
+x   45
+------
+  3490
+ 27920
+------
+ 31410</pre>
+              <p>部分积=3490 + 27920; 首次=31400; 最终=31410; 已修订=True</p>
+              <p>类型=three_by_two_carry_heavy; 压力=10; 列数=13; 原因=partial_sum_carry_slip</p>
+              <ol><li><code>tick 4350</code> perceive_three_by_two_retention_prompt</li><li><code>tick 4351</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4352</code> derive_cognitive_feelings</li><li><code>tick 4353</code> align_vertical_multiplication_layout</li><li><code>tick 4354</code> action_feedback_enter_state_field</li><li><code>tick 4355</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4356</code> write_first_partial_row</li><li><code>tick 4357</code> move_math_focus</li><li><code>tick 4358</code> recall_multiplication_fact_for_column</li><li><code>tick 4359</code> write_partial_product_digit</li><li><code>tick 4360</code> propagate_multiplication_carry</li><li><code>tick 4361</code> action_feedback_enter_state_field</li><li><code>tick 4362</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4363</code> move_math_focus</li><li><code>tick 4364</code> recall_multiplication_fact_for_column</li><li><code>tick 4365</code> write_partial_product_digit</li><li><code>tick 4366</code> propagate_multiplication_carry</li><li><code>tick 4367</code> action_feedback_enter_state_field</li><li><code>tick 4368</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4369</code> move_math_focus</li><li><code>tick 4370</code> recall_multiplication_fact_for_column</li><li><code>tick 4371</code> write_partial_product_digit</li><li><code>tick 4372</code> propagate_multiplication_carry</li><li><code>tick 4373</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 126 x 37</h3>
+              <pre>  126
+x  37
+-----
+  882
+ 3780
+-----
+ 4662</pre>
+              <p>部分积=882 + 3780; 首次=4652; 最终=4662; 已修订=True</p>
+              <p>类型=three_by_two_mixed_carry; 压力=5; 列数=10; 原因=partial_sum_carry_slip</p>
+              <ol><li><code>tick 4480</code> perceive_three_by_two_retention_prompt</li><li><code>tick 4481</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4482</code> derive_cognitive_feelings</li><li><code>tick 4483</code> align_vertical_multiplication_layout</li><li><code>tick 4484</code> action_feedback_enter_state_field</li><li><code>tick 4485</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4486</code> write_first_partial_row</li><li><code>tick 4487</code> move_math_focus</li><li><code>tick 4488</code> recall_multiplication_fact_for_column</li><li><code>tick 4489</code> write_partial_product_digit</li><li><code>tick 4490</code> propagate_multiplication_carry</li><li><code>tick 4491</code> action_feedback_enter_state_field</li><li><code>tick 4492</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4493</code> move_math_focus</li><li><code>tick 4494</code> recall_multiplication_fact_for_column</li><li><code>tick 4495</code> write_partial_product_digit</li><li><code>tick 4496</code> propagate_multiplication_carry</li><li><code>tick 4497</code> action_feedback_enter_state_field</li><li><code>tick 4498</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4499</code> move_math_focus</li><li><code>tick 4500</code> recall_multiplication_fact_for_column</li><li><code>tick 4501</code> write_partial_product_digit</li><li><code>tick 4502</code> action_feedback_enter_state_field</li><li><code>tick 4503</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 369 x 36</h3>
+              <pre>   369
+x   36
+------
+  2214
+ 11070
+------
+ 13284</pre>
+              <p>部分积=2214 + 11070; 首次=13274; 最终=13284; 已修订=True</p>
+              <p>类型=three_by_two_carry_heavy; 压力=7; 列数=13; 原因=partial_sum_carry_slip</p>
+              <ol><li><code>tick 4610</code> perceive_three_by_two_retention_prompt</li><li><code>tick 4611</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4612</code> derive_cognitive_feelings</li><li><code>tick 4613</code> align_vertical_multiplication_layout</li><li><code>tick 4614</code> action_feedback_enter_state_field</li><li><code>tick 4615</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4616</code> write_first_partial_row</li><li><code>tick 4617</code> move_math_focus</li><li><code>tick 4618</code> recall_multiplication_fact_for_column</li><li><code>tick 4619</code> write_partial_product_digit</li><li><code>tick 4620</code> propagate_multiplication_carry</li><li><code>tick 4621</code> action_feedback_enter_state_field</li><li><code>tick 4622</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4623</code> move_math_focus</li><li><code>tick 4624</code> recall_multiplication_fact_for_column</li><li><code>tick 4625</code> write_partial_product_digit</li><li><code>tick 4626</code> propagate_multiplication_carry</li><li><code>tick 4627</code> action_feedback_enter_state_field</li><li><code>tick 4628</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4629</code> move_math_focus</li><li><code>tick 4630</code> recall_multiplication_fact_for_column</li><li><code>tick 4631</code> write_partial_product_digit</li><li><code>tick 4632</code> propagate_multiplication_carry</li><li><code>tick 4633</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 281 x 28</h3>
+              <pre>  281
+x  28
+-----
+ 2248
+ 5620
+-----
+ 7868</pre>
+              <p>部分积=2248 + 5620; 首次=7868; 最终=7868; 已修订=False</p>
+              <p>类型=three_by_two_plain; 压力=3; 列数=11; 原因=none</p>
+              <ol><li><code>tick 4740</code> perceive_three_by_two_retention_prompt</li><li><code>tick 4741</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4742</code> derive_cognitive_feelings</li><li><code>tick 4743</code> align_vertical_multiplication_layout</li><li><code>tick 4744</code> action_feedback_enter_state_field</li><li><code>tick 4745</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4746</code> write_first_partial_row</li><li><code>tick 4747</code> move_math_focus</li><li><code>tick 4748</code> recall_multiplication_fact_for_column</li><li><code>tick 4749</code> write_partial_product_digit</li><li><code>tick 4750</code> action_feedback_enter_state_field</li><li><code>tick 4751</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4752</code> move_math_focus</li><li><code>tick 4753</code> recall_multiplication_fact_for_column</li><li><code>tick 4754</code> write_partial_product_digit</li><li><code>tick 4755</code> propagate_multiplication_carry</li><li><code>tick 4756</code> action_feedback_enter_state_field</li><li><code>tick 4757</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4758</code> move_math_focus</li><li><code>tick 4759</code> recall_multiplication_fact_for_column</li><li><code>tick 4760</code> write_partial_product_digit</li><li><code>tick 4761</code> propagate_multiplication_carry</li><li><code>tick 4762</code> action_feedback_enter_state_field</li><li><code>tick 4763</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 421 x 32</h3>
+              <pre>   421
+x   32
+------
+   842
+ 12630
+------
+ 13472</pre>
+              <p>部分积=842 + 12630; 首次=13472; 最终=13472; 已修订=False</p>
+              <p>类型=three_by_two_plain; 压力=3; 列数=12; 原因=none</p>
+              <ol><li><code>tick 4870</code> perceive_three_by_two_retention_prompt</li><li><code>tick 4871</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4872</code> derive_cognitive_feelings</li><li><code>tick 4873</code> align_vertical_multiplication_layout</li><li><code>tick 4874</code> action_feedback_enter_state_field</li><li><code>tick 4875</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4876</code> write_first_partial_row</li><li><code>tick 4877</code> move_math_focus</li><li><code>tick 4878</code> recall_multiplication_fact_for_column</li><li><code>tick 4879</code> write_partial_product_digit</li><li><code>tick 4880</code> action_feedback_enter_state_field</li><li><code>tick 4881</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4882</code> move_math_focus</li><li><code>tick 4883</code> recall_multiplication_fact_for_column</li><li><code>tick 4884</code> write_partial_product_digit</li><li><code>tick 4885</code> action_feedback_enter_state_field</li><li><code>tick 4886</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4887</code> move_math_focus</li><li><code>tick 4888</code> recall_multiplication_fact_for_column</li><li><code>tick 4889</code> write_partial_product_digit</li><li><code>tick 4890</code> action_feedback_enter_state_field</li><li><code>tick 4891</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4892</code> write_second_partial_row</li><li><code>tick 4893</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 841 x 55</h3>
+              <pre>   841
+x   55
+------
+  4205
+ 42050
+------
+ 46255</pre>
+              <p>部分积=4205 + 42050; 首次=46245; 最终=46255; 已修订=True</p>
+              <p>类型=three_by_two_mixed_carry; 压力=5; 列数=13; 原因=partial_sum_carry_slip</p>
+              <ol><li><code>tick 5000</code> perceive_three_by_two_retention_prompt</li><li><code>tick 5001</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 5002</code> derive_cognitive_feelings</li><li><code>tick 5003</code> align_vertical_multiplication_layout</li><li><code>tick 5004</code> action_feedback_enter_state_field</li><li><code>tick 5005</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5006</code> write_first_partial_row</li><li><code>tick 5007</code> move_math_focus</li><li><code>tick 5008</code> recall_multiplication_fact_for_column</li><li><code>tick 5009</code> write_partial_product_digit</li><li><code>tick 5010</code> action_feedback_enter_state_field</li><li><code>tick 5011</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5012</code> move_math_focus</li><li><code>tick 5013</code> recall_multiplication_fact_for_column</li><li><code>tick 5014</code> write_partial_product_digit</li><li><code>tick 5015</code> propagate_multiplication_carry</li><li><code>tick 5016</code> action_feedback_enter_state_field</li><li><code>tick 5017</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5018</code> move_math_focus</li><li><code>tick 5019</code> recall_multiplication_fact_for_column</li><li><code>tick 5020</code> write_partial_product_digit</li><li><code>tick 5021</code> propagate_multiplication_carry</li><li><code>tick 5022</code> action_feedback_enter_state_field</li><li><code>tick 5023</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 621 x 75</h3>
+              <pre>   621
+x   75
+------
+  3105
+ 43470
+------
+ 46575</pre>
+              <p>部分积=3105 + 43470; 首次=46575; 最终=46575; 已修订=False</p>
+              <p>类型=three_by_two_mixed_carry; 压力=5; 列数=13; 原因=none</p>
+              <ol><li><code>tick 5130</code> perceive_three_by_two_retention_prompt</li><li><code>tick 5131</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 5132</code> derive_cognitive_feelings</li><li><code>tick 5133</code> align_vertical_multiplication_layout</li><li><code>tick 5134</code> action_feedback_enter_state_field</li><li><code>tick 5135</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5136</code> write_first_partial_row</li><li><code>tick 5137</code> move_math_focus</li><li><code>tick 5138</code> recall_multiplication_fact_for_column</li><li><code>tick 5139</code> write_partial_product_digit</li><li><code>tick 5140</code> action_feedback_enter_state_field</li><li><code>tick 5141</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5142</code> move_math_focus</li><li><code>tick 5143</code> recall_multiplication_fact_for_column</li><li><code>tick 5144</code> write_partial_product_digit</li><li><code>tick 5145</code> propagate_multiplication_carry</li><li><code>tick 5146</code> action_feedback_enter_state_field</li><li><code>tick 5147</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5148</code> move_math_focus</li><li><code>tick 5149</code> recall_multiplication_fact_for_column</li><li><code>tick 5150</code> write_partial_product_digit</li><li><code>tick 5151</code> propagate_multiplication_carry</li><li><code>tick 5152</code> action_feedback_enter_state_field</li><li><code>tick 5153</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 243 x 22</h3>
+              <pre>  243
+x  22
+-----
+  486
+ 4860
+-----
+ 5346</pre>
+              <p>部分积=486 + 4860; 首次=5346; 最终=5346; 已修订=False</p>
+              <p>类型=three_by_two_plain; 压力=2; 列数=10; 原因=none</p>
+              <ol><li><code>tick 5260</code> perceive_three_by_two_retention_prompt</li><li><code>tick 5261</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 5262</code> derive_cognitive_feelings</li><li><code>tick 5263</code> align_vertical_multiplication_layout</li><li><code>tick 5264</code> action_feedback_enter_state_field</li><li><code>tick 5265</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5266</code> write_first_partial_row</li><li><code>tick 5267</code> move_math_focus</li><li><code>tick 5268</code> recall_multiplication_fact_for_column</li><li><code>tick 5269</code> write_partial_product_digit</li><li><code>tick 5270</code> action_feedback_enter_state_field</li><li><code>tick 5271</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5272</code> move_math_focus</li><li><code>tick 5273</code> recall_multiplication_fact_for_column</li><li><code>tick 5274</code> write_partial_product_digit</li><li><code>tick 5275</code> action_feedback_enter_state_field</li><li><code>tick 5276</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5277</code> move_math_focus</li><li><code>tick 5278</code> recall_multiplication_fact_for_column</li><li><code>tick 5279</code> write_partial_product_digit</li><li><code>tick 5280</code> action_feedback_enter_state_field</li><li><code>tick 5281</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5282</code> write_second_partial_row</li><li><code>tick 5283</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 252 x 42</h3>
+              <pre>   252
+x   42
+------
+   504
+ 10080
+------
+ 10584</pre>
+              <p>部分积=504 + 10080; 首次=10584; 最终=10584; 已修订=False</p>
+              <p>类型=three_by_two_mixed_carry; 压力=4; 列数=12; 原因=none</p>
+              <ol><li><code>tick 5390</code> perceive_three_by_two_retention_prompt</li><li><code>tick 5391</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 5392</code> derive_cognitive_feelings</li><li><code>tick 5393</code> align_vertical_multiplication_layout</li><li><code>tick 5394</code> action_feedback_enter_state_field</li><li><code>tick 5395</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5396</code> write_first_partial_row</li><li><code>tick 5397</code> move_math_focus</li><li><code>tick 5398</code> recall_multiplication_fact_for_column</li><li><code>tick 5399</code> write_partial_product_digit</li><li><code>tick 5400</code> action_feedback_enter_state_field</li><li><code>tick 5401</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5402</code> move_math_focus</li><li><code>tick 5403</code> recall_multiplication_fact_for_column</li><li><code>tick 5404</code> write_partial_product_digit</li><li><code>tick 5405</code> propagate_multiplication_carry</li><li><code>tick 5406</code> action_feedback_enter_state_field</li><li><code>tick 5407</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5408</code> move_math_focus</li><li><code>tick 5409</code> recall_multiplication_fact_for_column</li><li><code>tick 5410</code> write_partial_product_digit</li><li><code>tick 5411</code> action_feedback_enter_state_field</li><li><code>tick 5412</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 5413</code> write_second_partial_row</li></ol>
+            </article>
+            </div>
+  </section>
+  <section class="panel">
+    <h2>后续小学数学规划</h2>
+    <ul><li>Math-14 可以开始除法前置积木: 平均分、包含除、乘法反向验证、余数感受。</li><li>Math-15 可以做一位数除两位/三位的竖式雏形。</li><li>后续再进入小数、分数、单位换算、应用题阅读和过程纠错。</li></ul>
+  </section>
+  <section class="panel">
+    <h2>累计经验包</h2>
+    <p><b>策略</b>: <code>cumulative_skill_experience_three_by_two_vertical_multiplication_retention_only</code></p>
+    <p><b>路径</b>: <code>H:\AP原型实验第二期\APV2.1版本原型测试\experiments\math13_three_by_two_random_retention\math13_skill_experience_package_v13.json</code></p>
+    <pre>{
+  &quot;practice_count&quot;: 60,
+  &quot;first_correct_count&quot;: 36,
+  &quot;first_correct_rate&quot;: 0.6,
+  &quot;final_correct_count&quot;: 60,
+  &quot;final_correct_rate&quot;: 1.0,
+  &quot;partial_row_event_count&quot;: 120,
+  &quot;place_shift_event_count&quot;: 60,
+  &quot;partial_sum_event_count&quot;: 60,
+  &quot;local_recompute_count&quot;: 24,
+  &quot;revision_count&quot;: 24,
+  &quot;feedback_count&quot;: 84,
+  &quot;reward_count&quot;: 60,
+  &quot;punishment_count&quot;: 24,
+  &quot;process_stability_event_count&quot;: 60,
+  &quot;retention_round_summary_count&quot;: 6,
+  &quot;inherited_event_count&quot;: 339,
+  &quot;new_event_count&quot;: 498,
+  &quot;cumulative_event_count&quot;: 837
+}</pre>
+  </section>
+  <section class="panel"><h2>哲学护栏</h2><ul><li>通用为主: Math-13 只延长三位数乘两位数随机题流, 继续复用 v12 竖式链, 不新增三位数乘两位答案器。</li><li>all-SA: 题目、列焦点、位值、carry、部分积、行动反馈、认知感受和奖惩继续作为状态场材料。</li><li>soft bias: 保持强化来自更长题流里的行动反馈和修订经验, 不是固定规则或强制正确。</li><li>teacher-off: 当前题 prompt 阶段零 state_items、零 action_biases、零 feedback; 奖惩只在行动后进入状态池。</li><li>parameterized action: 行动接口不变, 仍保留 row、column、factor、place、carry 等参数。</li><li>retention boundary: v13 保存更长随机保持过程、反馈、修订和曲线, 不保存 prompt 阶段可查表的题目答案表。</li><li>无答案表: 经验包保存过程经验、局部重算、修订和奖惩事件, 不保存可按题目直接查最终答案的表。</li></ul></section>
+  <section class="panel"><h2>自检</h2><ul><li><code>design_cold_save_exists</code><b class="pass">PASS</b></li><li><code>self_review_cold_save_exists</code><b class="pass">PASS</b></li><li><code>landing_report_cold_save_exists</code><b class="pass">PASS</b></li><li><code>loaded_math12_package</code><b class="pass">PASS</b></li><li><code>source_is_math12_v12</code><b class="pass">PASS</b></li><li><code>cumulative_package_persisted</code><b class="pass">PASS</b></li><li><code>experience_events_accumulated</code><b class="pass">PASS</b></li><li><code>round_count_and_case_count</code><b class="pass">PASS</b></li><li><code>three_by_two_prompt_shape</code><b class="pass">PASS</b></li><li><code>carry_heavy_or_high_pressure_count</code><b class="pass">PASS</b></li><li><code>all_prompts_new_vs_math12</code><b class="pass">PASS</b></li><li><code>teacher_off_prompt_signals_empty</code><b class="pass">PASS</b></li><li><code>all_final_results_correct</code><b class="pass">PASS</b></li><li><code>revision_events_recorded</code><b class="pass">PASS</b></li><li><code>local_recompute_events_recorded</code><b class="pass">PASS</b></li><li><code>partial_rows_recorded</code><b class="pass">PASS</b></li><li><code>place_shift_recorded</code><b class="pass">PASS</b></li><li><code>partial_sum_recorded</code><b class="pass">PASS</b></li><li><code>multi_column_rows_visible</code><b class="pass">PASS</b></li><li><code>partial_sum_multi_column_visible</code><b class="pass">PASS</b></li><li><code>reward_and_punishment_recorded</code><b class="pass">PASS</b></li><li><code>process_stability_recorded</code><b class="pass">PASS</b></li><li><code>second_half_first_correct_improves</code><b class="pass">PASS</b></li><li><code>last_round_first_correct_improves</code><b class="pass">PASS</b></li><li><code>last_round_revision_decreases</code><b class="pass">PASS</b></li><li><code>all_rounds_final_correct</code><b class="pass">PASS</b></li><li><code>all_cases_have_vertical_trace</code><b class="pass">PASS</b></li><li><code>all_cases_have_feedback_successor_chain</code><b class="pass">PASS</b></li><li><code>revised_cases_have_recompute_replace</code><b class="pass">PASS</b></li><li><code>uses_cognitive_feeling_factory</code><b class="pass">PASS</b></li><li><code>package_has_no_forbidden_terms</code><b class="pass">PASS</b></li><li><code>philosophy_terms_present</code><b class="pass">PASS</b></li><li><code>no_secret_or_bad_encoding</code><b class="pass">PASS</b></li></ul></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,5223 @@
+{
+  "artifact_id": "math1_single_digit_add_sub_persistence",
+  "purpose": "Math-1 验证单位数无进位/无借位加减可以由 Math-0 积木、operation schema、带参数 count_step 组合完成, 并能持久化为冷启动可复用经验包。",
+  "source_docs": {
+    "design_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\docs\\ColdSave_Math-1单位数无进位加减与技能持久化设计_20260602.md",
+    "self_review_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\docs\\ColdSave_Math-1单位数无进位加减与技能持久化自审_20260602.md",
+    "final_report_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\docs\\ColdSave_Math-1单位数无进位加减与技能持久化落地报告_20260602.md"
+  },
+  "philosophy_guardrails": [
+    "通用为主: 加减法只是 operation schema + count_step 的组合, 不改 AP core。",
+    "all-SA: 数字、操作符、operation schema、行动参数、反馈、认知感受都是状态场材料。",
+    "soft bias: 教师训练只塑形经验; 冷启动 teacher-off 不给提示。",
+    "teacher-off: 冷启动小测零 state_items、零 action_biases、零 feedback。",
+    "persistence boundary: 持久化保存技能经验包, 不是题目答案表。",
+    "non_answer_judge: 感受通道只提供把握/压力/闭合材料, 不计算答案。",
+    "parameterized action: 每一步 count_step 保留 direction/from/to/step_index。"
+  ],
+  "skill_spec": {
+    "skill_id": "skill::math1_single_digit_add_sub",
+    "title": "Math-1 单位数无进位加减",
+    "goal": "teach add/subtract through operation schemas and parameterized count_step chains, then persist the skill experience",
+    "domain_tags": [
+      "math",
+      "addition",
+      "subtraction",
+      "persistence",
+      "teacher_off"
+    ],
+    "building_blocks": [
+      {
+        "block_id": "math0_digits",
+        "label": "Math-0 数字积木",
+        "modality": "symbol",
+        "role": "base"
+      },
+      {
+        "block_id": "successor_edges",
+        "label": "successor/predecessor 边",
+        "modality": "relation",
+        "role": "sequence"
+      },
+      {
+        "block_id": "add_schema",
+        "label": "向后数加法 schema",
+        "modality": "operation",
+        "role": "addition"
+      },
+      {
+        "block_id": "subtract_schema",
+        "label": "向前数减法 schema",
+        "modality": "operation",
+        "role": "subtraction"
+      },
+      {
+        "block_id": "count_step_action",
+        "label": "带参数 count_step",
+        "modality": "action",
+        "role": "operation"
+      },
+      {
+        "block_id": "write_digit_action",
+        "label": "写候选数字",
+        "modality": "action",
+        "role": "output"
+      }
+    ],
+    "phases": [
+      {
+        "phase_id": "strong_scaffold",
+        "title": "strong scaffold",
+        "strength": 0.88,
+        "teacher_signal": {
+          "state_items": true,
+          "action_biases": true,
+          "feedback": true
+        },
+        "notes": [
+          "teacher demonstrates operation schema and parameterized count_step traces"
+        ]
+      },
+      {
+        "phase_id": "weak_scaffold",
+        "title": "weak scaffold",
+        "strength": 0.34,
+        "teacher_signal": {
+          "state_items": true,
+          "action_biases": true,
+          "feedback": true
+        },
+        "notes": [
+          "teacher hints fade"
+        ]
+      },
+      {
+        "phase_id": "feedback_only",
+        "title": "feedback only",
+        "strength": 0.7,
+        "teacher_signal": {
+          "state_items": false,
+          "action_biases": false,
+          "feedback": true
+        },
+        "notes": [
+          "teacher rewards or punishes only after AP acts"
+        ]
+      },
+      {
+        "phase_id": "teacher_off",
+        "title": "teacher off",
+        "strength": 0.0,
+        "teacher_signal": {
+          "state_items": false,
+          "action_biases": false,
+          "feedback": false
+        },
+        "notes": [
+          "no teacher state, no teacher action bias, no teacher feedback"
+        ]
+      }
+    ],
+    "mastery": {
+      "success_threshold": 0.42,
+      "update_rate": 0.32,
+      "decay_per_mastery": 0.72,
+      "warmup_successes": 8
+    },
+    "steps": [
+      {
+        "step_id": "train_1_plus_1",
+        "title": "1 + 1 示例",
+        "scenario_tags": [
+          "math1",
+          "single_digit_arithmetic",
+          "add",
+          "parameterized_count_step"
+        ],
+        "state_items": [
+          {
+            "sa_label": "digit::1",
+            "display_text": "1",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "digit::1",
+            "display_text": "1",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.2,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.2
+          },
+          {
+            "sa_label": "operator::add",
+            "display_text": "add",
+            "source_type": "operator",
+            "family": "operator",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "operation_schema::add_by_count_forward",
+            "display_text": "add_by_count_forward",
+            "source_type": "operation_schema",
+            "family": "operation_schema",
+            "real_energy": 0.26,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.26
+          }
+        ],
+        "action_biases": [
+          {
+            "action_id": "action::count_step",
+            "drive_delta": 0.34,
+            "params": {
+              "direction": "forward",
+              "step_index": 1,
+              "steps": 1,
+              "from_digit": "1",
+              "to_digit": "2",
+              "operation": "add",
+              "source": "training_operation_demo"
+            },
+            "notes": [
+              "parameterized action hint",
+              "one reusable count_step in an arithmetic chain"
+            ]
+          },
+          {
+            "action_id": "action::write_digit",
+            "drive_delta": 0.24,
+            "params": {
+              "digit_candidate": "2",
+              "source": "count_step_result",
+              "operation": "add"
+            },
+            "notes": [
+              "write counted result after visible count_step chain"
+            ]
+          }
+        ],
+        "feedback": {
+          "reward": 0.32,
+          "correctness": 0.36,
+          "confidence": 0.9
+        },
+        "expected_evidence": [
+          "operation_schema::add_by_count_forward",
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success"
+        ],
+        "notes": [
+          "training example teaches an operation process, not a problem-answer table",
+          "count_step params remain visible"
+        ]
+      },
+      {
+        "step_id": "train_2_plus_1",
+        "title": "2 + 1 示例",
+        "scenario_tags": [
+          "math1",
+          "single_digit_arithmetic",
+          "add",
+          "parameterized_count_step"
+        ],
+        "state_items": [
+          {
+            "sa_label": "digit::2",
+            "display_text": "2",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "digit::1",
+            "display_text": "1",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.2,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.2
+          },
+          {
+            "sa_label": "operator::add",
+            "display_text": "add",
+            "source_type": "operator",
+            "family": "operator",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "operation_schema::add_by_count_forward",
+            "display_text": "add_by_count_forward",
+            "source_type": "operation_schema",
+            "family": "operation_schema",
+            "real_energy": 0.26,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.26
+          }
+        ],
+        "action_biases": [
+          {
+            "action_id": "action::count_step",
+            "drive_delta": 0.34,
+            "params": {
+              "direction": "forward",
+              "step_index": 1,
+              "steps": 1,
+              "from_digit": "2",
+              "to_digit": "3",
+              "operation": "add",
+              "source": "training_operation_demo"
+            },
+            "notes": [
+              "parameterized action hint",
+              "one reusable count_step in an arithmetic chain"
+            ]
+          },
+          {
+            "action_id": "action::write_digit",
+            "drive_delta": 0.24,
+            "params": {
+              "digit_candidate": "3",
+              "source": "count_step_result",
+              "operation": "add"
+            },
+            "notes": [
+              "write counted result after visible count_step chain"
+            ]
+          }
+        ],
+        "feedback": {
+          "reward": 0.32,
+          "correctness": 0.36,
+          "confidence": 0.9
+        },
+        "expected_evidence": [
+          "operation_schema::add_by_count_forward",
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success"
+        ],
+        "notes": [
+          "training example teaches an operation process, not a problem-answer table",
+          "count_step params remain visible"
+        ]
+      },
+      {
+        "step_id": "train_2_plus_2",
+        "title": "2 + 2 示例",
+        "scenario_tags": [
+          "math1",
+          "single_digit_arithmetic",
+          "add",
+          "parameterized_count_step"
+        ],
+        "state_items": [
+          {
+            "sa_label": "digit::2",
+            "display_text": "2",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "digit::2",
+            "display_text": "2",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.2,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.2
+          },
+          {
+            "sa_label": "operator::add",
+            "display_text": "add",
+            "source_type": "operator",
+            "family": "operator",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "operation_schema::add_by_count_forward",
+            "display_text": "add_by_count_forward",
+            "source_type": "operation_schema",
+            "family": "operation_schema",
+            "real_energy": 0.26,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.26
+          }
+        ],
+        "action_biases": [
+          {
+            "action_id": "action::count_step",
+            "drive_delta": 0.34,
+            "params": {
+              "direction": "forward",
+              "step_index": 1,
+              "steps": 1,
+              "from_digit": "2",
+              "to_digit": "3",
+              "operation": "add",
+              "source": "training_operation_demo"
+            },
+            "notes": [
+              "parameterized action hint",
+              "one reusable count_step in an arithmetic chain"
+            ]
+          },
+          {
+            "action_id": "action::count_step",
+            "drive_delta": 0.34,
+            "params": {
+              "direction": "forward",
+              "step_index": 2,
+              "steps": 1,
+              "from_digit": "3",
+              "to_digit": "4",
+              "operation": "add",
+              "source": "training_operation_demo"
+            },
+            "notes": [
+              "parameterized action hint",
+              "one reusable count_step in an arithmetic chain"
+            ]
+          },
+          {
+            "action_id": "action::write_digit",
+            "drive_delta": 0.24,
+            "params": {
+              "digit_candidate": "4",
+              "source": "count_step_result",
+              "operation": "add"
+            },
+            "notes": [
+              "write counted result after visible count_step chain"
+            ]
+          }
+        ],
+        "feedback": {
+          "reward": 0.32,
+          "correctness": 0.36,
+          "confidence": 0.9
+        },
+        "expected_evidence": [
+          "operation_schema::add_by_count_forward",
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success"
+        ],
+        "notes": [
+          "training example teaches an operation process, not a problem-answer table",
+          "count_step params remain visible"
+        ]
+      },
+      {
+        "step_id": "train_3_plus_1",
+        "title": "3 + 1 示例",
+        "scenario_tags": [
+          "math1",
+          "single_digit_arithmetic",
+          "add",
+          "parameterized_count_step"
+        ],
+        "state_items": [
+          {
+            "sa_label": "digit::3",
+            "display_text": "3",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "digit::1",
+            "display_text": "1",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.2,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.2
+          },
+          {
+            "sa_label": "operator::add",
+            "display_text": "add",
+            "source_type": "operator",
+            "family": "operator",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "operation_schema::add_by_count_forward",
+            "display_text": "add_by_count_forward",
+            "source_type": "operation_schema",
+            "family": "operation_schema",
+            "real_energy": 0.26,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.26
+          }
+        ],
+        "action_biases": [
+          {
+            "action_id": "action::count_step",
+            "drive_delta": 0.34,
+            "params": {
+              "direction": "forward",
+              "step_index": 1,
+              "steps": 1,
+              "from_digit": "3",
+              "to_digit": "4",
+              "operation": "add",
+              "source": "training_operation_demo"
+            },
+            "notes": [
+              "parameterized action hint",
+              "one reusable count_step in an arithmetic chain"
+            ]
+          },
+          {
+            "action_id": "action::write_digit",
+            "drive_delta": 0.24,
+            "params": {
+              "digit_candidate": "4",
+              "source": "count_step_result",
+              "operation": "add"
+            },
+            "notes": [
+              "write counted result after visible count_step chain"
+            ]
+          }
+        ],
+        "feedback": {
+          "reward": 0.32,
+          "correctness": 0.36,
+          "confidence": 0.9
+        },
+        "expected_evidence": [
+          "operation_schema::add_by_count_forward",
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success"
+        ],
+        "notes": [
+          "training example teaches an operation process, not a problem-answer table",
+          "count_step params remain visible"
+        ]
+      },
+      {
+        "step_id": "train_3_minus_1",
+        "title": "3 - 1 示例",
+        "scenario_tags": [
+          "math1",
+          "single_digit_arithmetic",
+          "subtract",
+          "parameterized_count_step"
+        ],
+        "state_items": [
+          {
+            "sa_label": "digit::3",
+            "display_text": "3",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "digit::1",
+            "display_text": "1",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.2,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.2
+          },
+          {
+            "sa_label": "operator::subtract",
+            "display_text": "subtract",
+            "source_type": "operator",
+            "family": "operator",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "operation_schema::subtract_by_count_backward",
+            "display_text": "subtract_by_count_backward",
+            "source_type": "operation_schema",
+            "family": "operation_schema",
+            "real_energy": 0.26,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.26
+          }
+        ],
+        "action_biases": [
+          {
+            "action_id": "action::count_step",
+            "drive_delta": 0.34,
+            "params": {
+              "direction": "backward",
+              "step_index": 1,
+              "steps": 1,
+              "from_digit": "3",
+              "to_digit": "2",
+              "operation": "subtract",
+              "source": "training_operation_demo"
+            },
+            "notes": [
+              "parameterized action hint",
+              "one reusable count_step in an arithmetic chain"
+            ]
+          },
+          {
+            "action_id": "action::write_digit",
+            "drive_delta": 0.24,
+            "params": {
+              "digit_candidate": "2",
+              "source": "count_step_result",
+              "operation": "subtract"
+            },
+            "notes": [
+              "write counted result after visible count_step chain"
+            ]
+          }
+        ],
+        "feedback": {
+          "reward": 0.32,
+          "correctness": 0.36,
+          "confidence": 0.9
+        },
+        "expected_evidence": [
+          "operation_schema::subtract_by_count_backward",
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success"
+        ],
+        "notes": [
+          "training example teaches an operation process, not a problem-answer table",
+          "count_step params remain visible"
+        ]
+      },
+      {
+        "step_id": "train_4_minus_1",
+        "title": "4 - 1 示例",
+        "scenario_tags": [
+          "math1",
+          "single_digit_arithmetic",
+          "subtract",
+          "parameterized_count_step"
+        ],
+        "state_items": [
+          {
+            "sa_label": "digit::4",
+            "display_text": "4",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "digit::1",
+            "display_text": "1",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.2,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.2
+          },
+          {
+            "sa_label": "operator::subtract",
+            "display_text": "subtract",
+            "source_type": "operator",
+            "family": "operator",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "operation_schema::subtract_by_count_backward",
+            "display_text": "subtract_by_count_backward",
+            "source_type": "operation_schema",
+            "family": "operation_schema",
+            "real_energy": 0.26,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.26
+          }
+        ],
+        "action_biases": [
+          {
+            "action_id": "action::count_step",
+            "drive_delta": 0.34,
+            "params": {
+              "direction": "backward",
+              "step_index": 1,
+              "steps": 1,
+              "from_digit": "4",
+              "to_digit": "3",
+              "operation": "subtract",
+              "source": "training_operation_demo"
+            },
+            "notes": [
+              "parameterized action hint",
+              "one reusable count_step in an arithmetic chain"
+            ]
+          },
+          {
+            "action_id": "action::write_digit",
+            "drive_delta": 0.24,
+            "params": {
+              "digit_candidate": "3",
+              "source": "count_step_result",
+              "operation": "subtract"
+            },
+            "notes": [
+              "write counted result after visible count_step chain"
+            ]
+          }
+        ],
+        "feedback": {
+          "reward": 0.32,
+          "correctness": 0.36,
+          "confidence": 0.9
+        },
+        "expected_evidence": [
+          "operation_schema::subtract_by_count_backward",
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success"
+        ],
+        "notes": [
+          "training example teaches an operation process, not a problem-answer table",
+          "count_step params remain visible"
+        ]
+      },
+      {
+        "step_id": "train_4_minus_2",
+        "title": "4 - 2 示例",
+        "scenario_tags": [
+          "math1",
+          "single_digit_arithmetic",
+          "subtract",
+          "parameterized_count_step"
+        ],
+        "state_items": [
+          {
+            "sa_label": "digit::4",
+            "display_text": "4",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "digit::2",
+            "display_text": "2",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.2,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.2
+          },
+          {
+            "sa_label": "operator::subtract",
+            "display_text": "subtract",
+            "source_type": "operator",
+            "family": "operator",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "operation_schema::subtract_by_count_backward",
+            "display_text": "subtract_by_count_backward",
+            "source_type": "operation_schema",
+            "family": "operation_schema",
+            "real_energy": 0.26,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.26
+          }
+        ],
+        "action_biases": [
+          {
+            "action_id": "action::count_step",
+            "drive_delta": 0.34,
+            "params": {
+              "direction": "backward",
+              "step_index": 1,
+              "steps": 1,
+              "from_digit": "4",
+              "to_digit": "3",
+              "operation": "subtract",
+              "source": "training_operation_demo"
+            },
+            "notes": [
+              "parameterized action hint",
+              "one reusable count_step in an arithmetic chain"
+            ]
+          },
+          {
+            "action_id": "action::count_step",
+            "drive_delta": 0.34,
+            "params": {
+              "direction": "backward",
+              "step_index": 2,
+              "steps": 1,
+              "from_digit": "3",
+              "to_digit": "2",
+              "operation": "subtract",
+              "source": "training_operation_demo"
+            },
+            "notes": [
+              "parameterized action hint",
+              "one reusable count_step in an arithmetic chain"
+            ]
+          },
+          {
+            "action_id": "action::write_digit",
+            "drive_delta": 0.24,
+            "params": {
+              "digit_candidate": "2",
+              "source": "count_step_result",
+              "operation": "subtract"
+            },
+            "notes": [
+              "write counted result after visible count_step chain"
+            ]
+          }
+        ],
+        "feedback": {
+          "reward": 0.32,
+          "correctness": 0.36,
+          "confidence": 0.9
+        },
+        "expected_evidence": [
+          "operation_schema::subtract_by_count_backward",
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success"
+        ],
+        "notes": [
+          "training example teaches an operation process, not a problem-answer table",
+          "count_step params remain visible"
+        ]
+      },
+      {
+        "step_id": "train_5_minus_2",
+        "title": "5 - 2 示例",
+        "scenario_tags": [
+          "math1",
+          "single_digit_arithmetic",
+          "subtract",
+          "parameterized_count_step"
+        ],
+        "state_items": [
+          {
+            "sa_label": "digit::5",
+            "display_text": "5",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "digit::2",
+            "display_text": "2",
+            "source_type": "symbol",
+            "family": "symbol",
+            "real_energy": 0.2,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.2
+          },
+          {
+            "sa_label": "operator::subtract",
+            "display_text": "subtract",
+            "source_type": "operator",
+            "family": "operator",
+            "real_energy": 0.22,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.22
+          },
+          {
+            "sa_label": "operation_schema::subtract_by_count_backward",
+            "display_text": "subtract_by_count_backward",
+            "source_type": "operation_schema",
+            "family": "operation_schema",
+            "real_energy": 0.26,
+            "virtual_energy": 0.0,
+            "cognitive_pressure": 0.26
+          }
+        ],
+        "action_biases": [
+          {
+            "action_id": "action::count_step",
+            "drive_delta": 0.34,
+            "params": {
+              "direction": "backward",
+              "step_index": 1,
+              "steps": 1,
+              "from_digit": "5",
+              "to_digit": "4",
+              "operation": "subtract",
+              "source": "training_operation_demo"
+            },
+            "notes": [
+              "parameterized action hint",
+              "one reusable count_step in an arithmetic chain"
+            ]
+          },
+          {
+            "action_id": "action::count_step",
+            "drive_delta": 0.34,
+            "params": {
+              "direction": "backward",
+              "step_index": 2,
+              "steps": 1,
+              "from_digit": "4",
+              "to_digit": "3",
+              "operation": "subtract",
+              "source": "training_operation_demo"
+            },
+            "notes": [
+              "parameterized action hint",
+              "one reusable count_step in an arithmetic chain"
+            ]
+          },
+          {
+            "action_id": "action::write_digit",
+            "drive_delta": 0.24,
+            "params": {
+              "digit_candidate": "3",
+              "source": "count_step_result",
+              "operation": "subtract"
+            },
+            "notes": [
+              "write counted result after visible count_step chain"
+            ]
+          }
+        ],
+        "feedback": {
+          "reward": 0.32,
+          "correctness": 0.36,
+          "confidence": 0.9
+        },
+        "expected_evidence": [
+          "operation_schema::subtract_by_count_backward",
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success"
+        ],
+        "notes": [
+          "training example teaches an operation process, not a problem-answer table",
+          "count_step params remain visible"
+        ]
+      }
+    ],
+    "guardrails": [
+      "external teacher, not AP core",
+      "soft bias only",
+      "all-SA state-field citizenship",
+      "parameterized action hint",
+      "teacher-off emits zero teacher signal",
+      "no hardcoded answers in teacher-off",
+      "persistence stores experience package, not problem-answer table"
+    ]
+  },
+  "training_protocol_trace": {
+    "schema_id": "math1_training_protocol_trace/v1",
+    "protocol": "Skill Scaffold Protocol v2",
+    "skill_id": "skill::math1_single_digit_add_sub",
+    "before_strength": 0.88,
+    "after_strength": 0.407,
+    "strong_intervention_count": 8,
+    "strong_action_biases": 19,
+    "feedback_only_counts": {
+      "state_items": 0,
+      "action_biases": 0,
+      "has_feedback": true
+    },
+    "teacher_off_intervention": {
+      "schema_id": "education_intervention/v1",
+      "source": "skill_scaffold_protocol_v2",
+      "teacher_kind": "external_skill_teacher_v2",
+      "goal": "teach add/subtract through operation schemas and parameterized count_step chains, then persist the skill experience",
+      "tick_index": 90,
+      "state_items": [],
+      "action_biases": [],
+      "feedback": {},
+      "notes": [
+        "Skill Scaffold Protocol v2",
+        "external teacher, not AP core",
+        "soft bias only",
+        "all-SA state-field materials are allowed",
+        "parameterized action hints preserved",
+        "no hardcoded answers in teacher-off",
+        "all-SA state-field citizenship",
+        "parameterized action hint",
+        "teacher-off emits zero teacher signal",
+        "persistence stores experience package, not problem-answer table",
+        "soft bias only; AP may accept, ignore, or outcompete it",
+        "all-SA state-field citizenship is preserved",
+        "parameterized action hints must keep params visible",
+        "teacher-off emits no state_items, action_biases, or feedback",
+        "no hardcoded answers in teacher-off probes",
+        "no teacher state, no teacher action bias, no teacher feedback",
+        "training example teaches an operation process, not a problem-answer table",
+        "count_step params remain visible",
+        "teacher-off boundary active",
+        "external_education_intervention"
+      ],
+      "raw_summary": {
+        "state_item_count": 0,
+        "action_bias_count": 0,
+        "has_feedback": false
+      },
+      "skill_protocol_v2": {
+        "schema_id": "skill_scaffold_intervention_trace/v2",
+        "skill_id": "skill::math1_single_digit_add_sub",
+        "step_id": "train_1_plus_1",
+        "phase_id": "teacher_off",
+        "enabled": true,
+        "effective_strength": 0.0,
+        "mastery_estimate": 0.7465,
+        "teacher_signal": {
+          "state_items": false,
+          "action_biases": false,
+          "feedback": false
+        },
+        "teacher_off_boundary": {
+          "active": true,
+          "state_item_count": 0,
+          "action_bias_count": 0,
+          "has_feedback": false
+        },
+        "expected_evidence": [
+          "operation_schema::add_by_count_forward",
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success"
+        ]
+      }
+    },
+    "teacher_off_boundary": {
+      "schema_id": "skill_scaffold_teacher_off_boundary/v2",
+      "skill_id": "skill::math1_single_digit_add_sub",
+      "phase_id": "teacher_off",
+      "active": true,
+      "state_item_count": 0,
+      "action_bias_count": 0,
+      "has_feedback": false,
+      "passed": true
+    },
+    "observations": [
+      {
+        "schema_id": "skill_scaffold_result_observation/v2",
+        "skill_id": "skill::math1_single_digit_add_sub",
+        "phase_id": "strong_scaffold",
+        "step_id": "train_1_plus_1",
+        "external_teacher_not_ap_core": true,
+        "selected_hint": true,
+        "hinted_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "selected_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "expected_evidence": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::add_by_count_forward"
+        ],
+        "evidence_hits": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::add_by_count_forward"
+        ],
+        "success_score": 0.956,
+        "succeeded": true,
+        "success_steps": 1,
+        "failure_steps": 0,
+        "mastery_estimate": 0.04,
+        "effective_strength_after": 0.8547
+      },
+      {
+        "schema_id": "skill_scaffold_result_observation/v2",
+        "skill_id": "skill::math1_single_digit_add_sub",
+        "phase_id": "strong_scaffold",
+        "step_id": "train_2_plus_1",
+        "external_teacher_not_ap_core": true,
+        "selected_hint": true,
+        "hinted_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "selected_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "expected_evidence": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::add_by_count_forward"
+        ],
+        "evidence_hits": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::add_by_count_forward"
+        ],
+        "success_score": 0.956,
+        "succeeded": true,
+        "success_steps": 2,
+        "failure_steps": 0,
+        "mastery_estimate": 0.1072,
+        "effective_strength_after": 0.8121
+      },
+      {
+        "schema_id": "skill_scaffold_result_observation/v2",
+        "skill_id": "skill::math1_single_digit_add_sub",
+        "phase_id": "strong_scaffold",
+        "step_id": "train_2_plus_2",
+        "external_teacher_not_ap_core": true,
+        "selected_hint": true,
+        "hinted_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "selected_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "expected_evidence": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::add_by_count_forward"
+        ],
+        "evidence_hits": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::add_by_count_forward"
+        ],
+        "success_score": 0.956,
+        "succeeded": true,
+        "success_steps": 3,
+        "failure_steps": 0,
+        "mastery_estimate": 0.1929,
+        "effective_strength_after": 0.7578
+      },
+      {
+        "schema_id": "skill_scaffold_result_observation/v2",
+        "skill_id": "skill::math1_single_digit_add_sub",
+        "phase_id": "strong_scaffold",
+        "step_id": "train_3_plus_1",
+        "external_teacher_not_ap_core": true,
+        "selected_hint": true,
+        "hinted_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "selected_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "expected_evidence": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::add_by_count_forward"
+        ],
+        "evidence_hits": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::add_by_count_forward"
+        ],
+        "success_score": 0.956,
+        "succeeded": true,
+        "success_steps": 4,
+        "failure_steps": 0,
+        "mastery_estimate": 0.2912,
+        "effective_strength_after": 0.6955
+      },
+      {
+        "schema_id": "skill_scaffold_result_observation/v2",
+        "skill_id": "skill::math1_single_digit_add_sub",
+        "phase_id": "strong_scaffold",
+        "step_id": "train_3_minus_1",
+        "external_teacher_not_ap_core": true,
+        "selected_hint": true,
+        "hinted_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "selected_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "expected_evidence": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::subtract_by_count_backward"
+        ],
+        "evidence_hits": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::subtract_by_count_backward"
+        ],
+        "success_score": 0.956,
+        "succeeded": true,
+        "success_steps": 5,
+        "failure_steps": 0,
+        "mastery_estimate": 0.398,
+        "effective_strength_after": 0.6278
+      },
+      {
+        "schema_id": "skill_scaffold_result_observation/v2",
+        "skill_id": "skill::math1_single_digit_add_sub",
+        "phase_id": "strong_scaffold",
+        "step_id": "train_4_minus_1",
+        "external_teacher_not_ap_core": true,
+        "selected_hint": true,
+        "hinted_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "selected_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "expected_evidence": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::subtract_by_count_backward"
+        ],
+        "evidence_hits": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::subtract_by_count_backward"
+        ],
+        "success_score": 0.956,
+        "succeeded": true,
+        "success_steps": 6,
+        "failure_steps": 0,
+        "mastery_estimate": 0.5106,
+        "effective_strength_after": 0.5565
+      },
+      {
+        "schema_id": "skill_scaffold_result_observation/v2",
+        "skill_id": "skill::math1_single_digit_add_sub",
+        "phase_id": "strong_scaffold",
+        "step_id": "train_4_minus_2",
+        "external_teacher_not_ap_core": true,
+        "selected_hint": true,
+        "hinted_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "selected_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "expected_evidence": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::subtract_by_count_backward"
+        ],
+        "evidence_hits": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::subtract_by_count_backward"
+        ],
+        "success_score": 0.956,
+        "succeeded": true,
+        "success_steps": 7,
+        "failure_steps": 0,
+        "mastery_estimate": 0.6272,
+        "effective_strength_after": 0.4826
+      },
+      {
+        "schema_id": "skill_scaffold_result_observation/v2",
+        "skill_id": "skill::math1_single_digit_add_sub",
+        "phase_id": "strong_scaffold",
+        "step_id": "train_5_minus_2",
+        "external_teacher_not_ap_core": true,
+        "selected_hint": true,
+        "hinted_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "selected_action_ids": [
+          "action::count_step",
+          "action::write_digit"
+        ],
+        "expected_evidence": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::subtract_by_count_backward"
+        ],
+        "evidence_hits": [
+          "action::count_step",
+          "action::write_digit",
+          "action_feedback::arithmetic_step_success",
+          "operation_schema::subtract_by_count_backward"
+        ],
+        "success_score": 0.956,
+        "succeeded": true,
+        "success_steps": 8,
+        "failure_steps": 0,
+        "mastery_estimate": 0.7465,
+        "effective_strength_after": 0.407
+      }
+    ],
+    "preserved_action_params": [
+      {
+        "direction": "forward",
+        "step_index": 1,
+        "steps": 1,
+        "from_digit": "1",
+        "to_digit": "2",
+        "operation": "add",
+        "source": "training_operation_demo"
+      },
+      {
+        "digit_candidate": "2",
+        "source": "count_step_result",
+        "operation": "add"
+      },
+      {
+        "direction": "forward",
+        "step_index": 1,
+        "steps": 1,
+        "from_digit": "2",
+        "to_digit": "3",
+        "operation": "add",
+        "source": "training_operation_demo"
+      },
+      {
+        "digit_candidate": "3",
+        "source": "count_step_result",
+        "operation": "add"
+      },
+      {
+        "direction": "forward",
+        "step_index": 1,
+        "steps": 1,
+        "from_digit": "2",
+        "to_digit": "3",
+        "operation": "add",
+        "source": "training_operation_demo"
+      },
+      {
+        "direction": "forward",
+        "step_index": 2,
+        "steps": 1,
+        "from_digit": "3",
+        "to_digit": "4",
+        "operation": "add",
+        "source": "training_operation_demo"
+      },
+      {
+        "digit_candidate": "4",
+        "source": "count_step_result",
+        "operation": "add"
+      },
+      {
+        "direction": "forward",
+        "step_index": 1,
+        "steps": 1,
+        "from_digit": "3",
+        "to_digit": "4",
+        "operation": "add",
+        "source": "training_operation_demo"
+      },
+      {
+        "digit_candidate": "4",
+        "source": "count_step_result",
+        "operation": "add"
+      },
+      {
+        "direction": "backward",
+        "step_index": 1,
+        "steps": 1,
+        "from_digit": "3",
+        "to_digit": "2",
+        "operation": "subtract",
+        "source": "training_operation_demo"
+      },
+      {
+        "digit_candidate": "2",
+        "source": "count_step_result",
+        "operation": "subtract"
+      },
+      {
+        "direction": "backward",
+        "step_index": 1,
+        "steps": 1,
+        "from_digit": "4",
+        "to_digit": "3",
+        "operation": "subtract",
+        "source": "training_operation_demo"
+      },
+      {
+        "digit_candidate": "3",
+        "source": "count_step_result",
+        "operation": "subtract"
+      },
+      {
+        "direction": "backward",
+        "step_index": 1,
+        "steps": 1,
+        "from_digit": "4",
+        "to_digit": "3",
+        "operation": "subtract",
+        "source": "training_operation_demo"
+      },
+      {
+        "direction": "backward",
+        "step_index": 2,
+        "steps": 1,
+        "from_digit": "3",
+        "to_digit": "2",
+        "operation": "subtract",
+        "source": "training_operation_demo"
+      },
+      {
+        "digit_candidate": "2",
+        "source": "count_step_result",
+        "operation": "subtract"
+      },
+      {
+        "direction": "backward",
+        "step_index": 1,
+        "steps": 1,
+        "from_digit": "5",
+        "to_digit": "4",
+        "operation": "subtract",
+        "source": "training_operation_demo"
+      },
+      {
+        "direction": "backward",
+        "step_index": 2,
+        "steps": 1,
+        "from_digit": "4",
+        "to_digit": "3",
+        "operation": "subtract",
+        "source": "training_operation_demo"
+      },
+      {
+        "digit_candidate": "3",
+        "source": "count_step_result",
+        "operation": "subtract"
+      }
+    ]
+  },
+  "persistence": {
+    "schema_id": "math1_skill_package_persistence/v1",
+    "path": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\math1_single_digit_add_sub_persistence\\math1_skill_experience_package.json",
+    "exists": true,
+    "size": 7292,
+    "write_policy": "persisted_skill_experience_process_only",
+    "training_event_count": 8,
+    "action_outcome_count": 8
+  },
+  "cold_load": {
+    "schema_id": "math1_skill_package_cold_load/v1",
+    "path": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\math1_single_digit_add_sub_persistence\\math1_skill_experience_package.json",
+    "loaded": true,
+    "schema": "math_skill_experience_package/v1",
+    "policy": "persisted_skill_experience_process_only",
+    "training_replayed": false,
+    "teacher_enabled": false,
+    "digit_block_count": 6,
+    "operation_schema_count": 2
+  },
+  "cold_teacher_off_probes": [
+    {
+      "probe_id": "cold_1_plus_3",
+      "title": "冷启动: 1 + 3",
+      "prompt": "1 + 3",
+      "operator": "add",
+      "expected_digit": 4,
+      "produced_digit": 4,
+      "produced_symbol": "4",
+      "correct": true,
+      "trained_problem": false,
+      "teacher_off_signal": {
+        "state_items": [],
+        "action_biases": [],
+        "feedback": {}
+      },
+      "solution_source": "operation_schema_relation_traversal",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_event_count": 3,
+      "trace": [
+        {
+          "tick": 200,
+          "phase": "teacher_off_cold_start",
+          "event_type": "perceive_arithmetic_prompt",
+          "state_items": [
+            {
+              "sa_label": "digit::1",
+              "display_text": "1",
+              "source_type": "symbol",
+              "family": "symbol",
+              "real_energy": 0.74,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.74
+            },
+            {
+              "sa_label": "operator::add",
+              "display_text": "add",
+              "source_type": "external_prompt",
+              "family": "operator",
+              "real_energy": 0.72,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.72
+            },
+            {
+              "sa_label": "digit::3",
+              "display_text": "3",
+              "source_type": "symbol",
+              "family": "symbol",
+              "real_energy": 0.7,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.7
+            }
+          ],
+          "prompt": "1 + 3"
+        },
+        {
+          "tick": 201,
+          "phase": "teacher_off_cold_start",
+          "event_type": "recall_persisted_operation_schema",
+          "operation_schema": "operation_schema::add_by_count_forward",
+          "direction": "forward",
+          "source": "persisted_skill_experience_package",
+          "training_replayed": false
+        },
+        {
+          "tick": 202,
+          "phase": "teacher_off_cold_start",
+          "event_type": "derive_cognitive_feelings",
+          "factory": "CognitiveFeelingFactory",
+          "channels": {
+            "uncertainty": 0.1346,
+            "evidence_gap": 0.0855,
+            "quantity_grasp": 0.666,
+            "step_closure": 0.2251,
+            "computation_pressure": 0.3839,
+            "sensory_clarity": 0.0
+          },
+          "items": [
+            {
+              "sa_label": "feeling::uncertainty",
+              "display_text": "不确定感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.1346,
+              "cognitive_pressure": 0.1346,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "uncertainty",
+                "feeling_value": 0.1346,
+                "source": "math1::cold_1_plus_3",
+                "tick_index": 202,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2291,
+                  "negative": 0.0945,
+                  "gain": 1.0,
+                  "value": 0.1346,
+                  "positive_components": {
+                    "mismatch_ratio": {
+                      "value": 0.14,
+                      "weight": 0.32,
+                      "contribution": 0.0448
+                    },
+                    "low_grasp": {
+                      "value": 0.475,
+                      "weight": 0.28,
+                      "contribution": 0.133
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.285,
+                      "weight": 0.18,
+                      "contribution": 0.0513
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.18,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "grasp": {
+                      "value": 0.525,
+                      "weight": 0.18,
+                      "contribution": 0.0945
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    },
+                    "sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.08,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "uncertainty raises evidence-seeking but does not decide answers"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::evidence_gap",
+              "display_text": "证据缺口感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.0855,
+              "cognitive_pressure": 0.0855,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "evidence_gap",
+                "feeling_value": 0.0855,
+                "source": "math1::cold_1_plus_3",
+                "tick_index": 202,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.0855,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.0855,
+                  "positive_components": {
+                    "explicit_evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.36,
+                      "contribution": 0.0
+                    },
+                    "missing_modality": {
+                      "value": 0.0,
+                      "weight": 0.28,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "low_sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "low_grasp": {
+                      "value": 0.475,
+                      "weight": 0.18,
+                      "contribution": 0.0855
+                    }
+                  },
+                  "negative_components": {
+                    "sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "evidence_gap is soft action material for resampling or recall"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::quantity_grasp",
+              "display_text": "数量把握感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.666,
+              "cognitive_pressure": 0.666,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "quantity_grasp",
+                "feeling_value": 0.666,
+                "source": "math1::cold_1_plus_3",
+                "tick_index": 202,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.666,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.666,
+                  "positive_components": {
+                    "quantity_small_set_confidence": {
+                      "value": 0.82,
+                      "weight": 0.44,
+                      "contribution": 0.3608
+                    },
+                    "quantity_grounding": {
+                      "value": 0.72,
+                      "weight": 0.32,
+                      "contribution": 0.2304
+                    },
+                    "counting_progress": {
+                      "value": 0.34,
+                      "weight": 0.22,
+                      "contribution": 0.0748
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "quantity_grasp is not a numeric answer"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::step_closure",
+              "display_text": "步骤闭合感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.2251,
+              "cognitive_pressure": 0.2251,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "step_closure",
+                "feeling_value": 0.2251,
+                "source": "math1::cold_1_plus_3",
+                "tick_index": 202,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.3043,
+                  "negative": 0.0792,
+                  "gain": 1.0,
+                  "value": 0.2251,
+                  "positive_components": {
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.38,
+                      "contribution": 0.0
+                    },
+                    "action_feedback_success": {
+                      "value": 0.0,
+                      "weight": 0.3,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.525,
+                      "weight": 0.22,
+                      "contribution": 0.1155
+                    },
+                    "low_mismatch": {
+                      "value": 0.86,
+                      "weight": 0.18,
+                      "contribution": 0.1548
+                    },
+                    "counting_progress": {
+                      "value": 0.34,
+                      "weight": 0.1,
+                      "contribution": 0.034
+                    }
+                  },
+                  "negative_components": {
+                    "mismatch_ratio": {
+                      "value": 0.14,
+                      "weight": 0.24,
+                      "contribution": 0.0336
+                    },
+                    "residual_pressure": {
+                      "value": 0.285,
+                      "weight": 0.16,
+                      "contribution": 0.0456
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "step_closure can be overturned by later dissonance or punishment"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::computation_pressure",
+              "display_text": "计算压力",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.3839,
+              "cognitive_pressure": 0.3839,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "computation_pressure",
+                "feeling_value": 0.3839,
+                "source": "math1::cold_1_plus_3",
+                "tick_index": 202,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.4259,
+                  "negative": 0.042,
+                  "gain": 1.0,
+                  "value": 0.3839,
+                  "positive_components": {
+                    "working_memory_load": {
+                      "value": 0.695,
+                      "weight": 0.28,
+                      "contribution": 0.1946
+                    },
+                    "operation_chain_length": {
+                      "value": 0.75,
+                      "weight": 0.24,
+                      "contribution": 0.18
+                    },
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.285,
+                      "weight": 0.18,
+                      "contribution": 0.0513
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "carry_borrow_pressure": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "step_closure_hint": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.525,
+                      "weight": 0.08,
+                      "contribution": 0.042
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "computation_pressure favors decomposition, reread, recompute, or wait"
+                  ]
+                }
+              }
+            }
+          ],
+          "policy": "non_answer_judge / soft_state_material"
+        },
+        {
+          "tick": 203,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "forward",
+              "steps": 1,
+              "step_index": 1,
+              "from_digit": "1",
+              "to_digit": "2",
+              "operation": "add"
+            }
+          },
+          "relation_label": "relation::successor::1_to_2",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 204,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "forward",
+              "steps": 1,
+              "step_index": 2,
+              "from_digit": "2",
+              "to_digit": "3",
+              "operation": "add"
+            }
+          },
+          "relation_label": "relation::successor::2_to_3",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 205,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "forward",
+              "steps": 1,
+              "step_index": 3,
+              "from_digit": "3",
+              "to_digit": "4",
+              "operation": "add"
+            }
+          },
+          "relation_label": "relation::successor::3_to_4",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 206,
+          "phase": "teacher_off_cold_start",
+          "event_type": "write_digit_candidate",
+          "action": {
+            "action_id": "action::write_digit",
+            "params": {
+              "digit_candidate": "4",
+              "source": "operation_traversal_result",
+              "operation_schema": "operation_schema::add_by_count_forward",
+              "count_step_count": 3
+            }
+          },
+          "selected_by": "persisted_operation_schema_and_state_field_recall"
+        },
+        {
+          "tick": 207,
+          "phase": "teacher_off_cold_start",
+          "event_type": "reread_and_step_closure",
+          "channels": {
+            "uncertainty": 0.0,
+            "evidence_gap": 0.0,
+            "quantity_grasp": 0.2948,
+            "step_closure": 0.9472,
+            "computation_pressure": 0.146,
+            "sensory_clarity": 0.0
+          },
+          "items": [
+            {
+              "sa_label": "feeling::quantity_grasp",
+              "display_text": "数量把握感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.2948,
+              "cognitive_pressure": 0.2948,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "quantity_grasp",
+                "feeling_value": 0.2948,
+                "source": "math1::closure::cold_1_plus_3",
+                "tick_index": 207,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2948,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.2948,
+                  "positive_components": {
+                    "quantity_small_set_confidence": {
+                      "value": 0.0,
+                      "weight": 0.44,
+                      "contribution": 0.0
+                    },
+                    "quantity_grounding": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "counting_progress": {
+                      "value": 0.86,
+                      "weight": 0.22,
+                      "contribution": 0.1892
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.88,
+                      "weight": 0.12,
+                      "contribution": 0.1056
+                    }
+                  },
+                  "negative_components": {
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "quantity_grasp is not a numeric answer"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::step_closure",
+              "display_text": "步骤闭合感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.9472,
+              "cognitive_pressure": 0.9472,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "step_closure",
+                "feeling_value": 0.9472,
+                "source": "math1::closure::cold_1_plus_3",
+                "tick_index": 207,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.9888,
+                  "negative": 0.0416,
+                  "gain": 1.0,
+                  "value": 0.9472,
+                  "positive_components": {
+                    "step_expected_evidence_hit": {
+                      "value": 0.88,
+                      "weight": 0.38,
+                      "contribution": 0.3344
+                    },
+                    "action_feedback_success": {
+                      "value": 0.8,
+                      "weight": 0.3,
+                      "contribution": 0.24
+                    },
+                    "grasp": {
+                      "value": 0.74,
+                      "weight": 0.22,
+                      "contribution": 0.1628
+                    },
+                    "low_mismatch": {
+                      "value": 0.92,
+                      "weight": 0.18,
+                      "contribution": 0.1656
+                    },
+                    "counting_progress": {
+                      "value": 0.86,
+                      "weight": 0.1,
+                      "contribution": 0.086
+                    }
+                  },
+                  "negative_components": {
+                    "mismatch_ratio": {
+                      "value": 0.08,
+                      "weight": 0.24,
+                      "contribution": 0.0192
+                    },
+                    "residual_pressure": {
+                      "value": 0.14,
+                      "weight": 0.16,
+                      "contribution": 0.0224
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "step_closure can be overturned by later dissonance or punishment"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::computation_pressure",
+              "display_text": "计算压力",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.146,
+              "cognitive_pressure": 0.146,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "computation_pressure",
+                "feeling_value": 0.146,
+                "source": "math1::closure::cold_1_plus_3",
+                "tick_index": 207,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2052,
+                  "negative": 0.0592,
+                  "gain": 1.0,
+                  "value": 0.146,
+                  "positive_components": {
+                    "working_memory_load": {
+                      "value": 0.0,
+                      "weight": 0.28,
+                      "contribution": 0.0
+                    },
+                    "operation_chain_length": {
+                      "value": 0.75,
+                      "weight": 0.24,
+                      "contribution": 0.18
+                    },
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.14,
+                      "weight": 0.18,
+                      "contribution": 0.0252
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "carry_borrow_pressure": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "step_closure_hint": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.74,
+                      "weight": 0.08,
+                      "contribution": 0.0592
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "computation_pressure favors decomposition, reread, recompute, or wait"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "feeling_channels": {
+        "uncertainty": 0.1346,
+        "evidence_gap": 0.0855,
+        "quantity_grasp": 0.666,
+        "step_closure": 0.2251,
+        "computation_pressure": 0.3839,
+        "sensory_clarity": 0.0
+      },
+      "closure_channels": {
+        "uncertainty": 0.0,
+        "evidence_gap": 0.0,
+        "quantity_grasp": 0.2948,
+        "step_closure": 0.9472,
+        "computation_pressure": 0.146,
+        "sensory_clarity": 0.0
+      }
+    },
+    {
+      "probe_id": "cold_2_plus_3",
+      "title": "冷启动: 2 + 3",
+      "prompt": "2 + 3",
+      "operator": "add",
+      "expected_digit": 5,
+      "produced_digit": 5,
+      "produced_symbol": "5",
+      "correct": true,
+      "trained_problem": false,
+      "teacher_off_signal": {
+        "state_items": [],
+        "action_biases": [],
+        "feedback": {}
+      },
+      "solution_source": "operation_schema_relation_traversal",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_event_count": 3,
+      "trace": [
+        {
+          "tick": 230,
+          "phase": "teacher_off_cold_start",
+          "event_type": "perceive_arithmetic_prompt",
+          "state_items": [
+            {
+              "sa_label": "digit::2",
+              "display_text": "2",
+              "source_type": "symbol",
+              "family": "symbol",
+              "real_energy": 0.74,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.74
+            },
+            {
+              "sa_label": "operator::add",
+              "display_text": "add",
+              "source_type": "external_prompt",
+              "family": "operator",
+              "real_energy": 0.72,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.72
+            },
+            {
+              "sa_label": "digit::3",
+              "display_text": "3",
+              "source_type": "symbol",
+              "family": "symbol",
+              "real_energy": 0.7,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.7
+            }
+          ],
+          "prompt": "2 + 3"
+        },
+        {
+          "tick": 231,
+          "phase": "teacher_off_cold_start",
+          "event_type": "recall_persisted_operation_schema",
+          "operation_schema": "operation_schema::add_by_count_forward",
+          "direction": "forward",
+          "source": "persisted_skill_experience_package",
+          "training_replayed": false
+        },
+        {
+          "tick": 232,
+          "phase": "teacher_off_cold_start",
+          "event_type": "derive_cognitive_feelings",
+          "factory": "CognitiveFeelingFactory",
+          "channels": {
+            "uncertainty": 0.1346,
+            "evidence_gap": 0.0855,
+            "quantity_grasp": 0.666,
+            "step_closure": 0.2251,
+            "computation_pressure": 0.3839,
+            "sensory_clarity": 0.0
+          },
+          "items": [
+            {
+              "sa_label": "feeling::uncertainty",
+              "display_text": "不确定感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.1346,
+              "cognitive_pressure": 0.1346,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "uncertainty",
+                "feeling_value": 0.1346,
+                "source": "math1::cold_2_plus_3",
+                "tick_index": 232,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2291,
+                  "negative": 0.0945,
+                  "gain": 1.0,
+                  "value": 0.1346,
+                  "positive_components": {
+                    "mismatch_ratio": {
+                      "value": 0.14,
+                      "weight": 0.32,
+                      "contribution": 0.0448
+                    },
+                    "low_grasp": {
+                      "value": 0.475,
+                      "weight": 0.28,
+                      "contribution": 0.133
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.285,
+                      "weight": 0.18,
+                      "contribution": 0.0513
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.18,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "grasp": {
+                      "value": 0.525,
+                      "weight": 0.18,
+                      "contribution": 0.0945
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    },
+                    "sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.08,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "uncertainty raises evidence-seeking but does not decide answers"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::evidence_gap",
+              "display_text": "证据缺口感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.0855,
+              "cognitive_pressure": 0.0855,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "evidence_gap",
+                "feeling_value": 0.0855,
+                "source": "math1::cold_2_plus_3",
+                "tick_index": 232,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.0855,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.0855,
+                  "positive_components": {
+                    "explicit_evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.36,
+                      "contribution": 0.0
+                    },
+                    "missing_modality": {
+                      "value": 0.0,
+                      "weight": 0.28,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "low_sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "low_grasp": {
+                      "value": 0.475,
+                      "weight": 0.18,
+                      "contribution": 0.0855
+                    }
+                  },
+                  "negative_components": {
+                    "sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "evidence_gap is soft action material for resampling or recall"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::quantity_grasp",
+              "display_text": "数量把握感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.666,
+              "cognitive_pressure": 0.666,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "quantity_grasp",
+                "feeling_value": 0.666,
+                "source": "math1::cold_2_plus_3",
+                "tick_index": 232,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.666,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.666,
+                  "positive_components": {
+                    "quantity_small_set_confidence": {
+                      "value": 0.82,
+                      "weight": 0.44,
+                      "contribution": 0.3608
+                    },
+                    "quantity_grounding": {
+                      "value": 0.72,
+                      "weight": 0.32,
+                      "contribution": 0.2304
+                    },
+                    "counting_progress": {
+                      "value": 0.34,
+                      "weight": 0.22,
+                      "contribution": 0.0748
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "quantity_grasp is not a numeric answer"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::step_closure",
+              "display_text": "步骤闭合感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.2251,
+              "cognitive_pressure": 0.2251,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "step_closure",
+                "feeling_value": 0.2251,
+                "source": "math1::cold_2_plus_3",
+                "tick_index": 232,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.3043,
+                  "negative": 0.0792,
+                  "gain": 1.0,
+                  "value": 0.2251,
+                  "positive_components": {
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.38,
+                      "contribution": 0.0
+                    },
+                    "action_feedback_success": {
+                      "value": 0.0,
+                      "weight": 0.3,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.525,
+                      "weight": 0.22,
+                      "contribution": 0.1155
+                    },
+                    "low_mismatch": {
+                      "value": 0.86,
+                      "weight": 0.18,
+                      "contribution": 0.1548
+                    },
+                    "counting_progress": {
+                      "value": 0.34,
+                      "weight": 0.1,
+                      "contribution": 0.034
+                    }
+                  },
+                  "negative_components": {
+                    "mismatch_ratio": {
+                      "value": 0.14,
+                      "weight": 0.24,
+                      "contribution": 0.0336
+                    },
+                    "residual_pressure": {
+                      "value": 0.285,
+                      "weight": 0.16,
+                      "contribution": 0.0456
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "step_closure can be overturned by later dissonance or punishment"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::computation_pressure",
+              "display_text": "计算压力",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.3839,
+              "cognitive_pressure": 0.3839,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "computation_pressure",
+                "feeling_value": 0.3839,
+                "source": "math1::cold_2_plus_3",
+                "tick_index": 232,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.4259,
+                  "negative": 0.042,
+                  "gain": 1.0,
+                  "value": 0.3839,
+                  "positive_components": {
+                    "working_memory_load": {
+                      "value": 0.695,
+                      "weight": 0.28,
+                      "contribution": 0.1946
+                    },
+                    "operation_chain_length": {
+                      "value": 0.75,
+                      "weight": 0.24,
+                      "contribution": 0.18
+                    },
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.285,
+                      "weight": 0.18,
+                      "contribution": 0.0513
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "carry_borrow_pressure": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "step_closure_hint": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.525,
+                      "weight": 0.08,
+                      "contribution": 0.042
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "computation_pressure favors decomposition, reread, recompute, or wait"
+                  ]
+                }
+              }
+            }
+          ],
+          "policy": "non_answer_judge / soft_state_material"
+        },
+        {
+          "tick": 233,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "forward",
+              "steps": 1,
+              "step_index": 1,
+              "from_digit": "2",
+              "to_digit": "3",
+              "operation": "add"
+            }
+          },
+          "relation_label": "relation::successor::2_to_3",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 234,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "forward",
+              "steps": 1,
+              "step_index": 2,
+              "from_digit": "3",
+              "to_digit": "4",
+              "operation": "add"
+            }
+          },
+          "relation_label": "relation::successor::3_to_4",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 235,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "forward",
+              "steps": 1,
+              "step_index": 3,
+              "from_digit": "4",
+              "to_digit": "5",
+              "operation": "add"
+            }
+          },
+          "relation_label": "relation::successor::4_to_5",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 236,
+          "phase": "teacher_off_cold_start",
+          "event_type": "write_digit_candidate",
+          "action": {
+            "action_id": "action::write_digit",
+            "params": {
+              "digit_candidate": "5",
+              "source": "operation_traversal_result",
+              "operation_schema": "operation_schema::add_by_count_forward",
+              "count_step_count": 3
+            }
+          },
+          "selected_by": "persisted_operation_schema_and_state_field_recall"
+        },
+        {
+          "tick": 237,
+          "phase": "teacher_off_cold_start",
+          "event_type": "reread_and_step_closure",
+          "channels": {
+            "uncertainty": 0.0,
+            "evidence_gap": 0.0,
+            "quantity_grasp": 0.2948,
+            "step_closure": 0.9472,
+            "computation_pressure": 0.146,
+            "sensory_clarity": 0.0
+          },
+          "items": [
+            {
+              "sa_label": "feeling::quantity_grasp",
+              "display_text": "数量把握感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.2948,
+              "cognitive_pressure": 0.2948,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "quantity_grasp",
+                "feeling_value": 0.2948,
+                "source": "math1::closure::cold_2_plus_3",
+                "tick_index": 237,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2948,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.2948,
+                  "positive_components": {
+                    "quantity_small_set_confidence": {
+                      "value": 0.0,
+                      "weight": 0.44,
+                      "contribution": 0.0
+                    },
+                    "quantity_grounding": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "counting_progress": {
+                      "value": 0.86,
+                      "weight": 0.22,
+                      "contribution": 0.1892
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.88,
+                      "weight": 0.12,
+                      "contribution": 0.1056
+                    }
+                  },
+                  "negative_components": {
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "quantity_grasp is not a numeric answer"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::step_closure",
+              "display_text": "步骤闭合感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.9472,
+              "cognitive_pressure": 0.9472,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "step_closure",
+                "feeling_value": 0.9472,
+                "source": "math1::closure::cold_2_plus_3",
+                "tick_index": 237,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.9888,
+                  "negative": 0.0416,
+                  "gain": 1.0,
+                  "value": 0.9472,
+                  "positive_components": {
+                    "step_expected_evidence_hit": {
+                      "value": 0.88,
+                      "weight": 0.38,
+                      "contribution": 0.3344
+                    },
+                    "action_feedback_success": {
+                      "value": 0.8,
+                      "weight": 0.3,
+                      "contribution": 0.24
+                    },
+                    "grasp": {
+                      "value": 0.74,
+                      "weight": 0.22,
+                      "contribution": 0.1628
+                    },
+                    "low_mismatch": {
+                      "value": 0.92,
+                      "weight": 0.18,
+                      "contribution": 0.1656
+                    },
+                    "counting_progress": {
+                      "value": 0.86,
+                      "weight": 0.1,
+                      "contribution": 0.086
+                    }
+                  },
+                  "negative_components": {
+                    "mismatch_ratio": {
+                      "value": 0.08,
+                      "weight": 0.24,
+                      "contribution": 0.0192
+                    },
+                    "residual_pressure": {
+                      "value": 0.14,
+                      "weight": 0.16,
+                      "contribution": 0.0224
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "step_closure can be overturned by later dissonance or punishment"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::computation_pressure",
+              "display_text": "计算压力",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.146,
+              "cognitive_pressure": 0.146,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "computation_pressure",
+                "feeling_value": 0.146,
+                "source": "math1::closure::cold_2_plus_3",
+                "tick_index": 237,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2052,
+                  "negative": 0.0592,
+                  "gain": 1.0,
+                  "value": 0.146,
+                  "positive_components": {
+                    "working_memory_load": {
+                      "value": 0.0,
+                      "weight": 0.28,
+                      "contribution": 0.0
+                    },
+                    "operation_chain_length": {
+                      "value": 0.75,
+                      "weight": 0.24,
+                      "contribution": 0.18
+                    },
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.14,
+                      "weight": 0.18,
+                      "contribution": 0.0252
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "carry_borrow_pressure": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "step_closure_hint": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.74,
+                      "weight": 0.08,
+                      "contribution": 0.0592
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "computation_pressure favors decomposition, reread, recompute, or wait"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "feeling_channels": {
+        "uncertainty": 0.1346,
+        "evidence_gap": 0.0855,
+        "quantity_grasp": 0.666,
+        "step_closure": 0.2251,
+        "computation_pressure": 0.3839,
+        "sensory_clarity": 0.0
+      },
+      "closure_channels": {
+        "uncertainty": 0.0,
+        "evidence_gap": 0.0,
+        "quantity_grasp": 0.2948,
+        "step_closure": 0.9472,
+        "computation_pressure": 0.146,
+        "sensory_clarity": 0.0
+      }
+    },
+    {
+      "probe_id": "cold_5_minus_3",
+      "title": "冷启动: 5 - 3",
+      "prompt": "5 - 3",
+      "operator": "subtract",
+      "expected_digit": 2,
+      "produced_digit": 2,
+      "produced_symbol": "2",
+      "correct": true,
+      "trained_problem": false,
+      "teacher_off_signal": {
+        "state_items": [],
+        "action_biases": [],
+        "feedback": {}
+      },
+      "solution_source": "operation_schema_relation_traversal",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_event_count": 3,
+      "trace": [
+        {
+          "tick": 260,
+          "phase": "teacher_off_cold_start",
+          "event_type": "perceive_arithmetic_prompt",
+          "state_items": [
+            {
+              "sa_label": "digit::5",
+              "display_text": "5",
+              "source_type": "symbol",
+              "family": "symbol",
+              "real_energy": 0.74,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.74
+            },
+            {
+              "sa_label": "operator::subtract",
+              "display_text": "subtract",
+              "source_type": "external_prompt",
+              "family": "operator",
+              "real_energy": 0.72,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.72
+            },
+            {
+              "sa_label": "digit::3",
+              "display_text": "3",
+              "source_type": "symbol",
+              "family": "symbol",
+              "real_energy": 0.7,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.7
+            }
+          ],
+          "prompt": "5 - 3"
+        },
+        {
+          "tick": 261,
+          "phase": "teacher_off_cold_start",
+          "event_type": "recall_persisted_operation_schema",
+          "operation_schema": "operation_schema::subtract_by_count_backward",
+          "direction": "backward",
+          "source": "persisted_skill_experience_package",
+          "training_replayed": false
+        },
+        {
+          "tick": 262,
+          "phase": "teacher_off_cold_start",
+          "event_type": "derive_cognitive_feelings",
+          "factory": "CognitiveFeelingFactory",
+          "channels": {
+            "uncertainty": 0.1346,
+            "evidence_gap": 0.0855,
+            "quantity_grasp": 0.666,
+            "step_closure": 0.2251,
+            "computation_pressure": 0.3839,
+            "sensory_clarity": 0.0
+          },
+          "items": [
+            {
+              "sa_label": "feeling::uncertainty",
+              "display_text": "不确定感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.1346,
+              "cognitive_pressure": 0.1346,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "uncertainty",
+                "feeling_value": 0.1346,
+                "source": "math1::cold_5_minus_3",
+                "tick_index": 262,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2291,
+                  "negative": 0.0945,
+                  "gain": 1.0,
+                  "value": 0.1346,
+                  "positive_components": {
+                    "mismatch_ratio": {
+                      "value": 0.14,
+                      "weight": 0.32,
+                      "contribution": 0.0448
+                    },
+                    "low_grasp": {
+                      "value": 0.475,
+                      "weight": 0.28,
+                      "contribution": 0.133
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.285,
+                      "weight": 0.18,
+                      "contribution": 0.0513
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.18,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "grasp": {
+                      "value": 0.525,
+                      "weight": 0.18,
+                      "contribution": 0.0945
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    },
+                    "sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.08,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "uncertainty raises evidence-seeking but does not decide answers"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::evidence_gap",
+              "display_text": "证据缺口感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.0855,
+              "cognitive_pressure": 0.0855,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "evidence_gap",
+                "feeling_value": 0.0855,
+                "source": "math1::cold_5_minus_3",
+                "tick_index": 262,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.0855,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.0855,
+                  "positive_components": {
+                    "explicit_evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.36,
+                      "contribution": 0.0
+                    },
+                    "missing_modality": {
+                      "value": 0.0,
+                      "weight": 0.28,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "low_sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "low_grasp": {
+                      "value": 0.475,
+                      "weight": 0.18,
+                      "contribution": 0.0855
+                    }
+                  },
+                  "negative_components": {
+                    "sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "evidence_gap is soft action material for resampling or recall"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::quantity_grasp",
+              "display_text": "数量把握感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.666,
+              "cognitive_pressure": 0.666,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "quantity_grasp",
+                "feeling_value": 0.666,
+                "source": "math1::cold_5_minus_3",
+                "tick_index": 262,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.666,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.666,
+                  "positive_components": {
+                    "quantity_small_set_confidence": {
+                      "value": 0.82,
+                      "weight": 0.44,
+                      "contribution": 0.3608
+                    },
+                    "quantity_grounding": {
+                      "value": 0.72,
+                      "weight": 0.32,
+                      "contribution": 0.2304
+                    },
+                    "counting_progress": {
+                      "value": 0.34,
+                      "weight": 0.22,
+                      "contribution": 0.0748
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "quantity_grasp is not a numeric answer"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::step_closure",
+              "display_text": "步骤闭合感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.2251,
+              "cognitive_pressure": 0.2251,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "step_closure",
+                "feeling_value": 0.2251,
+                "source": "math1::cold_5_minus_3",
+                "tick_index": 262,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.3043,
+                  "negative": 0.0792,
+                  "gain": 1.0,
+                  "value": 0.2251,
+                  "positive_components": {
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.38,
+                      "contribution": 0.0
+                    },
+                    "action_feedback_success": {
+                      "value": 0.0,
+                      "weight": 0.3,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.525,
+                      "weight": 0.22,
+                      "contribution": 0.1155
+                    },
+                    "low_mismatch": {
+                      "value": 0.86,
+                      "weight": 0.18,
+                      "contribution": 0.1548
+                    },
+                    "counting_progress": {
+                      "value": 0.34,
+                      "weight": 0.1,
+                      "contribution": 0.034
+                    }
+                  },
+                  "negative_components": {
+                    "mismatch_ratio": {
+                      "value": 0.14,
+                      "weight": 0.24,
+                      "contribution": 0.0336
+                    },
+                    "residual_pressure": {
+                      "value": 0.285,
+                      "weight": 0.16,
+                      "contribution": 0.0456
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "step_closure can be overturned by later dissonance or punishment"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::computation_pressure",
+              "display_text": "计算压力",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.3839,
+              "cognitive_pressure": 0.3839,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "computation_pressure",
+                "feeling_value": 0.3839,
+                "source": "math1::cold_5_minus_3",
+                "tick_index": 262,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.4259,
+                  "negative": 0.042,
+                  "gain": 1.0,
+                  "value": 0.3839,
+                  "positive_components": {
+                    "working_memory_load": {
+                      "value": 0.695,
+                      "weight": 0.28,
+                      "contribution": 0.1946
+                    },
+                    "operation_chain_length": {
+                      "value": 0.75,
+                      "weight": 0.24,
+                      "contribution": 0.18
+                    },
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.285,
+                      "weight": 0.18,
+                      "contribution": 0.0513
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "carry_borrow_pressure": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "step_closure_hint": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.525,
+                      "weight": 0.08,
+                      "contribution": 0.042
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "computation_pressure favors decomposition, reread, recompute, or wait"
+                  ]
+                }
+              }
+            }
+          ],
+          "policy": "non_answer_judge / soft_state_material"
+        },
+        {
+          "tick": 263,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "backward",
+              "steps": 1,
+              "step_index": 1,
+              "from_digit": "5",
+              "to_digit": "4",
+              "operation": "subtract"
+            }
+          },
+          "relation_label": "relation::predecessor::5_to_4",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 264,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "backward",
+              "steps": 1,
+              "step_index": 2,
+              "from_digit": "4",
+              "to_digit": "3",
+              "operation": "subtract"
+            }
+          },
+          "relation_label": "relation::predecessor::4_to_3",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 265,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "backward",
+              "steps": 1,
+              "step_index": 3,
+              "from_digit": "3",
+              "to_digit": "2",
+              "operation": "subtract"
+            }
+          },
+          "relation_label": "relation::predecessor::3_to_2",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 266,
+          "phase": "teacher_off_cold_start",
+          "event_type": "write_digit_candidate",
+          "action": {
+            "action_id": "action::write_digit",
+            "params": {
+              "digit_candidate": "2",
+              "source": "operation_traversal_result",
+              "operation_schema": "operation_schema::subtract_by_count_backward",
+              "count_step_count": 3
+            }
+          },
+          "selected_by": "persisted_operation_schema_and_state_field_recall"
+        },
+        {
+          "tick": 267,
+          "phase": "teacher_off_cold_start",
+          "event_type": "reread_and_step_closure",
+          "channels": {
+            "uncertainty": 0.0,
+            "evidence_gap": 0.0,
+            "quantity_grasp": 0.2948,
+            "step_closure": 0.9472,
+            "computation_pressure": 0.146,
+            "sensory_clarity": 0.0
+          },
+          "items": [
+            {
+              "sa_label": "feeling::quantity_grasp",
+              "display_text": "数量把握感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.2948,
+              "cognitive_pressure": 0.2948,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "quantity_grasp",
+                "feeling_value": 0.2948,
+                "source": "math1::closure::cold_5_minus_3",
+                "tick_index": 267,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2948,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.2948,
+                  "positive_components": {
+                    "quantity_small_set_confidence": {
+                      "value": 0.0,
+                      "weight": 0.44,
+                      "contribution": 0.0
+                    },
+                    "quantity_grounding": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "counting_progress": {
+                      "value": 0.86,
+                      "weight": 0.22,
+                      "contribution": 0.1892
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.88,
+                      "weight": 0.12,
+                      "contribution": 0.1056
+                    }
+                  },
+                  "negative_components": {
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "quantity_grasp is not a numeric answer"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::step_closure",
+              "display_text": "步骤闭合感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.9472,
+              "cognitive_pressure": 0.9472,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "step_closure",
+                "feeling_value": 0.9472,
+                "source": "math1::closure::cold_5_minus_3",
+                "tick_index": 267,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.9888,
+                  "negative": 0.0416,
+                  "gain": 1.0,
+                  "value": 0.9472,
+                  "positive_components": {
+                    "step_expected_evidence_hit": {
+                      "value": 0.88,
+                      "weight": 0.38,
+                      "contribution": 0.3344
+                    },
+                    "action_feedback_success": {
+                      "value": 0.8,
+                      "weight": 0.3,
+                      "contribution": 0.24
+                    },
+                    "grasp": {
+                      "value": 0.74,
+                      "weight": 0.22,
+                      "contribution": 0.1628
+                    },
+                    "low_mismatch": {
+                      "value": 0.92,
+                      "weight": 0.18,
+                      "contribution": 0.1656
+                    },
+                    "counting_progress": {
+                      "value": 0.86,
+                      "weight": 0.1,
+                      "contribution": 0.086
+                    }
+                  },
+                  "negative_components": {
+                    "mismatch_ratio": {
+                      "value": 0.08,
+                      "weight": 0.24,
+                      "contribution": 0.0192
+                    },
+                    "residual_pressure": {
+                      "value": 0.14,
+                      "weight": 0.16,
+                      "contribution": 0.0224
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "step_closure can be overturned by later dissonance or punishment"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::computation_pressure",
+              "display_text": "计算压力",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.146,
+              "cognitive_pressure": 0.146,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "computation_pressure",
+                "feeling_value": 0.146,
+                "source": "math1::closure::cold_5_minus_3",
+                "tick_index": 267,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2052,
+                  "negative": 0.0592,
+                  "gain": 1.0,
+                  "value": 0.146,
+                  "positive_components": {
+                    "working_memory_load": {
+                      "value": 0.0,
+                      "weight": 0.28,
+                      "contribution": 0.0
+                    },
+                    "operation_chain_length": {
+                      "value": 0.75,
+                      "weight": 0.24,
+                      "contribution": 0.18
+                    },
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.14,
+                      "weight": 0.18,
+                      "contribution": 0.0252
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "carry_borrow_pressure": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "step_closure_hint": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.74,
+                      "weight": 0.08,
+                      "contribution": 0.0592
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "computation_pressure favors decomposition, reread, recompute, or wait"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "feeling_channels": {
+        "uncertainty": 0.1346,
+        "evidence_gap": 0.0855,
+        "quantity_grasp": 0.666,
+        "step_closure": 0.2251,
+        "computation_pressure": 0.3839,
+        "sensory_clarity": 0.0
+      },
+      "closure_channels": {
+        "uncertainty": 0.0,
+        "evidence_gap": 0.0,
+        "quantity_grasp": 0.2948,
+        "step_closure": 0.9472,
+        "computation_pressure": 0.146,
+        "sensory_clarity": 0.0
+      }
+    },
+    {
+      "probe_id": "cold_3_plus_2",
+      "title": "冷启动: 3 + 2",
+      "prompt": "3 + 2",
+      "operator": "add",
+      "expected_digit": 5,
+      "produced_digit": 5,
+      "produced_symbol": "5",
+      "correct": true,
+      "trained_problem": false,
+      "teacher_off_signal": {
+        "state_items": [],
+        "action_biases": [],
+        "feedback": {}
+      },
+      "solution_source": "operation_schema_relation_traversal",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_event_count": 2,
+      "trace": [
+        {
+          "tick": 290,
+          "phase": "teacher_off_cold_start",
+          "event_type": "perceive_arithmetic_prompt",
+          "state_items": [
+            {
+              "sa_label": "digit::3",
+              "display_text": "3",
+              "source_type": "symbol",
+              "family": "symbol",
+              "real_energy": 0.74,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.74
+            },
+            {
+              "sa_label": "operator::add",
+              "display_text": "add",
+              "source_type": "external_prompt",
+              "family": "operator",
+              "real_energy": 0.72,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.72
+            },
+            {
+              "sa_label": "digit::2",
+              "display_text": "2",
+              "source_type": "symbol",
+              "family": "symbol",
+              "real_energy": 0.7,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.7
+            }
+          ],
+          "prompt": "3 + 2"
+        },
+        {
+          "tick": 291,
+          "phase": "teacher_off_cold_start",
+          "event_type": "recall_persisted_operation_schema",
+          "operation_schema": "operation_schema::add_by_count_forward",
+          "direction": "forward",
+          "source": "persisted_skill_experience_package",
+          "training_replayed": false
+        },
+        {
+          "tick": 292,
+          "phase": "teacher_off_cold_start",
+          "event_type": "derive_cognitive_feelings",
+          "factory": "CognitiveFeelingFactory",
+          "channels": {
+            "uncertainty": 0.0912,
+            "evidence_gap": 0.0738,
+            "quantity_grasp": 0.666,
+            "step_closure": 0.2514,
+            "computation_pressure": 0.259,
+            "sensory_clarity": 0.0
+          },
+          "items": [
+            {
+              "sa_label": "feeling::uncertainty",
+              "display_text": "不确定感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.0912,
+              "cognitive_pressure": 0.0912,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "uncertainty",
+                "feeling_value": 0.0912,
+                "source": "math1::cold_3_plus_2",
+                "tick_index": 292,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.1974,
+                  "negative": 0.1062,
+                  "gain": 1.0,
+                  "value": 0.0912,
+                  "positive_components": {
+                    "mismatch_ratio": {
+                      "value": 0.14,
+                      "weight": 0.32,
+                      "contribution": 0.0448
+                    },
+                    "low_grasp": {
+                      "value": 0.41,
+                      "weight": 0.28,
+                      "contribution": 0.1148
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.21,
+                      "weight": 0.18,
+                      "contribution": 0.0378
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.18,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "grasp": {
+                      "value": 0.59,
+                      "weight": 0.18,
+                      "contribution": 0.1062
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    },
+                    "sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.08,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "uncertainty raises evidence-seeking but does not decide answers"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::quantity_grasp",
+              "display_text": "数量把握感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.666,
+              "cognitive_pressure": 0.666,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "quantity_grasp",
+                "feeling_value": 0.666,
+                "source": "math1::cold_3_plus_2",
+                "tick_index": 292,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.666,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.666,
+                  "positive_components": {
+                    "quantity_small_set_confidence": {
+                      "value": 0.82,
+                      "weight": 0.44,
+                      "contribution": 0.3608
+                    },
+                    "quantity_grounding": {
+                      "value": 0.72,
+                      "weight": 0.32,
+                      "contribution": 0.2304
+                    },
+                    "counting_progress": {
+                      "value": 0.34,
+                      "weight": 0.22,
+                      "contribution": 0.0748
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "quantity_grasp is not a numeric answer"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::step_closure",
+              "display_text": "步骤闭合感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.2514,
+              "cognitive_pressure": 0.2514,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "step_closure",
+                "feeling_value": 0.2514,
+                "source": "math1::cold_3_plus_2",
+                "tick_index": 292,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.3186,
+                  "negative": 0.0672,
+                  "gain": 1.0,
+                  "value": 0.2514,
+                  "positive_components": {
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.38,
+                      "contribution": 0.0
+                    },
+                    "action_feedback_success": {
+                      "value": 0.0,
+                      "weight": 0.3,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.59,
+                      "weight": 0.22,
+                      "contribution": 0.1298
+                    },
+                    "low_mismatch": {
+                      "value": 0.86,
+                      "weight": 0.18,
+                      "contribution": 0.1548
+                    },
+                    "counting_progress": {
+                      "value": 0.34,
+                      "weight": 0.1,
+                      "contribution": 0.034
+                    }
+                  },
+                  "negative_components": {
+                    "mismatch_ratio": {
+                      "value": 0.14,
+                      "weight": 0.24,
+                      "contribution": 0.0336
+                    },
+                    "residual_pressure": {
+                      "value": 0.21,
+                      "weight": 0.16,
+                      "contribution": 0.0336
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "step_closure can be overturned by later dissonance or punishment"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::computation_pressure",
+              "display_text": "计算压力",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.259,
+              "cognitive_pressure": 0.259,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "computation_pressure",
+                "feeling_value": 0.259,
+                "source": "math1::cold_3_plus_2",
+                "tick_index": 292,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.3062,
+                  "negative": 0.0472,
+                  "gain": 1.0,
+                  "value": 0.259,
+                  "positive_components": {
+                    "working_memory_load": {
+                      "value": 0.53,
+                      "weight": 0.28,
+                      "contribution": 0.1484
+                    },
+                    "operation_chain_length": {
+                      "value": 0.5,
+                      "weight": 0.24,
+                      "contribution": 0.12
+                    },
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.21,
+                      "weight": 0.18,
+                      "contribution": 0.0378
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "carry_borrow_pressure": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "step_closure_hint": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.59,
+                      "weight": 0.08,
+                      "contribution": 0.0472
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "computation_pressure favors decomposition, reread, recompute, or wait"
+                  ]
+                }
+              }
+            }
+          ],
+          "policy": "non_answer_judge / soft_state_material"
+        },
+        {
+          "tick": 293,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "forward",
+              "steps": 1,
+              "step_index": 1,
+              "from_digit": "3",
+              "to_digit": "4",
+              "operation": "add"
+            }
+          },
+          "relation_label": "relation::successor::3_to_4",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 294,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "forward",
+              "steps": 1,
+              "step_index": 2,
+              "from_digit": "4",
+              "to_digit": "5",
+              "operation": "add"
+            }
+          },
+          "relation_label": "relation::successor::4_to_5",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 295,
+          "phase": "teacher_off_cold_start",
+          "event_type": "write_digit_candidate",
+          "action": {
+            "action_id": "action::write_digit",
+            "params": {
+              "digit_candidate": "5",
+              "source": "operation_traversal_result",
+              "operation_schema": "operation_schema::add_by_count_forward",
+              "count_step_count": 2
+            }
+          },
+          "selected_by": "persisted_operation_schema_and_state_field_recall"
+        },
+        {
+          "tick": 296,
+          "phase": "teacher_off_cold_start",
+          "event_type": "reread_and_step_closure",
+          "channels": {
+            "uncertainty": 0.0,
+            "evidence_gap": 0.0,
+            "quantity_grasp": 0.2948,
+            "step_closure": 0.9504,
+            "computation_pressure": 0.0824,
+            "sensory_clarity": 0.0
+          },
+          "items": [
+            {
+              "sa_label": "feeling::quantity_grasp",
+              "display_text": "数量把握感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.2948,
+              "cognitive_pressure": 0.2948,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "quantity_grasp",
+                "feeling_value": 0.2948,
+                "source": "math1::closure::cold_3_plus_2",
+                "tick_index": 296,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2948,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.2948,
+                  "positive_components": {
+                    "quantity_small_set_confidence": {
+                      "value": 0.0,
+                      "weight": 0.44,
+                      "contribution": 0.0
+                    },
+                    "quantity_grounding": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "counting_progress": {
+                      "value": 0.86,
+                      "weight": 0.22,
+                      "contribution": 0.1892
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.88,
+                      "weight": 0.12,
+                      "contribution": 0.1056
+                    }
+                  },
+                  "negative_components": {
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "quantity_grasp is not a numeric answer"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::step_closure",
+              "display_text": "步骤闭合感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.9504,
+              "cognitive_pressure": 0.9504,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "step_closure",
+                "feeling_value": 0.9504,
+                "source": "math1::closure::cold_3_plus_2",
+                "tick_index": 296,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.9888,
+                  "negative": 0.0384,
+                  "gain": 1.0,
+                  "value": 0.9504,
+                  "positive_components": {
+                    "step_expected_evidence_hit": {
+                      "value": 0.88,
+                      "weight": 0.38,
+                      "contribution": 0.3344
+                    },
+                    "action_feedback_success": {
+                      "value": 0.8,
+                      "weight": 0.3,
+                      "contribution": 0.24
+                    },
+                    "grasp": {
+                      "value": 0.74,
+                      "weight": 0.22,
+                      "contribution": 0.1628
+                    },
+                    "low_mismatch": {
+                      "value": 0.92,
+                      "weight": 0.18,
+                      "contribution": 0.1656
+                    },
+                    "counting_progress": {
+                      "value": 0.86,
+                      "weight": 0.1,
+                      "contribution": 0.086
+                    }
+                  },
+                  "negative_components": {
+                    "mismatch_ratio": {
+                      "value": 0.08,
+                      "weight": 0.24,
+                      "contribution": 0.0192
+                    },
+                    "residual_pressure": {
+                      "value": 0.12,
+                      "weight": 0.16,
+                      "contribution": 0.0192
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "step_closure can be overturned by later dissonance or punishment"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::computation_pressure",
+              "display_text": "计算压力",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.0824,
+              "cognitive_pressure": 0.0824,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "computation_pressure",
+                "feeling_value": 0.0824,
+                "source": "math1::closure::cold_3_plus_2",
+                "tick_index": 296,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.1416,
+                  "negative": 0.0592,
+                  "gain": 1.0,
+                  "value": 0.0824,
+                  "positive_components": {
+                    "working_memory_load": {
+                      "value": 0.0,
+                      "weight": 0.28,
+                      "contribution": 0.0
+                    },
+                    "operation_chain_length": {
+                      "value": 0.5,
+                      "weight": 0.24,
+                      "contribution": 0.12
+                    },
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.12,
+                      "weight": 0.18,
+                      "contribution": 0.0216
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "carry_borrow_pressure": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "step_closure_hint": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.74,
+                      "weight": 0.08,
+                      "contribution": 0.0592
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "computation_pressure favors decomposition, reread, recompute, or wait"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "feeling_channels": {
+        "uncertainty": 0.0912,
+        "evidence_gap": 0.0738,
+        "quantity_grasp": 0.666,
+        "step_closure": 0.2514,
+        "computation_pressure": 0.259,
+        "sensory_clarity": 0.0
+      },
+      "closure_channels": {
+        "uncertainty": 0.0,
+        "evidence_gap": 0.0,
+        "quantity_grasp": 0.2948,
+        "step_closure": 0.9504,
+        "computation_pressure": 0.0824,
+        "sensory_clarity": 0.0
+      }
+    },
+    {
+      "probe_id": "cold_5_minus_4",
+      "title": "冷启动: 5 - 4",
+      "prompt": "5 - 4",
+      "operator": "subtract",
+      "expected_digit": 1,
+      "produced_digit": 1,
+      "produced_symbol": "1",
+      "correct": true,
+      "trained_problem": false,
+      "teacher_off_signal": {
+        "state_items": [],
+        "action_biases": [],
+        "feedback": {}
+      },
+      "solution_source": "operation_schema_relation_traversal",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_event_count": 4,
+      "trace": [
+        {
+          "tick": 320,
+          "phase": "teacher_off_cold_start",
+          "event_type": "perceive_arithmetic_prompt",
+          "state_items": [
+            {
+              "sa_label": "digit::5",
+              "display_text": "5",
+              "source_type": "symbol",
+              "family": "symbol",
+              "real_energy": 0.74,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.74
+            },
+            {
+              "sa_label": "operator::subtract",
+              "display_text": "subtract",
+              "source_type": "external_prompt",
+              "family": "operator",
+              "real_energy": 0.72,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.72
+            },
+            {
+              "sa_label": "digit::4",
+              "display_text": "4",
+              "source_type": "symbol",
+              "family": "symbol",
+              "real_energy": 0.7,
+              "virtual_energy": 0.0,
+              "cognitive_pressure": 0.7
+            }
+          ],
+          "prompt": "5 - 4"
+        },
+        {
+          "tick": 321,
+          "phase": "teacher_off_cold_start",
+          "event_type": "recall_persisted_operation_schema",
+          "operation_schema": "operation_schema::subtract_by_count_backward",
+          "direction": "backward",
+          "source": "persisted_skill_experience_package",
+          "training_replayed": false
+        },
+        {
+          "tick": 322,
+          "phase": "teacher_off_cold_start",
+          "event_type": "derive_cognitive_feelings",
+          "factory": "CognitiveFeelingFactory",
+          "channels": {
+            "uncertainty": 0.178,
+            "evidence_gap": 0.0972,
+            "quantity_grasp": 0.666,
+            "step_closure": 0.1988,
+            "computation_pressure": 0.5088,
+            "sensory_clarity": 0.0
+          },
+          "items": [
+            {
+              "sa_label": "feeling::uncertainty",
+              "display_text": "不确定感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.178,
+              "cognitive_pressure": 0.178,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "uncertainty",
+                "feeling_value": 0.178,
+                "source": "math1::cold_5_minus_4",
+                "tick_index": 322,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2608,
+                  "negative": 0.0828,
+                  "gain": 1.0,
+                  "value": 0.178,
+                  "positive_components": {
+                    "mismatch_ratio": {
+                      "value": 0.14,
+                      "weight": 0.32,
+                      "contribution": 0.0448
+                    },
+                    "low_grasp": {
+                      "value": 0.54,
+                      "weight": 0.28,
+                      "contribution": 0.1512
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.36,
+                      "weight": 0.18,
+                      "contribution": 0.0648
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.18,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "grasp": {
+                      "value": 0.46,
+                      "weight": 0.18,
+                      "contribution": 0.0828
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    },
+                    "sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.08,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "uncertainty raises evidence-seeking but does not decide answers"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::evidence_gap",
+              "display_text": "证据缺口感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.0972,
+              "cognitive_pressure": 0.0972,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "evidence_gap",
+                "feeling_value": 0.0972,
+                "source": "math1::cold_5_minus_4",
+                "tick_index": 322,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.0972,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.0972,
+                  "positive_components": {
+                    "explicit_evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.36,
+                      "contribution": 0.0
+                    },
+                    "missing_modality": {
+                      "value": 0.0,
+                      "weight": 0.28,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "low_sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.22,
+                      "contribution": 0.0
+                    },
+                    "low_grasp": {
+                      "value": 0.54,
+                      "weight": 0.18,
+                      "contribution": 0.0972
+                    }
+                  },
+                  "negative_components": {
+                    "sensory_clarity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "evidence_gap is soft action material for resampling or recall"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::quantity_grasp",
+              "display_text": "数量把握感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.666,
+              "cognitive_pressure": 0.666,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "quantity_grasp",
+                "feeling_value": 0.666,
+                "source": "math1::cold_5_minus_4",
+                "tick_index": 322,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.666,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.666,
+                  "positive_components": {
+                    "quantity_small_set_confidence": {
+                      "value": 0.82,
+                      "weight": 0.44,
+                      "contribution": 0.3608
+                    },
+                    "quantity_grounding": {
+                      "value": 0.72,
+                      "weight": 0.32,
+                      "contribution": 0.2304
+                    },
+                    "counting_progress": {
+                      "value": 0.34,
+                      "weight": 0.22,
+                      "contribution": 0.0748
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.12,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "quantity_grasp is not a numeric answer"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::step_closure",
+              "display_text": "步骤闭合感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.1988,
+              "cognitive_pressure": 0.1988,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "step_closure",
+                "feeling_value": 0.1988,
+                "source": "math1::cold_5_minus_4",
+                "tick_index": 322,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.29,
+                  "negative": 0.0912,
+                  "gain": 1.0,
+                  "value": 0.1988,
+                  "positive_components": {
+                    "step_expected_evidence_hit": {
+                      "value": 0.0,
+                      "weight": 0.38,
+                      "contribution": 0.0
+                    },
+                    "action_feedback_success": {
+                      "value": 0.0,
+                      "weight": 0.3,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.46,
+                      "weight": 0.22,
+                      "contribution": 0.1012
+                    },
+                    "low_mismatch": {
+                      "value": 0.86,
+                      "weight": 0.18,
+                      "contribution": 0.1548
+                    },
+                    "counting_progress": {
+                      "value": 0.34,
+                      "weight": 0.1,
+                      "contribution": 0.034
+                    }
+                  },
+                  "negative_components": {
+                    "mismatch_ratio": {
+                      "value": 0.14,
+                      "weight": 0.24,
+                      "contribution": 0.0336
+                    },
+                    "residual_pressure": {
+                      "value": 0.36,
+                      "weight": 0.16,
+                      "contribution": 0.0576
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "step_closure can be overturned by later dissonance or punishment"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::computation_pressure",
+              "display_text": "计算压力",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.5088,
+              "cognitive_pressure": 0.5088,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "computation_pressure",
+                "feeling_value": 0.5088,
+                "source": "math1::cold_5_minus_4",
+                "tick_index": 322,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.5456,
+                  "negative": 0.0368,
+                  "gain": 1.0,
+                  "value": 0.5088,
+                  "positive_components": {
+                    "working_memory_load": {
+                      "value": 0.86,
+                      "weight": 0.28,
+                      "contribution": 0.2408
+                    },
+                    "operation_chain_length": {
+                      "value": 1.0,
+                      "weight": 0.24,
+                      "contribution": 0.24
+                    },
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.36,
+                      "weight": 0.18,
+                      "contribution": 0.0648
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "carry_borrow_pressure": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "step_closure_hint": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.46,
+                      "weight": 0.08,
+                      "contribution": 0.0368
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "computation_pressure favors decomposition, reread, recompute, or wait"
+                  ]
+                }
+              }
+            }
+          ],
+          "policy": "non_answer_judge / soft_state_material"
+        },
+        {
+          "tick": 323,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "backward",
+              "steps": 1,
+              "step_index": 1,
+              "from_digit": "5",
+              "to_digit": "4",
+              "operation": "subtract"
+            }
+          },
+          "relation_label": "relation::predecessor::5_to_4",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 324,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "backward",
+              "steps": 1,
+              "step_index": 2,
+              "from_digit": "4",
+              "to_digit": "3",
+              "operation": "subtract"
+            }
+          },
+          "relation_label": "relation::predecessor::4_to_3",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 325,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "backward",
+              "steps": 1,
+              "step_index": 3,
+              "from_digit": "3",
+              "to_digit": "2",
+              "operation": "subtract"
+            }
+          },
+          "relation_label": "relation::predecessor::3_to_2",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 326,
+          "phase": "teacher_off_cold_start",
+          "event_type": "execute_parameterized_count_step",
+          "action": {
+            "action_id": "action::count_step",
+            "params": {
+              "direction": "backward",
+              "steps": 1,
+              "step_index": 4,
+              "from_digit": "2",
+              "to_digit": "1",
+              "operation": "subtract"
+            }
+          },
+          "relation_label": "relation::predecessor::2_to_1",
+          "source": "persisted_relation_and_operation_schema"
+        },
+        {
+          "tick": 327,
+          "phase": "teacher_off_cold_start",
+          "event_type": "write_digit_candidate",
+          "action": {
+            "action_id": "action::write_digit",
+            "params": {
+              "digit_candidate": "1",
+              "source": "operation_traversal_result",
+              "operation_schema": "operation_schema::subtract_by_count_backward",
+              "count_step_count": 4
+            }
+          },
+          "selected_by": "persisted_operation_schema_and_state_field_recall"
+        },
+        {
+          "tick": 328,
+          "phase": "teacher_off_cold_start",
+          "event_type": "reread_and_step_closure",
+          "channels": {
+            "uncertainty": 0.0,
+            "evidence_gap": 0.0,
+            "quantity_grasp": 0.2948,
+            "step_closure": 0.944,
+            "computation_pressure": 0.2096,
+            "sensory_clarity": 0.0
+          },
+          "items": [
+            {
+              "sa_label": "feeling::quantity_grasp",
+              "display_text": "数量把握感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.2948,
+              "cognitive_pressure": 0.2948,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "quantity_grasp",
+                "feeling_value": 0.2948,
+                "source": "math1::closure::cold_5_minus_4",
+                "tick_index": 328,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2948,
+                  "negative": 0.0,
+                  "gain": 1.0,
+                  "value": 0.2948,
+                  "positive_components": {
+                    "quantity_small_set_confidence": {
+                      "value": 0.0,
+                      "weight": 0.44,
+                      "contribution": 0.0
+                    },
+                    "quantity_grounding": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "counting_progress": {
+                      "value": 0.86,
+                      "weight": 0.22,
+                      "contribution": 0.1892
+                    },
+                    "step_expected_evidence_hit": {
+                      "value": 0.88,
+                      "weight": 0.12,
+                      "contribution": 0.1056
+                    }
+                  },
+                  "negative_components": {
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.32,
+                      "contribution": 0.0
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "conflict_strength": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "quantity_grasp is not a numeric answer"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::step_closure",
+              "display_text": "步骤闭合感",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.944,
+              "cognitive_pressure": 0.944,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "step_closure",
+                "feeling_value": 0.944,
+                "source": "math1::closure::cold_5_minus_4",
+                "tick_index": 328,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.9888,
+                  "negative": 0.0448,
+                  "gain": 1.0,
+                  "value": 0.944,
+                  "positive_components": {
+                    "step_expected_evidence_hit": {
+                      "value": 0.88,
+                      "weight": 0.38,
+                      "contribution": 0.3344
+                    },
+                    "action_feedback_success": {
+                      "value": 0.8,
+                      "weight": 0.3,
+                      "contribution": 0.24
+                    },
+                    "grasp": {
+                      "value": 0.74,
+                      "weight": 0.22,
+                      "contribution": 0.1628
+                    },
+                    "low_mismatch": {
+                      "value": 0.92,
+                      "weight": 0.18,
+                      "contribution": 0.1656
+                    },
+                    "counting_progress": {
+                      "value": 0.86,
+                      "weight": 0.1,
+                      "contribution": 0.086
+                    }
+                  },
+                  "negative_components": {
+                    "mismatch_ratio": {
+                      "value": 0.08,
+                      "weight": 0.24,
+                      "contribution": 0.0192
+                    },
+                    "residual_pressure": {
+                      "value": 0.16,
+                      "weight": 0.16,
+                      "contribution": 0.0256
+                    },
+                    "evidence_gap": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "step_closure can be overturned by later dissonance or punishment"
+                  ]
+                }
+              }
+            },
+            {
+              "sa_label": "feeling::computation_pressure",
+              "display_text": "计算压力",
+              "source_type": "cognitive_feeling_factory",
+              "family": "cognitive_feeling",
+              "real_energy": 0.2096,
+              "cognitive_pressure": 0.2096,
+              "anchor_meta": {
+                "schema_id": "cognitive_feeling_factory_item/v1",
+                "feeling_key": "computation_pressure",
+                "feeling_value": 0.2096,
+                "source": "math1::closure::cold_5_minus_4",
+                "tick_index": 328,
+                "policy": "non_answer_judge_soft_state_material",
+                "meaning": "soft_state_material_not_answer_or_action_judge",
+                "non_answer_judge": true,
+                "soft_state_material": true,
+                "components": {
+                  "positive": 0.2688,
+                  "negative": 0.0592,
+                  "gain": 1.0,
+                  "value": 0.2096,
+                  "positive_components": {
+                    "working_memory_load": {
+                      "value": 0.0,
+                      "weight": 0.28,
+                      "contribution": 0.0
+                    },
+                    "operation_chain_length": {
+                      "value": 1.0,
+                      "weight": 0.24,
+                      "contribution": 0.24
+                    },
+                    "quantity_overflow": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    },
+                    "residual_pressure": {
+                      "value": 0.16,
+                      "weight": 0.18,
+                      "contribution": 0.0288
+                    },
+                    "ambiguity": {
+                      "value": 0.0,
+                      "weight": 0.16,
+                      "contribution": 0.0
+                    },
+                    "carry_borrow_pressure": {
+                      "value": 0.0,
+                      "weight": 0.2,
+                      "contribution": 0.0
+                    }
+                  },
+                  "negative_components": {
+                    "step_closure_hint": {
+                      "value": 0.0,
+                      "weight": 0.14,
+                      "contribution": 0.0
+                    },
+                    "grasp": {
+                      "value": 0.74,
+                      "weight": 0.08,
+                      "contribution": 0.0592
+                    }
+                  },
+                  "policy": "non_answer_judge_soft_state_material",
+                  "notes": [
+                    "computation_pressure favors decomposition, reread, recompute, or wait"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "feeling_channels": {
+        "uncertainty": 0.178,
+        "evidence_gap": 0.0972,
+        "quantity_grasp": 0.666,
+        "step_closure": 0.1988,
+        "computation_pressure": 0.5088,
+        "sensory_clarity": 0.0
+      },
+      "closure_channels": {
+        "uncertainty": 0.0,
+        "evidence_gap": 0.0,
+        "quantity_grasp": 0.2948,
+        "step_closure": 0.944,
+        "computation_pressure": 0.2096,
+        "sensory_clarity": 0.0
+      }
+    }
+  ],
+  "plain_explanation": {
+    "for_beginner": "这一步像小孩学会了数轴上的加减: 加法就是往后数几步, 减法就是往前数几步。学完后把这个数数方法存下来, 下次不用老师重教。",
+    "why_it_is_not_lookup": "持久化包没有保存题目到答案的表。冷启动时只加载数字顺序、加减操作模式和 count_step 行动经验, 然后按题目一步步数出来。",
+    "what_it_proves": "证明 APV2.1 在受控 0-5 范围内开始具备可持久化的基础数学技能雏形。",
+    "what_it_does_not_prove": "还不证明进位、借位、长算式、应用题或开放随机小学数学。"
+  },
+  "recommendation": {
+    "next_step": "Math-2 进位/借位前的随机同类题与错例重算",
+    "reason": "Math-1 已验证冷启动技能复用, 下一步应增加随机题、手滑错误、重算和 teacher-off 保持曲线。"
+  },
+  "summary": {
+    "passed": true,
+    "pass_conditions": {
+      "design_cold_save_exists": true,
+      "self_review_cold_save_exists": true,
+      "final_report_cold_save_exists": true,
+      "uses_skill_scaffold_protocol_v2": true,
+      "uses_cognitive_feeling_factory": true,
+      "experience_package_persisted": true,
+      "cold_start_did_not_retrain": true,
+      "teacher_off_protocol_emits_zero_signal": true,
+      "teacher_off_probe_signals_are_empty": true,
+      "cold_teacher_off_probes_all_correct": true,
+      "cold_probes_are_not_training_examples": true,
+      "count_steps_equal_operand": true,
+      "three_or_more_step_pressure_present": true,
+      "closure_has_step_closure": true,
+      "no_problem_answer_table": true,
+      "no_teacher_answer_leakage_terms": true,
+      "philosophy_terms_present": true,
+      "no_secret_or_bad_encoding": true
+    },
+    "cold_probe_count": 5,
+    "correct_cold_probe_count": 5,
+    "experience_package_path": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\math1_single_digit_add_sub_persistence\\math1_skill_experience_package.json",
+    "next_step": "Math-2"
+  },
+  "output_paths": {
+    "json": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\math1_single_digit_add_sub_persistence\\math1_single_digit_add_sub_persistence_latest.json",
+    "html": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\math1_single_digit_add_sub_persistence\\APV21_Math1_single_digit_add_sub_persistence.html",
+    "markdown": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\math1_single_digit_add_sub_persistence\\APV21_Math1_single_digit_add_sub_persistence.md",
+    "summary_png": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\math1_single_digit_add_sub_persistence\\APV21_Math1_summary.png",
+    "final_report": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\math1_single_digit_add_sub_persistence\\MATH1_FINAL_REPORT.md",
+    "experience_package": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\math1_single_digit_add_sub_persistence\\math1_skill_experience_package.json"
+  }
+}

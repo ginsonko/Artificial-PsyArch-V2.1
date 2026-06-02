@@ -1,0 +1,229 @@
+{
+  "schema_id": "public2_apv21_humanlike_evidence_showcase/v1",
+  "cognition_feedback": "none",
+  "source_paths": {
+    "longrun2": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\longrun2_integrated_evidence\\longrun2_integrated_evidence_latest.json",
+    "longrun3": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\longrun3_long_episode_dashboard\\longrun3_long_episode_dashboard_latest.json",
+    "longrun4": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\longrun4_persistence_replay_dashboard\\longrun4_persistence_replay_dashboard_latest.json",
+    "longrun5": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\longrun5_temporal_applicability_dashboard\\longrun5_temporal_applicability_latest.json"
+  },
+  "source_passed": {
+    "longrun2": true,
+    "longrun3": true,
+    "longrun4": true,
+    "longrun5": true
+  },
+  "source_cognition_feedback": {
+    "longrun2": "none",
+    "longrun3": "none",
+    "longrun4": "none",
+    "longrun5": "none"
+  },
+  "metric_cards": [
+    {
+      "label": "综合能力代表项",
+      "value": "5 / 5",
+      "note": "LongRun-2: 预测、短期记忆、行动倾向、草稿闭合",
+      "source": "LongRun-2"
+    },
+    {
+      "label": "连续拟人时间",
+      "value": "1200 tick / 120.0s",
+      "note": "LongRun-3: 分钟级长 episode",
+      "source": "LongRun-3"
+    },
+    {
+      "label": "平均异常抢占增益",
+      "value": "0.6",
+      "note": "稳定熟悉背景 vs 异常输入",
+      "source": "LongRun-3"
+    },
+    {
+      "label": "持久化一致性",
+      "value": "12 / 12",
+      "note": "LongRun-4: bounded warm-load 与 replay",
+      "source": "LongRun-4"
+    },
+    {
+      "label": "旧创伤适用性下降",
+      "value": "0.6876",
+      "note": "LongRun-5: 时间抚平创伤",
+      "source": "LongRun-5"
+    }
+  ],
+  "capability_cards": [
+    {
+      "id": "prediction_and_attention",
+      "title": "预测误差与注意分配",
+      "plain": "AP 在多轮经验后预测误差下降; 在连续场景中, 熟悉稳定背景不抢注意, 异常输入更容易抢占视线。",
+      "philosophy": "这对应 AP 的快系统预测场和注意竞争: 不是每个输入都必须立刻反应, 而是在状态池能量、认知压和行动反馈中形成趋势。",
+      "boundary": "不是最终开放世界通用智能证明, 也不是同一 runtime 的小时级连续生命体长跑。",
+      "passed": true,
+      "metrics": {
+        "conditions": "9/9",
+        "attention_episode_count": 2,
+        "total_ticks": 240,
+        "total_duration_seconds": 24.0,
+        "stable_side_gaze_rate_avg": 0.0,
+        "max_anomaly_side_gaze_rate_avg": 0.6312
+      }
+    },
+    {
+      "id": "short_term_memory",
+      "title": "短期记忆与回想",
+      "plain": "AP 可以从近几 tick 的显著内容里回想一部分, 也能用线索把较早但相关的内容拉回来, 并且重复回想会有疲劳。",
+      "philosophy": "短期记忆是近时残留和回想窗口, 与长期 Bn/Cn 记忆互补; 它不是全量历史回放, 也不是数据库缓存替代品。",
+      "boundary": "不证明长期人生记忆已成熟, 也不证明任意复杂任务都能靠短期记忆解决。",
+      "passed": true,
+      "metrics": {
+        "first_selected_items": 2,
+        "first_candidate_count": 4,
+        "cued_selected_events": 2,
+        "runtime_window_size": 16
+      }
+    },
+    {
+      "id": "interruption_recovery",
+      "title": "打断后的回想与继续",
+      "plain": "AP 在想 alpha 思路时被 alarm 打断; 安静下来后, 它能通过短期记忆和未完成偏置恢复 alpha。",
+      "philosophy": "未完成思路不是硬任务队列, 而是软的、会衰减的工作记忆偏置。新任务结束后, 旧思路更容易重新进入注意。",
+      "boundary": "不证明任何复杂计划都能自动恢复, 也不是固定脚本强制继续。",
+      "passed": true,
+      "metrics": {
+        "first_runtime_recovery_tick": 5,
+        "design_boundary": "unfinished_is_soft_decaying_working_memory_bias_not_task_queue"
+      }
+    },
+    {
+      "id": "protective_action_tendency",
+      "title": "压力/疼痛预测到躲避行动倾向",
+      "plain": "看到针头后, AP 不只是识别针头, 还会形成疼/压力/躲避的预测场, 并把躲避行动节点转成更高 drive。",
+      "philosophy": "行动 SA 是一等公民。历史后继中的 action::avoid 可以作为 C* 预测 payload 进入状态池, 再由通用 planner 转成行动倾向。",
+      "boundary": "本轮是内部行动节点 drive 与反馈闭环证据, 不是真实外部执行。",
+      "passed": true,
+      "metrics": {
+        "pain_virtual": 0.8928,
+        "avoid_virtual": 0.3008,
+        "avoid_drive_before": 0.1159,
+        "avoid_drive_after": 0.3455
+      }
+    },
+    {
+      "id": "draft_satisfaction_commit",
+      "title": "草稿满意度与自主提交倾向",
+      "plain": "AP 写完草稿后, commit 不是固定按钮, 而是一个行动候选。习惯、任务锚、后继偏置和风险都会改变它的 drive。",
+      "philosophy": "发送/提交应是行动竞争的一部分: 满意度、习惯、期待结果、惩罚风险共同塑形行动倾向, 而不是外部任务接口硬命令。",
+      "boundary": "本轮 commit 是内部草稿闭合证据, 不是真实发消息或 OS 外部执行。",
+      "passed": true,
+      "metrics": {
+        "baseline_commit_drive": 0.8078,
+        "habit_commit_drive": 0.9918,
+        "continuation_insert_drive": 1.7578,
+        "continuation_commit_drive": 0.4215,
+        "risky_commit_drive": 0.0164
+      }
+    }
+  ],
+  "story_sections": [
+    {
+      "id": "loop",
+      "title": "证据一: 预测、注意、短期记忆和行动倾向开始闭环",
+      "plain": "可以把它理解成 AP 已经不只是看见输入后吐一个结果, 而是会在状态池里形成预期、注意、短期回想和行动倾向的组合反应。",
+      "philosophy": "这对应 AP 的主链: 状态池召回 Bn, 形成 Cn/C*, 再让认知压、感受、行动 drive 和反馈学习共同塑形下一步。所有 SA 都是一等公民。",
+      "evidence": "LongRun-2 代表能力 5 / 5 通过。",
+      "artifact": "../longrun2_integrated_evidence/APV21_LongRun2_integrated_evidence.html"
+    },
+    {
+      "id": "attention",
+      "title": "证据二: 熟悉环境不抢注意, 异常会把视线拉过去",
+      "plain": "稳定、熟悉、没有明显认知压的背景可以被放在后面; 当画面出现意外变化时, 注意力更容易被抢占, 安静后又能继续之前的思路。",
+      "philosophy": "这不是单 tick 反射, 而是 1 tick ~= 0.1s 的连续窗口趋势。人类也是在 5-10 tick 甚至更长时间里逐步形成注意转移。",
+      "evidence": "2 个 episode, 1200 tick, 平均异常抢占增益 0.6。",
+      "artifact": "../longrun3_long_episode_dashboard/APV21_LongRun3_long_episode_dashboard.html"
+    },
+    {
+      "id": "persistence",
+      "title": "证据三: 经验保存后, 新 runtime 还能 warm-load 想起来",
+      "plain": "AP 不需要把全部历史塞进内存。它可以从权威持久化层加载有限热窗口, 重新召回 cue/context, 并继续预测 outcome。",
+      "philosophy": "长期历史属于持久化层, runtime 保留当前工作窗口。这样更接近人类按需回忆, 也更适合弱设备和大规模数据。",
+      "evidence": "warm loaded=3, PostgreSQL 状态=skipped_not_configured。",
+      "artifact": "../longrun4_persistence_replay_dashboard/APV21_LongRun4_persistence_replay_dashboard.html"
+    },
+    {
+      "id": "time",
+      "title": "证据四: 时间抚平创伤, 新回忆覆盖, 复健找回手感",
+      "plain": "旧记忆没有被删掉, 只是随着时间和新经验参与竞争时影响力变淡。最近复健过的经验更容易被想起, 像人类找回手感。",
+      "philosophy": "时间适用性是 Bn/Cn/action consequence 的前置评分系数, 不是硬过滤。它调制把握、情绪和行动后果压力, 但不破坏所有 SA 一等公民的状态场哲学。",
+      "evidence": "旧创伤适用性下降 0.6876, 新回忆权重增长 0.8012, 旧惩罚压制下降 0.0887, 复健后 top Bn: recent piano refresher。",
+      "artifact": "../longrun5_temporal_applicability_dashboard/APV21_LongRun5_temporal_applicability_dashboard.html",
+      "extra": {
+        "before_top": "old piano clumsy lesson",
+        "after_top": "recent piano refresher",
+        "old_punishment_suppression_drop": 0.0887
+      }
+    }
+  ],
+  "public_faq": [
+    {
+      "question": "AP 是什么?",
+      "answer": "AP 是一个白箱持续认知闭环系统。它每个 tick 接收输入, 放进状态池, 召回相似历史 Bn, 形成后继预测 Cn/C*, 再让注意、认知感受、情绪、行动 drive 和反馈学习共同影响下一步。"
+    },
+    {
+      "question": "AP 是不是 Transformer?",
+      "answer": "不是 Transformer。AP 当前不是靠预训练权重一次性生成答案的语言模型, 而是用状态池、白箱记忆、预测、认知压、行动和反馈形成持续认知。它可以和 Transformer/LLM 互补, 例如让 LLM 做语言辅助或教师。"
+    },
+    {
+      "question": "AP 是不是纯规则系统?",
+      "answer": "不是纯规则系统。当前原型仍有先天规则和工程脚手架, 但关键能力来自状态池、召回、预测、认知压、行动后果学习和长期经验竞争。规则更像本能、接口和教育脚手架, 不是全部结果的手写 if-else。"
+    },
+    {
+      "question": "AP 有没有泛化能力?",
+      "answer": "当前证据支持泛化雏形, 不是最终开放世界泛化证明。AP 的泛化来自多模态、行动、感受、反馈在统一状态场中的统计相似和经验迁移, 需要在稳定任务环境中持续学习和验证。"
+    },
+    {
+      "question": "低算力为什么可能成立?",
+      "answer": "AP 是持续 tick 系统, 每 tick 只做固定预算的增量处理。状态池保留当前认知结果, 长期历史在持久化层, runtime 只 warm-load 有界热窗口, 召回也以局部候选和索引组合为主, 不默认全库扫描。"
+    },
+    {
+      "question": "Public-2 会不会反过来影响 AP?",
+      "answer": "不会。Public-2 是只读证据展板, 固定 cognition_feedback = none, 不写回 runtime、状态池、记忆、行动器或学习层。"
+    }
+  ],
+  "proves": [
+    "APV2.1 已有一组可复查的白箱证据, 展示预测、注意、短期记忆、打断恢复、行动倾向、持久化 replay 和时间适用性调制可以组合成认知闭环雏形。",
+    "稳定熟悉背景不一定抢注意, 异常输入更容易抢占; 这支持拟人的不注意/注意抢占梯度, 而不是机械单 tick 反射。",
+    "旧记忆不会被删除, 但时间、新经验和后果反馈会改变它对当前认知与行动 drive 的影响力。",
+    "Public-2 自身不改变 AP, 只是把 LongRun-2/3/4/5 的已通过证据整理成公开可读形式。"
+  ],
+  "does_not_prove": [
+    "不是最终开放世界通用智能证明。",
+    "不是小时级/天级真实连续生命体长跑; LongRun-5 是按真实 tick 尺度做天/月稀疏采样。",
+    "内部行动节点 drive, 不是真实 OS/鼠标键盘外部执行。",
+    "真实 PostgreSQL 未配置时是环境边界; Recording persistence 已验证持久化契约和 bounded warm-load 语义。",
+    "当前原型仍有先天规则和工程脚手架, 不能说成已经完全无脚手架自发展。"
+  ],
+  "core_philosophy": [
+    "1 tick ~= 0.1s, 拟人行为看趋势窗口, 不是单 tick 反射。",
+    "C* virtual energy = 预测强烈度/把握, 不是发生次数。",
+    "所有 SA 都是一等公民: 外界输入、行动、感受、情绪、反馈和控制节点都可进入统一状态场。",
+    "state_field_items 是主 Bn 召回视图; trace 只是解释和审计, 不硬排除。"
+  ],
+  "pass_conditions": {
+    "longrun_sources_passed": true,
+    "longrun_sources_read_only": true,
+    "metric_cards_present": true,
+    "capability_cards_present": true,
+    "story_sections_present": true,
+    "longrun5_temporal_metrics_present": true,
+    "public_boundaries_present": true,
+    "cognition_feedback_none": true
+  },
+  "passed": true,
+  "output_paths": {
+    "json": "experiments\\public2_apv21_humanlike_evidence_showcase\\public2_apv21_humanlike_evidence_latest.json",
+    "html": "experiments\\public2_apv21_humanlike_evidence_showcase\\APV21_Public2_humanlike_evidence_showcase.html",
+    "markdown": "experiments\\public2_apv21_humanlike_evidence_showcase\\APV21_Public2_humanlike_evidence_showcase.md",
+    "evidence_map": "experiments\\public2_apv21_humanlike_evidence_showcase\\public2_evidence_map.svg",
+    "summary_png": "experiments\\public2_apv21_humanlike_evidence_showcase\\APV21_Public2_summary.png"
+  }
+}

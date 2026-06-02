@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 P1-M-0 原型收敛与数学学习评估</title>
+  <style>
+    :root { --ink:#17212b; --muted:#5e7083; --line:#d9e2ec; --paper:#f6f8fb; --panel:#fff; --green:#176f62; --blue:#315d91; --red:#b54444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif; background:var(--paper); color:var(--ink); }
+    header { padding:36px 44px; background:#eef4f1; border-bottom:1px solid var(--line); }
+    main { max-width:1280px; margin:0 auto; padding:24px; }
+    h1 { margin:0 0 12px; font-size:36px; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:23px; letter-spacing:0; }
+    h3 { margin:0 0 8px; font-size:18px; letter-spacing:0; }
+    p, li { line-height:1.78; }
+    .lead { max-width:1050px; font-size:18px; color:#34495d; }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .metric b { display:block; font-size:22px; color:var(--green); margin-top:8px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+    code { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    li b.pass { float:right; color:var(--green); }
+    li b.fail { float:right; color:var(--red); }
+    @media (max-width: 980px) { .metrics,.grid,.two { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 P1-M-0: 原型收敛与小学数学学习评估</h1>
+  <p class="lead">P1-L-20 后的原型短期收敛路线评估, 并回答小学数学学习能力是否适合当前 AP 设计。</p>
+  <div class="metrics">
+    <div class="metric">总体验收<b>PASS</b></div>
+    <div class="metric">短期节点估算<b>不含长期长跑和真实桌宠/软沙箱, 短期收敛还需要约 16-26 个节点。</b></div>
+    <div class="metric">时间估算<b>按最近迭代节奏, 理想情况下数天可形成受控收敛版; 更稳妥估计是一到两周密集迭代。</b></div>
+    <div class="metric">下一步<b>P1-M-1 Skill Scaffold Protocol v2</b></div>
+  </div>
+</header>
+<main>
+  <section class="panel"><h2>哲学护栏</h2><ul><li>all-SA: 数字、数量、行动、认知感受、奖惩反馈都应是一等状态场材料。</li><li>soft bias: 教学、奖惩、驱动力和退火只能形成偏置, 不能成为开放世界固定脚本。</li><li>teacher-off: 关闭教师后不得注入 action_bias/state_items/feedback, 答案不能作为行动参数。</li><li>no hardcoded answers: 数学实验不能把题目到答案写成 if-else 或查表答案器。</li><li>parameterized actions: 数数、写数字、回读、重算、替换都应保留行动参数和反馈 trace。</li></ul></section>
+  <section class="panel"><h2>已经做到的证据</h2><div class="grid"><article class='card'><h3>多模态输入与重建</h3><p><b>done</b>: 文本、视觉、听觉都已有 SA 化入口; P1-J 已覆盖叠加重建、视焦点、焦点高分辨、短期视觉/听觉残响和中文内心音频雏形。</p><p><b>limit</b>: 真实摄像头、麦克风、桌面输入还不是稳定主线; 音频长时可懂度仍不足。</p></article><article class='card'><h3>状态池与预测能量</h3><p><b>done</b>: 双能量、认知压、C* 预算继承、预测疲劳、召回/注意疲劳已有测试; C* 能量语义已固定为预测强烈度而非次数。</p><p><b>limit</b>: 状态池 query view、attention view、feeling projection、prediction trace 还需模块化审计。</p></article><article class='card'><h3>记忆与持久化</h3><p><b>done</b>: MemoryStore 已有 posting/bigram/sequence/hash vector/ANN/numeric/relation/transition/online embedding 多路组合; PostgreSQL state_field_items 命名对齐已落地。</p><p><b>limit</b>: 真 PG/pgvector 大规模长跑、ANN vs exact、贡献拆解和 miss 诊断还缺规模曲线。</p></article><article class='card'><h3>注意、不注意与短期记忆</h3><p><b>done</b>: 熟悉稳定输入不抢注意、异常/运动/违和抢占、被打断后无参回想继续、无聊/充实、未完成思路都已有受控证据。</p><p><b>limit</b>: 真实多模态环境下的长时不注意/抢占还没做; 注意资源调参还偏实验参数。</p></article><article class='card'><h3>教育退火与 teacher-off</h3><p><b>done</b>: P1-L-1..20 已形成外部教育系统、积木泛化、草稿修订、teacher-off 保持、多任务打断、克制补证据和小白 replay 证据链。</p><p><b>limit</b>: Skill Scaffold Protocol 仍需要 v2 化, 掌握度估计、退火曲线、反例教学和关闭后复测要统一。</p></article><article class='card'><h3>行动器与草稿闭环</h3><p><b>done</b>: 文本行动器已有写、删、替换、回读、commit、提交后清空、同参疲劳; 行动节点和反馈作为 all-SA 进入 state_field。</p><p><b>limit</b>: 真实 OS/鼠标/键盘行动器、外部发送、安全沙箱和复杂多步技能还未进入主线。</p></article></div></section>
+  <section class="panel"><h2>短期收敛清单</h2><div class="grid"><article class='card'><h3>Skill Scaffold Protocol v2</h3><p><b>status</b>: now</p><p><b>why</b>: 数学、视觉搜索、数数、桌宠技能都需要统一教育退火协议, 否则会变成每个技能一套特例。</p><p><b>scope</b>: 技能目标、积木、强/弱辅助、只奖惩、teacher-off、冷启动复测、掌握度估计、反例教学、透明 trace。</p><p><b>estimated_nodes</b>: 2-3</p></article><article class='card'><h3>认知感受通道工厂</h3><p><b>status</b>: now</p><p><b>why</b>: 证据缺口、数量把握、听觉清晰度、计算压力、步骤闭合感都应按统一规则变成可认知 SA。</p><p><b>scope</b>: 数值通道 -&gt; feeling SA; 锚点、阈值、疲劳、trace; 不作为硬规则裁判。</p><p><b>estimated_nodes</b>: 2-3</p></article><article class='card'><h3>状态池/注意力审计标准化</h3><p><b>status</b>: now</p><p><b>why</b>: 不大改核心也要先把 query view、attention view、feeling projection、prediction trace 统一暴露。</p><p><b>scope</b>: 审计 schema、预算继承、C* 总预算、注意焦点、认知感受贡献。</p><p><b>estimated_nodes</b>: 2-3</p></article><article class='card'><h3>MemoryStore 召回审计</h3><p><b>status</b>: soon</p><p><b>why</b>: 在真实百万级前, 先用小规模可控数据做 ANN vs exact、各索引贡献和 miss 诊断。</p><p><b>scope</b>: posting/numeric/relation/sequence/ANN 贡献拆解; 失败案例白箱解释。</p><p><b>estimated_nodes</b>: 2-3</p></article><article class='card'><h3>文本草稿与 sensor 收敛</h3><p><b>status</b>: soon</p><p><b>why</b>: 文本 sensor 仍有 PHASE1_MINIMAL 债务, 但它是数学题、桌宠回复和长文编辑的共同底座。</p><p><b>scope</b>: 字符/短语层级 trace、当前文本框 vs 残响、重复提交疲劳、草稿闭合报告。</p><p><b>estimated_nodes</b>: 2-3</p></article><article class='card'><h3>小学数学学习线</h3><p><b>status</b>: now</p><p><b>why</b>: 这是验证 AP 是否能通过积木教学形成算法化技能的好靶子, 但必须从最小课程开始。</p><p><b>scope</b>: 数字/数量/顺序、单位数加减、进位借位、随机题 teacher-off、错例修正、简单应用题。</p><p><b>estimated_nodes</b>: 5-8</p></article></div></section>
+  <section class="two">
+    <section class="panel"><h2>数学可行性: 支撑</h2><p>逻辑上可行, 但不能直接跳到开放随机小学题稳定正确; 应从受控课程逐级验证。</p><ul><li>P1-L 已证明积木教学和 teacher-off 泛化雏形。</li><li>文本行动器已支持写入、回读、修订和 commit。</li><li>短期记忆和不确定补证据已经可用于多 tick 思考。</li><li>行动后果奖惩学习可以塑形哪些步骤在什么状态下更好。</li></ul></section>
+    <section class="panel"><h2>数学可行性: 不足</h2><ul><li>通用计数行动和数量 grounding。</li><li>数量把握感、计算压力、步骤闭合感的标准化 feeling SA。</li><li>位值、进位、借位的可学习关系和可视化草稿。</li><li>teacher-off 随机题审计, 确保答案不作为隐藏参数。</li></ul></section>
+  </section>
+  <section class="panel"><h2>数学课程路线</h2><div class="grid"><article class='card'><h3>数字、数量、顺序积木</h3><p><b>teach</b>: 同时输入数字字符、可视化数量、中文读音、前后继关系; 教师只做演示和奖惩。</p><p><b>teacher_off_probe</b>: 随机给 0-9 的数量或数字, 要能写对应数字/读出数量/给出前后一个数。</p><p><b>risk</b>: 如果没有数量 grounding, 后续加减会退化成文本模式匹配。</p></article><article class='card'><h3>单位数无进位加减</h3><p><b>teach</b>: 用向后数/向前数行动演示 2+3、7-2 等, 让 count_step(action, params) 和草稿写入都进状态池。</p><p><b>teacher_off_probe</b>: 随机同类题, 答案不能作为参数; AP 需要多 tick 数数、回读、提交。</p><p><b>risk</b>: 需要通用带参计数行动, 不能写成每题 if-else。</p></article><article class='card'><h3>进位和借位</h3><p><b>teach</b>: 引入十格/珠子/位值草稿, 教会满十换一、借一当十。</p><p><b>teacher_off_probe</b>: 随机两位数加减中的小集合, 检查是否出现步骤闭合和重算。</p><p><b>risk</b>: 工作记忆压力会明显上升, 需要计算压力/步骤闭合感。</p></article><article class='card'><h3>随机同类题 teacher-off</h3><p><b>teach</b>: 教师只在训练阶段给反馈, 关闭后只给题目。</p><p><b>teacher_off_probe</b>: 多 seed 随机题, 统计 exact/near/wrong、重算次数、不确定时是否回看。</p><p><b>risk</b>: 必须检测 teacher-off 无 action_bias/state_items/feedback。</p></article><article class='card'><h3>错例、回读、重算、修正</h3><p><b>teach</b>: 演示手滑答案、漏位、进位忘记加, 教会发现违和后重算/替换。</p><p><b>teacher_off_probe</b>: 故意制造中间草稿错误, 看 AP 能否自己回读和修正。</p><p><b>risk</b>: 不能靠外部 spellchecker/mathchecker 直接替换答案。</p></article><article class='card'><h3>简单应用题</h3><p><b>teach</b>: 把中文题意转为数量关系: 合并、减少、比较。</p><p><b>teacher_off_probe</b>: 随机短句应用题, 先提取数量关系再计算。</p><p><b>risk</b>: 语言理解会成为新瓶颈, 需要和文本/多模态课程分开评估。</p></article></div></section>
+  <section class="panel"><h2>暂缓到长期/桌宠阶段</h2><div class="grid"><article class='card'><h3>小时/天级综合长跑</h3><p><b>reason</b>: 需要在短期原型能力稳定后再跑, 否则失败原因会混杂在基础债务里。</p></article><article class='card'><h3>真实桌宠/软沙箱控制</h3><p><b>reason</b>: 需要先有教育协议 v2、草稿/数学/视觉搜索等受控技能证据, 再接入安全沙箱。</p></article><article class='card'><h3>真 PG 百万级/千万级压力</h3><p><b>reason</b>: 先做小规模 exact/ANN/贡献审计, 再扩大规模更稳。</p></article><article class='card'><h3>长期情绪稳态代偿</h3><p><b>reason</b>: 需要更长 episode 和自适应调参消费端, 不应和短期技能学习混测。</p></article></div></section>
+  <section class="panel"><h2>自检</h2><ul><li><code>design_cold_save_exists</code><b class="pass">PASS</b></li><li><code>self_review_cold_save_exists</code><b class="pass">PASS</b></li><li><code>source_expectation_doc_exists</code><b class="pass">PASS</b></li><li><code>completed_evidence_covers_core_modules</code><b class="pass">PASS</b></li><li><code>backlog_has_priorities</code><b class="pass">PASS</b></li><li><code>math_curriculum_has_teacher_off_probes</code><b class="pass">PASS</b></li><li><code>math_verdict_is_bounded</code><b class="pass">PASS</b></li><li><code>teacher_off_boundary_preserved</code><b class="pass">PASS</b></li><li><code>no_hardcoded_answers_policy</code><b class="pass">PASS</b></li><li><code>estimate_answers_count_and_time</code><b class="pass">PASS</b></li><li><code>deferred_excludes_longrun_and_pet</code><b class="pass">PASS</b></li></ul></section>
+</main>
+</body>
+</html>

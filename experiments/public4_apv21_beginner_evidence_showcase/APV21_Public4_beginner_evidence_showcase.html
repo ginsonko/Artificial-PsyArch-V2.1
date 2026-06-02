@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>APV2.1 给小白看的拟人证据总展板</title>
+  <style>
+    :root { color-scheme: light; --ink:#17212b; --muted:#60758a; --line:#d7e1ea; --bg:#f6f8fb; --panel:#ffffff; --green:#1f6f68; --blue:#2b6cb0; --amber:#b7791f; --red:#a34b38; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.68 "Microsoft YaHei","Segoe UI",Arial,sans-serif; }
+    header { min-height:92vh; display:grid; align-content:center; padding:56px; background:linear-gradient(rgba(247,250,252,.72),rgba(247,250,252,.88)), url('../p1l11_long_multimodal_evidence_player/p1l11_key_cognitive_frames.png') center/cover no-repeat; border-bottom:1px solid var(--line); }
+    h1 { font-size:46px; line-height:1.16; margin:0 0 18px; letter-spacing:0; max-width:980px; }
+    .lead { font-size:20px; color:#405261; max-width:920px; }
+    .hero-box { max-width:1020px; background:rgba(255,255,255,.84); border:1px solid var(--line); border-radius:8px; padding:28px; backdrop-filter: blur(4px); }
+    main { max-width:1280px; margin:0 auto; padding:26px; }
+    h2 { margin:0 0 14px; font-size:27px; }
+    h3 { margin:0 0 10px; font-size:18px; }
+    p { color:var(--muted); margin:0 0 12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .panel,.card,.mini { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; margin-bottom:16px; }
+    .card { min-height:265px; display:flex; flex-direction:column; }
+    .kicker { color:var(--blue); font-size:13px; font-weight:700; margin-bottom:8px; }
+    .evidence { color:#263b4d; }
+    .value { color:var(--green); font-weight:700; margin-top:auto; margin-bottom:10px; }
+    a { color:var(--blue); text-decoration:none; font-weight:700; }
+    a:hover { text-decoration:underline; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th,td { border-top:1px solid var(--line); padding:9px; text-align:left; vertical-align:top; }
+    th { background:#eef3f8; color:#405261; }
+    ul { line-height:1.9; padding-left:22px; }
+    li b.pass { float:right; color:var(--green); }
+    li b.fail { float:right; color:var(--red); }
+    code { background:#edf3f7; padding:2px 5px; border-radius:4px; }
+    details { background:#fff; border:1px solid var(--line); border-radius:8px; padding:13px 15px; margin:10px 0; }
+    summary { cursor:pointer; font-weight:700; }
+    .tagline { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+    .tagline span { background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 11px; color:#405261; }
+    .yes { border-left:4px solid var(--green); }
+    .no { border-left:4px solid var(--red); }
+    .why { color:#263b4d; }
+    @media (max-width: 920px) { header { min-height:auto; padding:26px; } h1 { font-size:34px; } .two { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <section class="hero-box">
+    <h1>APV2.1 给小白看的拟人证据总展板</h1>
+    <p class="lead">APV2.1 是一个会持续看、想、试、改、记的白箱认知原型。这组实验不是在证明它已经无所不能, 而是在证明一种不同于普通聊天模型的路线: 状态场、经验召回、行动反馈、教育退火和可审计过程。</p>
+    <p class="lead"><b>它不是另一个聊天模型, 更像一个能被教学、能回读修错、能把状态场和行动过程摊开给你看的认知原型。</b></p>
+    <div class="tagline"><span>状态场</span><span>teacher-off</span><span>回读修错</span><span>行动反馈</span><span>白箱证据</span><span>cognition_feedback = none</span></div>
+  </section>
+</header>
+<main>
+  <section class="panel"><h2>一句话结论</h2><p>APV2.1 已展示受控课程泛化、teacher-off 保留、拟人草稿修订和白箱状态场证据。</p><ul><li>Public-3: 从积木教学到 3 seed / 117 trial / 1920 tick 稳定裁判。</li><li>P1-L-11: 106 tick 长时播放器, teacher-off 最终内部提交 黄色香蕉在右边。</li></ul></section>
+  <section class="panel"><h2>它究竟做了什么</h2><div class="grid"><article class='card'><div class='kicker'>Public-3 / P1-L-2..6</div><h3>1. 先学积木, 再组合没见过的答案</h3><p>AP 先被教颜色、物体、位置、语序和写作节奏, 然后在没直接教完整答案的情况下组合出新句子。</p><p class='evidence'>Public-3 汇总: 第一个未见组合 `黄色苹果`, 多 seed 稳定 `117 trial / 1.0 一致率`。</p><div class='value'>受控泛化雏形</div><a href='../public3_apv21_learning_generalization_showcase/APV21_Public3_learning_generalization_showcase.html'>查看证据</a></article><article class='card'><div class='kicker'>P1-L-7b</div><h3>2. 老师逐渐放手, 关闭后仍能保留技能</h3><p>强辅助、弱辅助、只奖惩之后, teacher-off 阶段不再给行动提示。AP 仍能靠已学状态场和行动后果完成局部修错。</p><p class='evidence'>P1-L-7b teacher-off 提交 `我喜欢复盘`, action_bias=0, feedback=0。</p><div class='value'>教育退火证据</div><a href='../p1l7b_real_virtual_revision_fade/APV21_P1L7b_real_virtual_revision_fade.html'>查看证据</a></article><article class='card'><div class='kicker'>P1-L-9</div><h3>3. 只奖惩, 不给参数提示, 也能塑形行动</h3><p>老师不告诉它替换哪里、删哪里, 只在行动后说结果变好还是变差。这样更接近人类教学里的鼓励和纠正。</p><p class='evidence'>P1-L-9 teacher-off 提交 `我喜欢安静复盘`, 教师 action_bias/state_items/feedback 均为 0/0/0。</p><div class='value'>行动后果学习</div><a href='../p1l9_feedback_only_revision_learning/APV21_P1L9_feedback_only_revision_learning.html'>查看证据</a></article><article class='card'><div class='kicker'>P1-L-10</div><h3>4. 看图听话后写草稿, 手滑后回读修正</h3><p>它看到右边黄色香蕉、听到中文提示, 写草稿时故意手滑, 随后回读发现虚实冲突, 局部替换后再提交。</p><p class='evidence'>P1-L-10 teacher-off 内部提交 `黄色香蕉在右边`, 操作顺序 [&#x27;insert&#x27;, &#x27;insert&#x27;, &#x27;insert&#x27;, &#x27;insert&#x27;, &#x27;reread&#x27;, &#x27;replace&#x27;, &#x27;insert&#x27;, &#x27;insert&#x27;, &#x27;insert&#x27;, &#x27;reread&#x27;, &#x27;commit&#x27;]。</p><div class='value'>拟人草稿闭环</div><a href='../p1l10_multimodal_draft_revision_loop/APV21_P1L10_multimodal_draft_revision_loop.html'>查看证据</a></article><article class='card'><div class='kicker'>P1-L-11</div><h3>5. 连续 10 秒级过程可以逐 tick 审计</h3><p>不是只看最终答案。P1-L-11 把 106 个 tick 做成播放器, 能看到状态场能量、C* 预测、修订机会和行动驱动力如何变化。</p><p class='evidence'>P1-L-11: 106 tick / 10.6 秒, teacher-off 提交 `黄色香蕉在右边`。</p><div class='value'>白箱可展示证据</div><a href='../p1l11_long_multimodal_evidence_player/APV21_P1L11_long_multimodal_evidence_player.html'>查看证据</a></article></div></section>
+  <section class="panel"><h2>和 Transformer / 普通大模型有什么区别</h2><table><thead><tr><th>维度</th><th>Transformer / 普通 LLM</th><th>APV2.1 当前路线</th></tr></thead><tbody><tr><td>基本路线</td><td>Transformer / 普通 LLM 主要靠大规模预训练权重, 根据上下文 token 直接生成后续 token。</td><td>每个 tick 把视觉、音频、文字、行动、感受、反馈放入状态场, 召回经验并形成预测和行动 drive。</td></tr><tr><td>时间感</td><td>通常是一轮 prompt -&gt; response, 连续性主要靠上下文窗口和外部 agent 框架维持。</td><td>原生按 tick 连续运行, 1 tick 约 0.1 秒, 行为看多 tick 趋势。</td></tr><tr><td>行动与反馈</td><td>工具调用通常由外部框架包装; 模型本体主要输出文本或工具参数。</td><td>行动器、行动后果、奖惩和参数学习进入同一认知闭环, teacher-off 可验证保持。</td></tr><tr><td>白箱性</td><td>内部激活很强但难直观解释; 对用户通常是黑箱生成。</td><td>状态场、C* 预测、行动驱动力、修订机会都能导出 trace 和播放器。</td></tr><tr><td>关系</td><td>强在语言、知识、推理和泛用表达。</td><td>强目标是持续认知、行动反馈、可审计经验系统。两者可以互补, LLM 可做教师/语言辅助/审计者。</td></tr></tbody></table></section>
+  <section class="panel"><h2>独特能力和价值</h2><div class="grid"><article class='mini'><h3>白箱可审计</h3><p>能看到状态场里哪些东西强、哪些预测强、哪些行动被选中。</p><p class='why'>以后做桌宠或开放世界 agent 时, 出错后可以追溯原因, 不是只看黑箱回答。</p></article><article class='mini'><h3>行动反馈闭环</h3><p>写字、回读、替换、提交这些行动会产生反馈, 反馈又影响下次行动。</p><p class='why'>这让 AP 更像一个会试、会改、会形成习惯的经验系统。</p></article><article class='mini'><h3>教师可退火</h3><p>一开始可以让老师辅助, 后面变成只奖惩, 最后关闭老师验证是否学会。</p><p class='why'>适合做长期教育系统, 也适合未来 LLM 当教师而不是当代写器。</p></article><article class='mini'><h3>统一状态场</h3><p>文字、图像、声音、动作、感受、奖惩都能作为一等信息参与认知。</p><p class='why'>这更接近多模态身体化经验, 不只是文本补全文字。</p></article><article class='mini'><h3>可接入真实世界</h3><p>后续可以接桌面截图、摄像头、麦克风、键鼠软沙箱。</p><p class='why'>它适合作为桌宠/软沙箱 agent 的认知底座, 先在受控场景打磨, 再挑战开放环境。</p></article></div></section>
+  <section class="panel"><h2>代表实验索引</h2><table><thead><tr><th>实验</th><th>问题</th><th>结果</th><th>意义</th><th>链接</th></tr></thead><tbody><tr><td>P1-L-2 积木泛化</td><td>只教黄色和苹果这些积木, 它能不能组合成没直接教过的黄色苹果?</td><td>最终内部提交 `黄色苹果`。</td><td>证明受控单步组合泛化雏形。</td><td><a href='../public3_apv21_learning_generalization_showcase/APV21_Public3_learning_generalization_showcase.html'>打开</a></td></tr><tr><td>P1-L-5 长程随机</td><td>多做几十道随机题, 还会不会只是挑了一个漂亮例子?</td><td>{&#x27;passed&#x27;: True, &#x27;episode_count&#x27;: 30, &#x27;trial_count&#x27;: 39, &#x27;global_tick_end&#x27;: 635, &#x27;grade_counts&#x27;: {&#x27;exact&#x27;: 27, &#x27;near&#x27;: 6, &#x27;wrong&#x27;: 6}, &#x27;retry_improvement_rate&#x27;: 1.0}</td><td>证明受控课程在较长随机序列中仍能维持。</td><td><a href='../public3_apv21_learning_generalization_showcase/APV21_Public3_learning_generalization_showcase.html'>打开</a></td></tr><tr><td>P1-L-6 多 seed 裁判</td><td>换三套随机题、事后裁判, 评价是否稳定?</td><td>{&#x27;passed&#x27;: True, &#x27;seed_count&#x27;: 3, &#x27;trial_count&#x27;: 117, &#x27;aggregate_tick_span&#x27;: 1920, &#x27;estimated_seconds&#x27;: 192.0, &#x27;aggregate_grade_counts&#x27;: {&#x27;exact&#x27;: 81, &#x27;near&#x27;: 18, &#x27;wrong&#x27;: 18}, &#x27;reference_agreement_rate&#x27;: 1.0}</td><td>证明评价协议和多 seed 稳定性。</td><td><a href='../public3_apv21_learning_generalization_showcase/APV21_Public3_learning_generalization_showcase.html'>打开</a></td></tr><tr><td>P1-L-7b 教育退火</td><td>老师从强辅助到关闭后, 技能还保留吗?</td><td>teacher-off `我喜欢复盘`。</td><td>证明不是老师一直扶着走。</td><td><a href='../p1l7b_real_virtual_revision_fade/APV21_P1L7b_real_virtual_revision_fade.html'>打开</a></td></tr><tr><td>P1-L-9 只奖惩学习</td><td>老师不告诉参数, 只奖惩, 行动结果能被学进去吗?</td><td>teacher-off `我喜欢安静复盘`。</td><td>证明行动后果学习开始闭环。</td><td><a href='../p1l9_feedback_only_revision_learning/APV21_P1L9_feedback_only_revision_learning.html'>打开</a></td></tr><tr><td>P1-L-11 长时多模态播放器</td><td>能不能让小白看到它怎么想、写、回读、修?</td><td>106 tick, teacher-off `黄色香蕉在右边`。</td><td>证明过程可展示、可审计。</td><td><a href='../p1l11_long_multimodal_evidence_player/APV21_P1L11_long_multimodal_evidence_player.html'>打开</a></td></tr></tbody></table></section>
+  <section class="two">
+    <section class="panel yes"><h2>目前能证明什么</h2><ul><li>APV2.1 当前已证明受控课程中的积木泛化雏形, 不是只会复读单个教学样本。</li><li>teacher-off 阶段能在无教师 action_bias/state_items/feedback 下保留部分草稿修订能力。</li><li>AP 可以出现更拟人的过程: 写一点、手滑、回读、感觉不对、局部替换、再提交。</li><li>状态场能量、C* 预测、修订机会和行动驱动力可以被导出成可审计证据。</li><li>LLM/教师可作为外部教育者或裁判, 不等于 AP 本体由 LLM 代写。</li></ul></section>
+    <section class="panel no"><h2>还不能证明什么</h2><ul><li>这还不是开放世界通用智能证明。</li><li>这还不是证明 AP 已经超过 Transformer 或大模型。</li><li>这还不是完整真实视觉/语音理解, 目前多模态仍是受控语义桥接和观测台重建。</li><li>当前仍有先天规则、教师协议和工程脚手架, 只是已经开始验证脚手架可退火/可关闭。</li><li>text_commit 是内部草稿闭合 trace, 不是现实网络发送。</li></ul></section>
+  </section>
+  <section class="panel"><h2>给朋友看的问答</h2><details><summary>AP 是什么?</summary><p>AP 是一个白箱持续认知原型。它不是只输入一句话就输出一句话, 而是每个 tick 把输入、记忆、预测、行动、感受、反馈放进一个连续变化的状态场里。</p></details><details><summary>它和 Transformer 最大区别是什么?</summary><p>Transformer 强在大规模语言建模和通用知识生成。APV2.1 当前展示的是另一条路线: 连续状态场、行动反馈、teacher-off 学习保持、白箱可审计过程。它们不是谁替代谁, 更像可以互补。</p></details><details><summary>这是不是纯 if-else?</summary><p>不是。当前原型有规则和脚手架, 但测试重点是规则退火后, 状态场、预测、认知感受、行动后果记忆是否还能组织行为。teacher-off 就是为了检查这一点。</p></details><details><summary>LLM 有没有代写?</summary><p>没有把最终答案作为 teacher-off 行动参数塞给 AP。LLM/教师的定位是外部教师、裁判或未来语言辅助, 不是替 AP 执行动作的隐藏模块。</p></details><details><summary>为什么小白值得关心?</summary><p>因为它展示了一种可教育、可解释、可回看、可逐步接入真实世界的 agent 路线。它现在还小, 但方向和普通聊天机器人不一样。</p></details></section>
+  <section class="two">
+    <section class="panel"><h2>证据入口</h2><ul><li><a href='../public3_apv21_learning_generalization_showcase/APV21_Public3_learning_generalization_showcase.html'>public3_html</a></li><li><a href='../p1l7b_real_virtual_revision_fade/APV21_P1L7b_real_virtual_revision_fade.html'>p1l7b_html</a></li><li><a href='../p1l9_feedback_only_revision_learning/APV21_P1L9_feedback_only_revision_learning.html'>p1l9_html</a></li><li><a href='../p1l10_multimodal_draft_revision_loop/APV21_P1L10_multimodal_draft_revision_loop.html'>p1l10_html</a></li><li><a href='../p1l11_long_multimodal_evidence_player/APV21_P1L11_long_multimodal_evidence_player.html'>p1l11_html</a></li></ul></section>
+    <section class="panel"><h2>验收项</h2><ul><li><code>source_public3_passed</code><b class="pass">PASS</b></li><li><code>source_p1l7b_passed</code><b class="pass">PASS</b></li><li><code>source_p1l9_passed</code><b class="pass">PASS</b></li><li><code>source_p1l10_passed</code><b class="pass">PASS</b></li><li><code>source_p1l11_passed</code><b class="pass">PASS</b></li><li><code>all_sources_read_only</code><b class="pass">PASS</b></li><li><code>has_transformer_comparison</code><b class="pass">PASS</b></li><li><code>has_beginner_claims</code><b class="pass">PASS</b></li><li><code>has_representative_experiments</code><b class="pass">PASS</b></li><li><code>has_unique_values</code><b class="pass">PASS</b></li><li><code>p1l11_teacher_off_commit_visible</code><b class="pass">PASS</b></li></ul></section>
+  </section>
+</main>
+</body>
+</html>

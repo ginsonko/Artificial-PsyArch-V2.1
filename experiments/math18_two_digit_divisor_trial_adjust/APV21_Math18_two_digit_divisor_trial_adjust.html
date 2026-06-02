@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 Math-18 两位数除数试商调商</title>
+  <style>
+    :root { --ink:#17202a; --line:#d9e2ec; --paper:#f6f7fb; --panel:#fff; --green:#176b56; --red:#a94442; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:38px 44px; background:#eef4f6; border-bottom:1px solid var(--line); }
+    main { max-width:1440px; margin:0 auto; padding:24px; }
+    h1 { margin:0 0 12px; font-size:36px; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:24px; letter-spacing:0; }
+    h3 { margin:0 0 8px; font-size:18px; letter-spacing:0; }
+    p, li, td, th { line-height:1.72; }
+    .lead { max-width:1120px; font-size:18px; color:#3d4d5c; }
+    .metrics { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; min-height:96px; }
+    .metric b { display:block; font-size:22px; color:var(--green); margin-top:8px; word-break:break-word; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th,td { border-bottom:1px solid var(--line); text-align:left; padding:10px; vertical-align:top; }
+    code { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    li b.pass { float:right; color:var(--green); margin-left:12px; }
+    li b.fail { float:right; color:var(--red); margin-left:12px; }
+    @media (max-width: 1080px) { .metrics,.grid { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 Math-18: 两位数除数试商调商</h1>
+  <p class="lead">Math-18 验证 APV2.1 能否把除法经验扩展到两位数除数的局部估商、试商和调商: 早期允许估大/估小, 后期通过试乘比较、余数边界、奖惩反馈和经验累计逐渐稳定。</p>
+  <div class="metrics">
+    <div class="metric">总体验收<b>PASS</b></div>
+    <div class="metric">题流<b>80 题 / 8 轮</b></div>
+    <div class="metric">调小/调大样本<b>23 / 13</b></div>
+    <div class="metric">首次正确率<b>0.375 -> 0.775</b></div>
+    <div class="metric">修订次数<b>7 -> 1</b></div>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <h2>给小白看的解释</h2>
+    <p>这一步像孩子开始学两位数除法时练试商: 先猜一个商位, 乘回去看看大不大, 大了就调小, 剩下还够除就调大。</p>
+    <p>teacher-off 阶段只给局部题目, 不给正确商位或调商方向。经验包保存的是估商、试乘、比较、调商和反馈过程, 不是题目到结果的查询表。</p>
+    <p>如果通过, 说明 AP 能把完整技能拆成可学习积木, 并让估商调商这种小学生常见练习过程逐渐稳定。</p>
+    <p>它还不等于完整两位数除法竖式已经完成; 下一步才会把这个积木接入完整竖式链条。</p>
+  </section>
+  <section class="panel">
+    <h2>它是怎么修的</h2>
+    <p>提交前修订来自回读试乘、比较乘回结果和余数边界, 没有教师答案参与。</p>
+    <p>提交后修订来自惩罚反馈, feedback 的 answer_payload 为空, 只触发重跑试乘比较链和调商偏置。</p>
+  </section>
+  <section class="panel">
+    <h2>保持曲线</h2>
+    <table><thead><tr><th>Round</th><th>题数</th><th>首次正确率</th><th>提交正确率</th><th>最终正确率</th><th>修订</th><th>反馈后修订</th><th>零商位</th><th>高压力</th><th>稳定度</th></tr></thead><tbody><tr><td>1</td><td>10</td><td>0.3</td><td>0.3</td><td>1.0</td><td>7</td><td>7</td><td>1</td><td>6</td><td>0.2</td></tr><tr><td>2</td><td>10</td><td>0.3</td><td>0.3</td><td>1.0</td><td>7</td><td>7</td><td>1</td><td>6</td><td>0.31</td></tr><tr><td>3</td><td>10</td><td>0.4</td><td>0.9</td><td>1.0</td><td>6</td><td>1</td><td>1</td><td>5</td><td>0.42</td></tr><tr><td>4</td><td>10</td><td>0.5</td><td>0.9</td><td>1.0</td><td>5</td><td>1</td><td>1</td><td>5</td><td>0.53</td></tr><tr><td>5</td><td>10</td><td>0.6</td><td>0.9</td><td>1.0</td><td>4</td><td>1</td><td>1</td><td>4</td><td>0.64</td></tr><tr><td>6</td><td>10</td><td>0.8</td><td>1.0</td><td>1.0</td><td>2</td><td>0</td><td>1</td><td>2</td><td>0.75</td></tr><tr><td>7</td><td>10</td><td>0.8</td><td>1.0</td><td>1.0</td><td>2</td><td>0</td><td>1</td><td>6</td><td>0.86</td></tr><tr><td>8</td><td>10</td><td>0.9</td><td>1.0</td><td>1.0</td><td>1</td><td>0</td><td>1</td><td>4</td><td>0.97</td></tr></tbody></table>
+  </section>
+  <section class="panel"><h2>典型过程</h2><div class="grid">
+            <article class='card'>
+              <h3>R1: local 869 / 89</h3>
+              <p><b>最终</b>: 商位 9, 余数 68</p>
+              <p>first={&#x27;digit&#x27;: 9, &#x27;remainder&#x27;: 68, &#x27;product&#x27;: 801, &#x27;relation&#x27;: &#x27;closed&#x27;}; source=none</p>
+              <p>category=ordinary_remainder; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 9000</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 9001</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 9002</code> estimate_quotient_digit</li><li><code>tick 9003</code> trial_multiply_estimated_digit</li><li><code>tick 9004</code> compare_trial_product_to_prefix</li><li><code>tick 9005</code> check_trial_remainder_boundary</li><li><code>tick 9006</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 9007</code> submit_trial_adjust_digit</li><li><code>tick 9008</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: local 391 / 58</h3>
+              <p><b>最终</b>: 商位 6, 余数 43</p>
+              <p>first={&#x27;digit&#x27;: 5, &#x27;remainder&#x27;: 101, &#x27;product&#x27;: 290, &#x27;relation&#x27;: &#x27;remainder_still_contains_divisor&#x27;}; source=post_feedback_punishment</p>
+              <p>category=under_estimate_adjust_up; reason=under_estimated_digit_remainder_still_contains_divisor</p>
+              <ol><li><code>tick 9095</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 9096</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 9097</code> estimate_quotient_digit</li><li><code>tick 9098</code> trial_multiply_estimated_digit</li><li><code>tick 9099</code> compare_trial_product_to_prefix</li><li><code>tick 9100</code> check_trial_remainder_boundary</li><li><code>tick 9101</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 9102</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 9103</code> submit_trial_adjust_digit</li><li><code>tick 9104</code> punishment_feedback</li><li><code>tick 9105</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 9106</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 9107</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 9108</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: local 95 / 72</h3>
+              <p><b>最终</b>: 商位 1, 余数 23</p>
+              <p>first={&#x27;digit&#x27;: 2, &#x27;remainder&#x27;: -49, &#x27;product&#x27;: 144, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=post_feedback_punishment</p>
+              <p>category=over_estimate_adjust_down; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 9190</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 9191</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 9192</code> estimate_quotient_digit</li><li><code>tick 9193</code> trial_multiply_estimated_digit</li><li><code>tick 9194</code> compare_trial_product_to_prefix</li><li><code>tick 9195</code> check_trial_remainder_boundary</li><li><code>tick 9196</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 9197</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 9198</code> submit_trial_adjust_digit</li><li><code>tick 9199</code> punishment_feedback</li><li><code>tick 9200</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 9201</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 9202</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 9203</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: local 763 / 97</h3>
+              <p><b>最终</b>: 商位 7, 余数 84</p>
+              <p>first={&#x27;digit&#x27;: 6, &#x27;remainder&#x27;: 181, &#x27;product&#x27;: 582, &#x27;relation&#x27;: &#x27;remainder_still_contains_divisor&#x27;}; source=post_feedback_punishment</p>
+              <p>category=under_estimate_adjust_up; reason=under_estimated_digit_remainder_still_contains_divisor</p>
+              <ol><li><code>tick 9285</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 9286</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 9287</code> estimate_quotient_digit</li><li><code>tick 9288</code> trial_multiply_estimated_digit</li><li><code>tick 9289</code> compare_trial_product_to_prefix</li><li><code>tick 9290</code> check_trial_remainder_boundary</li><li><code>tick 9291</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 9292</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 9293</code> submit_trial_adjust_digit</li><li><code>tick 9294</code> punishment_feedback</li><li><code>tick 9295</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 9296</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 9297</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 9298</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: local 593 / 85</h3>
+              <p><b>最终</b>: 商位 6, 余数 83</p>
+              <p>first={&#x27;digit&#x27;: 7, &#x27;remainder&#x27;: -2, &#x27;product&#x27;: 595, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=post_feedback_punishment</p>
+              <p>category=boundary_high_pressure; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 9380</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 9381</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 9382</code> estimate_quotient_digit</li><li><code>tick 9383</code> trial_multiply_estimated_digit</li><li><code>tick 9384</code> compare_trial_product_to_prefix</li><li><code>tick 9385</code> check_trial_remainder_boundary</li><li><code>tick 9386</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 9387</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 9388</code> submit_trial_adjust_digit</li><li><code>tick 9389</code> punishment_feedback</li><li><code>tick 9390</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 9391</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 9392</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 9393</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: local 518 / 64</h3>
+              <p><b>最终</b>: 商位 8, 余数 6</p>
+              <p>first={&#x27;digit&#x27;: 9, &#x27;remainder&#x27;: -58, &#x27;product&#x27;: 576, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=post_feedback_punishment</p>
+              <p>category=over_estimate_adjust_down; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 9475</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 9476</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 9477</code> estimate_quotient_digit</li><li><code>tick 9478</code> trial_multiply_estimated_digit</li><li><code>tick 9479</code> compare_trial_product_to_prefix</li><li><code>tick 9480</code> check_trial_remainder_boundary</li><li><code>tick 9481</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 9482</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 9483</code> submit_trial_adjust_digit</li><li><code>tick 9484</code> punishment_feedback</li><li><code>tick 9485</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 9486</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 9487</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 9488</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: local 570 / 95</h3>
+              <p><b>最终</b>: 商位 6, 余数 0</p>
+              <p>first={&#x27;digit&#x27;: 7, &#x27;remainder&#x27;: -95, &#x27;product&#x27;: 665, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=post_feedback_punishment</p>
+              <p>category=exact; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 9570</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 9571</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 9572</code> estimate_quotient_digit</li><li><code>tick 9573</code> trial_multiply_estimated_digit</li><li><code>tick 9574</code> compare_trial_product_to_prefix</li><li><code>tick 9575</code> check_trial_remainder_boundary</li><li><code>tick 9576</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 9577</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 9578</code> submit_trial_adjust_digit</li><li><code>tick 9579</code> punishment_feedback</li><li><code>tick 9580</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 9581</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 9582</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 9583</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: local 240 / 81</h3>
+              <p><b>最终</b>: 商位 2, 余数 78</p>
+              <p>first={&#x27;digit&#x27;: 3, &#x27;remainder&#x27;: -3, &#x27;product&#x27;: 243, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=post_feedback_punishment</p>
+              <p>category=boundary_high_pressure; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 9665</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 9666</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 9667</code> estimate_quotient_digit</li><li><code>tick 9668</code> trial_multiply_estimated_digit</li><li><code>tick 9669</code> compare_trial_product_to_prefix</li><li><code>tick 9670</code> check_trial_remainder_boundary</li><li><code>tick 9671</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 9672</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 9673</code> submit_trial_adjust_digit</li><li><code>tick 9674</code> punishment_feedback</li><li><code>tick 9675</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 9676</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 9677</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 9678</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: local 378 / 45</h3>
+              <p><b>最终</b>: 商位 8, 余数 18</p>
+              <p>first={&#x27;digit&#x27;: 8, &#x27;remainder&#x27;: 18, &#x27;product&#x27;: 360, &#x27;relation&#x27;: &#x27;closed&#x27;}; source=none</p>
+              <p>category=ordinary_remainder; reason=none</p>
+              <ol><li><code>tick 9760</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 9761</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 9762</code> estimate_quotient_digit</li><li><code>tick 9763</code> trial_multiply_estimated_digit</li><li><code>tick 9764</code> compare_trial_product_to_prefix</li><li><code>tick 9765</code> check_trial_remainder_boundary</li><li><code>tick 9766</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 9767</code> submit_trial_adjust_digit</li><li><code>tick 9768</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: local 37 / 53</h3>
+              <p><b>最终</b>: 商位 0, 余数 37</p>
+              <p>first={&#x27;digit&#x27;: 0, &#x27;remainder&#x27;: 37, &#x27;product&#x27;: 0, &#x27;relation&#x27;: &#x27;closed&#x27;}; source=none</p>
+              <p>category=zero_digit; reason=none</p>
+              <ol><li><code>tick 9855</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 9856</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 9857</code> estimate_quotient_digit</li><li><code>tick 9858</code> trial_multiply_estimated_digit</li><li><code>tick 9859</code> compare_trial_product_to_prefix</li><li><code>tick 9860</code> check_trial_remainder_boundary</li><li><code>tick 9861</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 9862</code> submit_trial_adjust_digit</li><li><code>tick 9863</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: local 110 / 87</h3>
+              <p><b>最终</b>: 商位 1, 余数 23</p>
+              <p>first={&#x27;digit&#x27;: 2, &#x27;remainder&#x27;: -64, &#x27;product&#x27;: 174, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=post_feedback_punishment</p>
+              <p>category=over_estimate_adjust_down; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 9950</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 9951</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 9952</code> estimate_quotient_digit</li><li><code>tick 9953</code> trial_multiply_estimated_digit</li><li><code>tick 9954</code> compare_trial_product_to_prefix</li><li><code>tick 9955</code> check_trial_remainder_boundary</li><li><code>tick 9956</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 9957</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 9958</code> submit_trial_adjust_digit</li><li><code>tick 9959</code> punishment_feedback</li><li><code>tick 9960</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 9961</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 9962</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 9963</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: local 158 / 80</h3>
+              <p><b>最终</b>: 商位 1, 余数 78</p>
+              <p>first={&#x27;digit&#x27;: 2, &#x27;remainder&#x27;: -2, &#x27;product&#x27;: 160, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=post_feedback_punishment</p>
+              <p>category=boundary_high_pressure; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 10045</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 10046</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 10047</code> estimate_quotient_digit</li><li><code>tick 10048</code> trial_multiply_estimated_digit</li><li><code>tick 10049</code> compare_trial_product_to_prefix</li><li><code>tick 10050</code> check_trial_remainder_boundary</li><li><code>tick 10051</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 10052</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 10053</code> submit_trial_adjust_digit</li><li><code>tick 10054</code> punishment_feedback</li><li><code>tick 10055</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 10056</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 10057</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 10058</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: local 27 / 55</h3>
+              <p><b>最终</b>: 商位 0, 余数 27</p>
+              <p>first={&#x27;digit&#x27;: 1, &#x27;remainder&#x27;: -28, &#x27;product&#x27;: 55, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=post_feedback_punishment</p>
+              <p>category=zero_digit; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 10140</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 10141</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 10142</code> estimate_quotient_digit</li><li><code>tick 10143</code> trial_multiply_estimated_digit</li><li><code>tick 10144</code> compare_trial_product_to_prefix</li><li><code>tick 10145</code> check_trial_remainder_boundary</li><li><code>tick 10146</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 10147</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 10148</code> submit_trial_adjust_digit</li><li><code>tick 10149</code> punishment_feedback</li><li><code>tick 10150</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 10151</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 10152</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 10153</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: local 555 / 58</h3>
+              <p><b>最终</b>: 商位 9, 余数 33</p>
+              <p>first={&#x27;digit&#x27;: 8, &#x27;remainder&#x27;: 91, &#x27;product&#x27;: 464, &#x27;relation&#x27;: &#x27;remainder_still_contains_divisor&#x27;}; source=post_feedback_punishment</p>
+              <p>category=under_estimate_adjust_up; reason=under_estimated_digit_remainder_still_contains_divisor</p>
+              <ol><li><code>tick 10235</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 10236</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 10237</code> estimate_quotient_digit</li><li><code>tick 10238</code> trial_multiply_estimated_digit</li><li><code>tick 10239</code> compare_trial_product_to_prefix</li><li><code>tick 10240</code> check_trial_remainder_boundary</li><li><code>tick 10241</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 10242</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 10243</code> submit_trial_adjust_digit</li><li><code>tick 10244</code> punishment_feedback</li><li><code>tick 10245</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 10246</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 10247</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 10248</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: local 308 / 44</h3>
+              <p><b>最终</b>: 商位 7, 余数 0</p>
+              <p>first={&#x27;digit&#x27;: 8, &#x27;remainder&#x27;: -44, &#x27;product&#x27;: 352, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=post_feedback_punishment</p>
+              <p>category=exact; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 10330</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 10331</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 10332</code> estimate_quotient_digit</li><li><code>tick 10333</code> trial_multiply_estimated_digit</li><li><code>tick 10334</code> compare_trial_product_to_prefix</li><li><code>tick 10335</code> check_trial_remainder_boundary</li><li><code>tick 10336</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 10337</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 10338</code> submit_trial_adjust_digit</li><li><code>tick 10339</code> punishment_feedback</li><li><code>tick 10340</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 10341</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 10342</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 10343</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: local 364 / 84</h3>
+              <p><b>最终</b>: 商位 4, 余数 28</p>
+              <p>first={&#x27;digit&#x27;: 3, &#x27;remainder&#x27;: 112, &#x27;product&#x27;: 252, &#x27;relation&#x27;: &#x27;remainder_still_contains_divisor&#x27;}; source=post_feedback_punishment</p>
+              <p>category=ordinary_remainder; reason=under_estimated_digit_remainder_still_contains_divisor</p>
+              <ol><li><code>tick 10425</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 10426</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 10427</code> estimate_quotient_digit</li><li><code>tick 10428</code> trial_multiply_estimated_digit</li><li><code>tick 10429</code> compare_trial_product_to_prefix</li><li><code>tick 10430</code> check_trial_remainder_boundary</li><li><code>tick 10431</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 10432</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 10433</code> submit_trial_adjust_digit</li><li><code>tick 10434</code> punishment_feedback</li><li><code>tick 10435</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 10436</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 10437</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 10438</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: local 33 / 27</h3>
+              <p><b>最终</b>: 商位 1, 余数 6</p>
+              <p>first={&#x27;digit&#x27;: 2, &#x27;remainder&#x27;: -21, &#x27;product&#x27;: 54, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=post_feedback_punishment</p>
+              <p>category=over_estimate_adjust_down; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 10520</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 10521</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 10522</code> estimate_quotient_digit</li><li><code>tick 10523</code> trial_multiply_estimated_digit</li><li><code>tick 10524</code> compare_trial_product_to_prefix</li><li><code>tick 10525</code> check_trial_remainder_boundary</li><li><code>tick 10526</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 10527</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 10528</code> submit_trial_adjust_digit</li><li><code>tick 10529</code> punishment_feedback</li><li><code>tick 10530</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 10531</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 10532</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 10533</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: local 106 / 18</h3>
+              <p><b>最终</b>: 商位 5, 余数 16</p>
+              <p>first={&#x27;digit&#x27;: 5, &#x27;remainder&#x27;: 16, &#x27;product&#x27;: 90, &#x27;relation&#x27;: &#x27;closed&#x27;}; source=none</p>
+              <p>category=under_estimate_adjust_up; reason=none</p>
+              <ol><li><code>tick 10615</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 10616</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 10617</code> estimate_quotient_digit</li><li><code>tick 10618</code> trial_multiply_estimated_digit</li><li><code>tick 10619</code> compare_trial_product_to_prefix</li><li><code>tick 10620</code> check_trial_remainder_boundary</li><li><code>tick 10621</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 10622</code> submit_trial_adjust_digit</li><li><code>tick 10623</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: local 280 / 82</h3>
+              <p><b>最终</b>: 商位 3, 余数 34</p>
+              <p>first={&#x27;digit&#x27;: 3, &#x27;remainder&#x27;: 34, &#x27;product&#x27;: 246, &#x27;relation&#x27;: &#x27;closed&#x27;}; source=none</p>
+              <p>category=ordinary_remainder; reason=none</p>
+              <ol><li><code>tick 10710</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 10711</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 10712</code> estimate_quotient_digit</li><li><code>tick 10713</code> trial_multiply_estimated_digit</li><li><code>tick 10714</code> compare_trial_product_to_prefix</li><li><code>tick 10715</code> check_trial_remainder_boundary</li><li><code>tick 10716</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 10717</code> submit_trial_adjust_digit</li><li><code>tick 10718</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: local 909 / 91</h3>
+              <p><b>最终</b>: 商位 9, 余数 90</p>
+              <p>first={&#x27;digit&#x27;: 9, &#x27;remainder&#x27;: 90, &#x27;product&#x27;: 819, &#x27;relation&#x27;: &#x27;closed&#x27;}; source=none</p>
+              <p>category=boundary_high_pressure; reason=none</p>
+              <ol><li><code>tick 10805</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 10806</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 10807</code> estimate_quotient_digit</li><li><code>tick 10808</code> trial_multiply_estimated_digit</li><li><code>tick 10809</code> compare_trial_product_to_prefix</li><li><code>tick 10810</code> check_trial_remainder_boundary</li><li><code>tick 10811</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 10812</code> submit_trial_adjust_digit</li><li><code>tick 10813</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: local 388 / 94</h3>
+              <p><b>最终</b>: 商位 4, 余数 12</p>
+              <p>first={&#x27;digit&#x27;: 5, &#x27;remainder&#x27;: -82, &#x27;product&#x27;: 470, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=pre_submit_reread_trial_adjust</p>
+              <p>category=over_estimate_adjust_down; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 10900</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 10901</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 10902</code> estimate_quotient_digit</li><li><code>tick 10903</code> trial_multiply_estimated_digit</li><li><code>tick 10904</code> compare_trial_product_to_prefix</li><li><code>tick 10905</code> check_trial_remainder_boundary</li><li><code>tick 10906</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 10907</code> local_recompute_trial_adjust_chain</li><li><code>tick 10908</code> adjust_trial_quotient_digit_before_submit</li><li><code>tick 10909</code> submit_trial_adjust_digit</li><li><code>tick 10910</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: local 129 / 50</h3>
+              <p><b>最终</b>: 商位 2, 余数 29</p>
+              <p>first={&#x27;digit&#x27;: 1, &#x27;remainder&#x27;: 79, &#x27;product&#x27;: 50, &#x27;relation&#x27;: &#x27;remainder_still_contains_divisor&#x27;}; source=pre_submit_reread_trial_adjust</p>
+              <p>category=under_estimate_adjust_up; reason=under_estimated_digit_remainder_still_contains_divisor</p>
+              <ol><li><code>tick 10995</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 10996</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 10997</code> estimate_quotient_digit</li><li><code>tick 10998</code> trial_multiply_estimated_digit</li><li><code>tick 10999</code> compare_trial_product_to_prefix</li><li><code>tick 11000</code> check_trial_remainder_boundary</li><li><code>tick 11001</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 11002</code> local_recompute_trial_adjust_chain</li><li><code>tick 11003</code> adjust_trial_quotient_digit_before_submit</li><li><code>tick 11004</code> submit_trial_adjust_digit</li><li><code>tick 11005</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: local 377 / 95</h3>
+              <p><b>最终</b>: 商位 3, 余数 92</p>
+              <p>first={&#x27;digit&#x27;: 4, &#x27;remainder&#x27;: -3, &#x27;product&#x27;: 380, &#x27;relation&#x27;: &#x27;product_too_large&#x27;}; source=post_feedback_punishment</p>
+              <p>category=boundary_high_pressure; reason=over_estimated_digit_product_too_large</p>
+              <ol><li><code>tick 11090</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 11091</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 11092</code> estimate_quotient_digit</li><li><code>tick 11093</code> trial_multiply_estimated_digit</li><li><code>tick 11094</code> compare_trial_product_to_prefix</li><li><code>tick 11095</code> check_trial_remainder_boundary</li><li><code>tick 11096</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 11097</code> computation_pressure_or_early_practice_allows_wrong_submit</li><li><code>tick 11098</code> submit_trial_adjust_digit</li><li><code>tick 11099</code> punishment_feedback</li><li><code>tick 11100</code> derive_post_feedback_trial_adjust_feelings</li><li><code>tick 11101</code> rerun_trial_multiply_compare_after_feedback</li><li><code>tick 11102</code> adjust_trial_quotient_digit_after_feedback</li><li><code>tick 11103</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: local 155 / 35</h3>
+              <p><b>最终</b>: 商位 4, 余数 15</p>
+              <p>first={&#x27;digit&#x27;: 3, &#x27;remainder&#x27;: 50, &#x27;product&#x27;: 105, &#x27;relation&#x27;: &#x27;remainder_still_contains_divisor&#x27;}; source=pre_submit_reread_trial_adjust</p>
+              <p>category=under_estimate_adjust_up; reason=under_estimated_digit_remainder_still_contains_divisor</p>
+              <ol><li><code>tick 11185</code> perceive_two_digit_divisor_trial_prompt</li><li><code>tick 11186</code> recall_retained_division_trial_adjust_bricks</li><li><code>tick 11187</code> estimate_quotient_digit</li><li><code>tick 11188</code> trial_multiply_estimated_digit</li><li><code>tick 11189</code> compare_trial_product_to_prefix</li><li><code>tick 11190</code> check_trial_remainder_boundary</li><li><code>tick 11191</code> derive_trial_adjust_cognitive_feelings</li><li><code>tick 11192</code> local_recompute_trial_adjust_chain</li><li><code>tick 11193</code> adjust_trial_quotient_digit_before_submit</li><li><code>tick 11194</code> submit_trial_adjust_digit</li><li><code>tick 11195</code> reward_feedback</li></ol>
+            </article>
+            </div></section>
+  <section class="panel"><h2>后续规划</h2><ul><li>Math-19: 两位数除数竖式除法 teacher-off 组合实验。</li><li>Math-20: 两位数除数竖式随机保持曲线。</li><li>后续: 除法应用题、验算式书写、小数除法、分数和单位换算。</li></ul></section>
+  <section class="panel">
+    <h2>累计经验包</h2>
+    <p><b>策略</b>: <code>cumulative_skill_experience_two_digit_divisor_trial_adjust_only</code></p>
+    <p><b>路径</b>: <code>H:\AP原型实验第二期\APV2.1版本原型测试\experiments\math18_two_digit_divisor_trial_adjust\math18_skill_experience_package_v18.json</code></p>
+    <pre>{
+  &quot;practice_count&quot;: 80,
+  &quot;first_correct_count&quot;: 46,
+  &quot;first_correct_rate&quot;: 0.575,
+  &quot;submitted_correct_count&quot;: 63,
+  &quot;submitted_correct_rate&quot;: 0.7875,
+  &quot;final_correct_count&quot;: 80,
+  &quot;final_correct_rate&quot;: 1.0,
+  &quot;estimate_event_count&quot;: 80,
+  &quot;trial_product_event_count&quot;: 160,
+  &quot;comparison_event_count&quot;: 160,
+  &quot;adjustment_event_count&quot;: 34,
+  &quot;remainder_boundary_event_count&quot;: 160,
+  &quot;local_recompute_count&quot;: 34,
+  &quot;revision_count&quot;: 34,
+  &quot;feedback_count&quot;: 97,
+  &quot;reward_count&quot;: 80,
+  &quot;punishment_count&quot;: 17,
+  &quot;process_stability_event_count&quot;: 80,
+  &quot;retention_round_summary_count&quot;: 8,
+  &quot;inherited_event_count&quot;: 2057,
+  &quot;new_event_count&quot;: 927,
+  &quot;cumulative_event_count&quot;: 2984
+}</pre>
+  </section>
+  <section class="panel"><h2>哲学护栏</h2><ul><li>通用为主: Math-18 只新增两位数除数局部估商/试商/调商积木, 不新增完整除法求解器。</li><li>all-SA: 局部数、除数、估商、乘回、比较、调商、认知感受、反馈和奖惩都作为状态场材料。</li><li>soft bias: 调商来自乘回比较和余数边界的软偏置, 不是固定规则。</li><li>teacher-off: 当前题目阶段零 state_items、零 action_biases、零 feedback; 奖惩只在提交后出现。</li><li>practice curve: 早期允许估商过大/过小和惩罚反馈, 验收重点是首次正确率上升、修订减少和最终闭环。</li><li>parameterized action: 行动参数保留 current_prefix、divisor、estimated_digit、trial_product、candidate_remainder、adjustment_direction。</li><li>经验包累计: v18 保存过程经验、调商、局部重算、反馈和曲线, 不保存按题目直接查结果的表。</li></ul></section>
+  <section class="panel"><h2>自检</h2><ul><li><code>design_cold_save_exists</code><b class="pass">PASS</b></li><li><code>self_review_cold_save_exists</code><b class="pass">PASS</b></li><li><code>landing_report_cold_save_exists</code><b class="pass">PASS</b></li><li><code>loaded_math17_package</code><b class="pass">PASS</b></li><li><code>source_is_math17_v17</code><b class="pass">PASS</b></li><li><code>cumulative_package_persisted</code><b class="pass">PASS</b></li><li><code>experience_events_accumulated</code><b class="pass">PASS</b></li><li><code>case_count</code><b class="pass">PASS</b></li><li><code>new_random_prompts</code><b class="pass">PASS</b></li><li><code>category_coverage</code><b class="pass">PASS</b></li><li><code>teacher_off_prompt_signals_empty</code><b class="pass">PASS</b></li><li><code>all_final_results_correct</code><b class="pass">PASS</b></li><li><code>early_errors_present</code><b class="pass">PASS</b></li><li><code>first_correct_rate_improves</code><b class="pass">PASS</b></li><li><code>revision_count_decreases</code><b class="pass">PASS</b></li><li><code>pre_submit_revision_recorded</code><b class="pass">PASS</b></li><li><code>post_feedback_revision_recorded</code><b class="pass">PASS</b></li><li><code>local_recompute_recorded</code><b class="pass">PASS</b></li><li><code>trial_process_recorded</code><b class="pass">PASS</b></li><li><code>reward_and_punishment_recorded</code><b class="pass">PASS</b></li><li><code>all_cases_have_required_trace</code><b class="pass">PASS</b></li><li><code>corrected_cases_have_recompute_trace</code><b class="pass">PASS</b></li><li><code>uses_cognitive_feeling_factory</code><b class="pass">PASS</b></li><li><code>package_has_no_forbidden_terms</code><b class="pass">PASS</b></li><li><code>philosophy_terms_present</code><b class="pass">PASS</b></li><li><code>no_secret_or_bad_encoding</code><b class="pass">PASS</b></li></ul></section>
+</main>
+</body>
+</html>

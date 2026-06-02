@@ -1,0 +1,5270 @@
+{
+  "schema_id": "innate_rule_closure_validation/v1",
+  "validation": {
+    "schema_id": "innate_rule_validation/v1",
+    "ok": true,
+    "rule_count": 77,
+    "phase_count": 7,
+    "actuator_count": 13,
+    "action_node_count": 37,
+    "errors": []
+  },
+  "rule_count": 77,
+  "fired_count": 77,
+  "status_counts": {
+    "完整闭环": 56,
+    "部分闭环": 17,
+    "trace/audit": 2,
+    "预留/未执行": 2
+  },
+  "scenario_count": 14,
+  "scenario_pass_count": 14,
+  "rules": [
+    {
+      "rule_id": "CF-001",
+      "phase": "post_prediction_validation",
+      "condition": "positive_pressure",
+      "meaning": "正认知压代表现实超出预测, 触发惊并把注意力推向意外对象。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "feeling::surprise",
+          "family": "cognitive_feeling"
+        },
+        {
+          "type": "attention_bias",
+          "bias": "surprise_anchor"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "feeling::surprise"
+        },
+        {
+          "type": "attention_bias",
+          "bias": "surprise_anchor"
+        }
+      ],
+      "trace_items": [
+        "feeling::surprise"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.5,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "attention_bias 会跨 tick 被 AttentionSelector 消费。"
+    },
+    {
+      "rule_id": "CF-002",
+      "phase": "post_prediction_validation",
+      "condition": "negative_pressure",
+      "meaning": "负认知压代表预测落空, 触发违和并把预测/现实错配绑定起来。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "feeling::dissonance",
+          "family": "cognitive_feeling"
+        },
+        {
+          "type": "attention_bias",
+          "bias": "mismatch_pair"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "feeling::dissonance"
+        },
+        {
+          "type": "attention_bias",
+          "bias": "mismatch_pair"
+        }
+      ],
+      "trace_items": [
+        "feeling::dissonance"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.5,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "attention_bias 会跨 tick 被 AttentionSelector 消费。"
+    },
+    {
+      "rule_id": "CF-003",
+      "phase": "post_prediction_validation",
+      "condition": "alignment",
+      "meaning": "预测与现实对齐时产生正确感, 为路径巩固和奖励调制提供内在证据。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "feeling::correctness",
+          "family": "cognitive_feeling"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "feeling::correctness"
+        }
+      ],
+      "trace_items": [
+        "feeling::correctness",
+        "feeling::coherence"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 1.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "该 phase 的 innate item 会被 runtime 写入状态池。"
+    },
+    {
+      "rule_id": "CF-004",
+      "phase": "post_fast_recall",
+      "condition": "grasp",
+      "meaning": "Bn/Bn' 匹配效率高时产生把握感, 表示现状可被经验解释。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "feeling::grasp",
+          "family": "cognitive_feeling"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 0.92,
+      "effective_strength": 0.92,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "feeling::grasp"
+        }
+      ],
+      "trace_items": [
+        "feeling::grasp"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.92,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 0.08,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 0.08,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "规则可触发 trace; 把握感功能主要由 CognitiveFeelingChannel 统一生成并入池。"
+    },
+    {
+      "rule_id": "CF-005",
+      "phase": "post_prediction_validation",
+      "condition": "coherence",
+      "meaning": "整体错配低且结构顺滑时产生合理/连贯感。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "feeling::coherence",
+          "family": "cognitive_feeling"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "feeling::coherence"
+        }
+      ],
+      "trace_items": [
+        "feeling::correctness",
+        "feeling::coherence"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.9,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 1.0,
+        "correctness": 0.0,
+        "grasp": 1.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 0.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 0.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "该 phase 的 innate item 会被 runtime 写入状态池。"
+    },
+    {
+      "rule_id": "CF-006",
+      "phase": "post_slow_recall",
+      "condition": "uncertainty",
+      "meaning": "多个 B/C 候选接近时产生不确定感, 推动等待、回读或发散。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "feeling::uncertainty",
+          "family": "cognitive_feeling"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 0.8,
+      "effective_strength": 0.8,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "feeling::uncertainty"
+        }
+      ],
+      "trace_items": [
+        "feeling::uncertainty"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.2,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 0.8,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 0.8,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "规则可触发 trace; 不确定感可进入 action_preselect, 但该 phase 的 emit_sa 当前未直接入池。"
+    },
+    {
+      "rule_id": "CF-007",
+      "phase": "emotion_post",
+      "condition": "expectation",
+      "meaning": "奖励后继预测形成期待感, 让系统知道自己在期待什么。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "feeling::expectation",
+          "family": "cognitive_feeling"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "feeling::expectation"
+        }
+      ],
+      "trace_items": [
+        "feeling::expectation"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "NOV": 0.09,
+        "FOC": -0.0236
+      },
+      "trace_learning_events": [
+        "verify_b_anchor"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 1.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "期待功能由 ExpectationPressureChannel/BAnchorVerifier 入池; innate feeling item 当前只在 trace。"
+    },
+    {
+      "rule_id": "CF-008",
+      "phase": "emotion_post",
+      "condition": "pressure",
+      "meaning": "惩罚后继预测形成压力感, 让风险预期可被认知和验证。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "feeling::pressure",
+          "family": "cognitive_feeling"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "feeling::pressure"
+        }
+      ],
+      "trace_items": [
+        "feeling::pressure"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 1.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "压力功能由 ExpectationPressureChannel/BAnchorVerifier 入池并进入 SafetyGate; innate feeling item 当前只在 trace。"
+    },
+    {
+      "rule_id": "CF-009",
+      "phase": "emotion_post",
+      "condition": "satisfaction",
+      "meaning": "期待被验证时产生满足感, 连接期待、奖励和正确性。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "feeling::satisfaction",
+          "family": "cognitive_feeling"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "feeling::satisfaction"
+        }
+      ],
+      "trace_items": [
+        "feeling::satisfaction"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "END": 0.08,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "满足感可由 BAnchorVerifier 入池; innate feeling item 当前只在 emotion_post trace。"
+    },
+    {
+      "rule_id": "CF-010",
+      "phase": "emotion_post",
+      "condition": "expectation_gap",
+      "meaning": "期待落空时产生落差感, 连接期待、不验和违和。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "feeling::expectation_gap",
+          "family": "cognitive_feeling"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "feeling::expectation_gap"
+        }
+      ],
+      "trace_items": [
+        "feeling::expectation_gap"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "落差感可由 BAnchorVerifier 入池; innate feeling item 当前只在 emotion_post trace。"
+    },
+    {
+      "rule_id": "CF-011",
+      "phase": "post_fast_recall",
+      "condition": "timefelt",
+      "meaning": "召回记忆时间差出现波峰时形成时间感。",
+      "expected_outputs": [
+        {
+          "type": "trace_log",
+          "topic": "timefelt_from_recall_peak"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "trace_log",
+          "topic": "timefelt_from_recall_peak"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [
+        {
+          "type": "trace_log",
+          "topic": "timefelt_from_recall_peak",
+          "rule_id": "CF-011",
+          "strength": 1.0,
+          "anchor_key": "global"
+        }
+      ],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 1.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "trace/audit",
+      "closure_note": "innate 规则只输出 trace_log; 实际 timefelt::elapsed 由 TimeFeelingChannel 生成、入池并偏置召回。"
+    },
+    {
+      "rule_id": "CF-012",
+      "phase": "post_attention",
+      "condition": "rhythm_phase",
+      "meaning": "节奏相位稳定时形成下一拍/相位期待。",
+      "expected_outputs": [
+        {
+          "type": "trace_log",
+          "topic": "rhythm_phase_expectation"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "trace_log",
+          "topic": "rhythm_phase_expectation"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [
+        {
+          "type": "trace_log",
+          "topic": "rhythm_phase_expectation",
+          "rule_id": "CF-012",
+          "strength": 1.0,
+          "anchor_key": "global"
+        }
+      ],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 1.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "trace/audit",
+      "closure_note": "innate 规则只输出 trace_log; 实际 rhythmfelt::* 由 RhythmChannel 生成并入池。"
+    },
+    {
+      "rule_id": "CF-013",
+      "phase": "tick_end",
+      "condition": "complexity",
+      "meaning": "运行负载高时产生复杂感, 用于预算和注意力收窄。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "runtimefelt::complexity",
+          "family": "runtime_feeling"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "runtimefelt::complexity"
+        }
+      ],
+      "trace_items": [
+        "runtimefelt::complexity"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 1.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "该 phase 的 innate item 会被 runtime 写入状态池。"
+    },
+    {
+      "rule_id": "CF-014",
+      "phase": "tick_end",
+      "condition": "simplicity",
+      "meaning": "低负载、低错配时产生简单感, 用于发散或探索。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "runtimefelt::simplicity",
+          "family": "runtime_feeling"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "runtimefelt::simplicity"
+        }
+      ],
+      "trace_items": [
+        "runtimefelt::simplicity"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 1.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "该 phase 的 innate item 会被 runtime 写入状态池。"
+    },
+    {
+      "rule_id": "CF-015",
+      "phase": "tick_end",
+      "condition": "fatigue",
+      "meaning": "规则或锚点疲劳过高时让疲劳本身可被认知。",
+      "expected_outputs": [
+        {
+          "type": "emit_sa",
+          "label": "feeling::fatigue",
+          "family": "cognitive_feeling"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 0.5604,
+      "effective_strength": 0.5604,
+      "observed_outputs": [
+        {
+          "type": "emit_sa",
+          "sa_label": "feeling::fatigue"
+        }
+      ],
+      "trace_items": [
+        "feeling::fatigue"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "该 phase 的 innate item 会被 runtime 写入状态池。"
+    },
+    {
+      "rule_id": "AT-001",
+      "phase": "action_preselect",
+      "condition": "surprise",
+      "meaning": "惊把行动倾向推向异常锚点聚焦。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::focus_anchor",
+          "drive": 0.18
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::focus_anchor",
+          "drive": 0.18
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::focus_anchor",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 1.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "focus_anchor 胜出后由 ActionControlEffectRouter 生成 control::attention_anchor, 下一 tick AttentionSelector 消费 boost。"
+    },
+    {
+      "rule_id": "AT-002",
+      "phase": "action_preselect",
+      "condition": "dissonance",
+      "meaning": "违和推动残差/错配对象检查。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::inspect_residual",
+          "drive": 0.2
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::inspect_residual",
+          "drive": 0.2
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::inspect_residual",
+        "action::diverge_attention",
+        "action::text_replace",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::text_reread"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 1.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "inspect_residual 胜出后生成 control::residual_inspection 和 slow_query_hints, 可把预测/现实残差拉回慢系统。"
+    },
+    {
+      "rule_id": "AT-003",
+      "phase": "action_preselect",
+      "condition": "continue_focus",
+      "meaning": "把握和后继清晰时保持焦点, 支持慢系统连续性。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::continue_focus",
+          "drive": 0.16
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::continue_focus",
+          "drive": 0.16
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::continue_focus",
+        "action::recall_by_expectation",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 1.0,
+        "expectation": 1.0,
+        "pressure": 0.0,
+        "uncertainty": 0.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 1.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 0.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "continue_focus 胜出后生成 focus_hold 控制和 slow_query_hints, 支持慢系统连续内心发展。"
+    },
+    {
+      "rule_id": "AT-004",
+      "phase": "action_preselect",
+      "condition": "inspect_residual",
+      "meaning": "压力和残差推动检查, 避免风险被忽略。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::inspect_residual",
+          "drive": 0.22
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::inspect_residual",
+          "drive": 0.22
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::inspect_residual",
+        "action::diverge_attention",
+        "action::text_replace",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::text_reread",
+        "action::llm_critique"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [
+        {
+          "type": "safety_gate",
+          "decision": "inhibit_external",
+          "rule_id": "AC-016",
+          "strength": 0.6,
+          "anchor_key": "global"
+        }
+      ],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 1.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 1.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.6,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "行动候选会进入 planner, 胜出后 action SA 可入池; 具体 actuator 效果按 action_id 有差异。"
+    },
+    {
+      "rule_id": "AT-005",
+      "phase": "action_preselect",
+      "condition": "coherence",
+      "meaning": "合理感抑制无意义发散, 让熟悉场景更稳。",
+      "expected_outputs": [
+        {
+          "type": "action_bias",
+          "action_id": "action::diverge_attention",
+          "drive": -0.12
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_bias",
+          "action_id": "action::diverge_attention",
+          "drive_delta": -0.12
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::continue_focus"
+      ],
+      "trace_action_biases": [
+        "action::diverge_attention"
+      ],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.9,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 1.0,
+        "correctness": 0.0,
+        "grasp": 1.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 0.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 0.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "合理感可通过 action_bias 抑制 diverge, 并推动 continue_focus 保持稳定认知。"
+    },
+    {
+      "rule_id": "AT-006",
+      "phase": "action_preselect",
+      "condition": "novelty",
+      "meaning": "新奇/低把握推动发散扫描。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::diverge_attention",
+          "drive": 0.18
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::diverge_attention",
+          "drive": 0.18
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::focus_anchor",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 1.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "diverge_attention 胜出后产生 family_budget_modulation, 使注意力分布短期更发散。"
+    },
+    {
+      "rule_id": "AT-007",
+      "phase": "action_preselect",
+      "condition": "fatigue",
+      "meaning": "疲劳推动释放重复焦点。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::release_focus",
+          "drive": 0.16
+        }
+      ],
+      "fired": true,
+      "raw_strength": 0.5604,
+      "effective_strength": 0.5604,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::release_focus",
+          "drive": 0.0897
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::release_focus"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "release_focus 胜出后生成 focus_release suppression 与 family budget 调制, 防止重复焦点自激。"
+    },
+    {
+      "rule_id": "AT-008",
+      "phase": "action_preselect",
+      "condition": "timefelt",
+      "meaning": "时间感推动按时间间隔召回。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::recall_by_timefelt",
+          "drive": 0.18
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::recall_by_timefelt",
+          "drive": 0.18
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::recall_by_timefelt",
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 1.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "recall_by_timefelt 胜出后按 time_context 召回目标时间附近 snapshot, 生成 control::timefelt_recall。"
+    },
+    {
+      "rule_id": "AT-009",
+      "phase": "action_preselect",
+      "condition": "rhythm_phase",
+      "meaning": "节奏相位推动等待或准备下一拍。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::wait",
+          "drive": 0.12
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::wait",
+          "drive": 0.12
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::wait",
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::continue_focus"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 1.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "wait 胜出后生成 control::timing_wait, 并在 action_feedback 中作为合法不行动被奖惩塑形。"
+    },
+    {
+      "rule_id": "BC-001",
+      "phase": "tick_end",
+      "condition": "positive_pressure",
+      "meaning": "正认知压给在线学习提供正向共现证据。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "positive_pair"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "positive_pair"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "positive_pair",
+        "transition"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.5,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "事件被路由为在线学习 trace; 直接学习写入由 MemoryStore 基于状态池认知压完成。"
+    },
+    {
+      "rule_id": "BC-002",
+      "phase": "tick_end",
+      "condition": "negative_pressure",
+      "meaning": "负认知压给在线学习提供过拟合/负向证据。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "negative_pair"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "negative_pair"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "negative_pair",
+        "transition"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.5,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "事件被路由为在线学习 trace; 直接学习写入由 MemoryStore 基于状态池认知压完成。"
+    },
+    {
+      "rule_id": "BC-003",
+      "phase": "tick_end",
+      "condition": "transition",
+      "meaning": "顺序证据提供 transition 学习入口。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "transition"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "transition"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "transition"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "事件被路由为 transition trace; 直接 transition/后继学习由 MemoryStore 完成。"
+    },
+    {
+      "rule_id": "BC-004",
+      "phase": "tick_end",
+      "condition": "action_feedback",
+      "meaning": "行动反馈提供行动后果学习入口。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_outcome"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_outcome"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "action_outcome",
+        "action_feedback",
+        "reward_signal",
+        "action_outcome_success"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.2,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0101,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "事件被路由为 action outcome trace; 直接写入由 planner.record_feedback/ActionOutcomeMemory 完成。"
+    },
+    {
+      "rule_id": "BC-005",
+      "phase": "tick_end",
+      "condition": "multimodal_binding",
+      "meaning": "多模态共现提供跨模态绑定学习入口。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "multimodal_binding"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "multimodal_binding"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "transition",
+        "multimodal_binding"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "事件被路由为多模态绑定 trace; 直接绑定/数值召回仍由 MemoryStore 和传感器通道完成。"
+    },
+    {
+      "rule_id": "BC-006",
+      "phase": "emotion_post",
+      "condition": "expectation",
+      "meaning": "期待/压力锚创建后安排后续 B 锚验证。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "verify_b_anchor"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "verify_b_anchor"
+        }
+      ],
+      "trace_items": [
+        "feeling::expectation"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "NOV": 0.09,
+        "FOC": -0.0236
+      },
+      "trace_learning_events": [
+        "verify_b_anchor"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 1.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "verify_b_anchor 事件有 BAnchorVerifier 消费, 并能产生 satisfaction/gap/pressure_validation。"
+    },
+    {
+      "rule_id": "EM-DA-001",
+      "phase": "emotion_post",
+      "condition": "reward",
+      "meaning": "奖励提高 DA, 增强趋利驱动。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "DA",
+          "delta": 0.1
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "DA",
+          "delta": 0.1
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "DA": 0.1,
+        "OXY": 0.048,
+        "END": 0.028,
+        "COR": -0.018,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 1.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0504,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-DA-002",
+      "phase": "emotion_post",
+      "condition": "punishment",
+      "meaning": "惩罚降低 DA, 抑制重复冲动。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "DA",
+          "delta": -0.08
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "DA",
+          "delta": -0.08
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "DA": -0.08,
+        "OXY": -0.042,
+        "END": -0.025,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 1.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-ADR-001",
+      "phase": "emotion_post",
+      "condition": "surprise",
+      "meaning": "惊提高 ADR, 增强警觉和反应。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "ADR",
+          "delta": 0.09
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "ADR",
+          "delta": 0.09
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "ADR": 0.09,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 1.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-ADR-002",
+      "phase": "emotion_post",
+      "condition": "coherence",
+      "meaning": "连贯/熟悉降低 ADR, 让系统冷静。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "ADR",
+          "delta": -0.05
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "ADR",
+          "delta": -0.05
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "ADR": -0.05,
+        "NOV": -0.05,
+        "FOC": 0.0364
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.9,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 1.0,
+        "correctness": 0.0,
+        "grasp": 1.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 0.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 0.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-OXY-001",
+      "phase": "emotion_post",
+      "condition": "social_reward",
+      "meaning": "正反馈提高 OXY, 增强信任/互动权重。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "OXY",
+          "delta": 0.08
+        }
+      ],
+      "fired": true,
+      "raw_strength": 0.6,
+      "effective_strength": 0.6,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "OXY",
+          "delta": 0.048
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "DA": 0.1,
+        "OXY": 0.048,
+        "END": 0.028,
+        "COR": -0.018,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 1.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0504,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-OXY-002",
+      "phase": "emotion_post",
+      "condition": "social_punishment",
+      "meaning": "社交或反馈惩罚降低 OXY, 增强警惕。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "OXY",
+          "delta": -0.07
+        }
+      ],
+      "fired": true,
+      "raw_strength": 0.6,
+      "effective_strength": 0.6,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "OXY",
+          "delta": -0.042
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "DA": -0.08,
+        "OXY": -0.042,
+        "END": -0.025,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 1.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-SER-001",
+      "phase": "emotion_post",
+      "condition": "correctness",
+      "meaning": "正确感提高 SER, 增强稳定和秩序。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "SER",
+          "delta": 0.08
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "SER",
+          "delta": 0.08
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "SER": 0.08,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 1.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.1176,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-SER-002",
+      "phase": "emotion_post",
+      "condition": "dissonance",
+      "meaning": "违和降低 SER, 允许系统打破稳定去修错。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "SER",
+          "delta": -0.06
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "SER",
+          "delta": -0.06
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "SER": -0.06,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 1.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-END-001",
+      "phase": "emotion_post",
+      "condition": "relief",
+      "meaning": "缓解提高 END, 支持从压力中恢复。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "END",
+          "delta": 0.08
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "END",
+          "delta": 0.08
+        }
+      ],
+      "trace_items": [
+        "feeling::satisfaction"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "DA": 0.1,
+        "OXY": 0.048,
+        "END": 0.08,
+        "COR": -0.06,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 1.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.126,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-END-002",
+      "phase": "emotion_post",
+      "condition": "sustained_pressure",
+      "meaning": "持续压力降低 END, 表示恢复资源被消耗。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "END",
+          "delta": -0.05
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "END",
+          "delta": -0.05
+        }
+      ],
+      "trace_items": [
+        "feeling::pressure"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "END": -0.05,
+        "COR": 0.1,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 1.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.6,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-COR-001",
+      "phase": "emotion_post",
+      "condition": "risk",
+      "meaning": "风险提高 COR, 让外部行动更谨慎。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "COR",
+          "delta": 0.1
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "COR",
+          "delta": 0.1
+        }
+      ],
+      "trace_items": [
+        "feeling::pressure"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "END": -0.05,
+        "COR": 0.1,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 1.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.72,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-COR-002",
+      "phase": "emotion_post",
+      "condition": "safe_validation",
+      "meaning": "安全验证降低 COR, 解除过度警戒。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "COR",
+          "delta": -0.06
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "COR",
+          "delta": -0.06
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "DA": 0.1,
+        "OXY": 0.048,
+        "END": 0.048,
+        "COR": -0.06,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 1.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.126,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-NOV-001",
+      "phase": "emotion_post",
+      "condition": "novelty",
+      "meaning": "新奇提高 NOV, 增强探索。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "NOV",
+          "delta": 0.09
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "NOV",
+          "delta": 0.09
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "ADR": 0.09,
+        "NOV": 0.09,
+        "FOC": -0.06
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 1.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-NOV-002",
+      "phase": "emotion_post",
+      "condition": "familiarity",
+      "meaning": "熟悉降低 NOV, 减少无谓探索。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "NOV",
+          "delta": -0.05
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "NOV",
+          "delta": -0.05
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "ADR": -0.05,
+        "NOV": -0.05,
+        "FOC": 0.0364
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 1.0,
+        "correctness": 0.0,
+        "grasp": 1.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 0.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 0.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-FOC-001",
+      "phase": "emotion_post",
+      "condition": "continue_focus",
+      "meaning": "清晰后继提高 FOC, 增强焦点锁定。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "FOC",
+          "delta": 0.08
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "FOC",
+          "delta": 0.08
+        }
+      ],
+      "trace_items": [
+        "feeling::expectation"
+      ],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "NOV": -0.05,
+        "FOC": 0.08
+      },
+      "trace_learning_events": [
+        "verify_b_anchor"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 1.0,
+        "expectation": 1.0,
+        "pressure": 0.0,
+        "uncertainty": 0.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 1.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 0.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "EM-FOC-002",
+      "phase": "emotion_post",
+      "condition": "uncertainty",
+      "meaning": "不确定降低 FOC, 避免卡在错误焦点。",
+      "expected_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "FOC",
+          "delta": -0.06
+        }
+      ],
+      "fired": true,
+      "raw_strength": 0.8,
+      "effective_strength": 0.8,
+      "observed_outputs": [
+        {
+          "type": "emotion_delta",
+          "channel": "FOC",
+          "delta": -0.048
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {
+        "NOV": 0.062,
+        "FOC": -0.048
+      },
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.2,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 0.8,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 0.8,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "emotion_delta 被 EmotionModulator 消费, 进入 8 情绪慢量调制。"
+    },
+    {
+      "rule_id": "AC-001",
+      "phase": "action_preselect",
+      "condition": "visual_surprise",
+      "meaning": "视觉意外推动视焦点转向。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::move_gaze_to",
+          "drive": 0.18
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::move_gaze_to",
+          "drive": 0.18
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::move_gaze_to",
+        "action::zoom_visual_focus",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.5,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "可生成视觉焦点行动, VisualGazeActuator 能产 control::visual_gaze; 下一 tick 视觉传感器会消费 gaze state 调整采样精度。"
+    },
+    {
+      "rule_id": "AC-002",
+      "phase": "action_preselect",
+      "condition": "visual_motion",
+      "meaning": "视觉运动推动视线追踪。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::nudge_gaze",
+          "drive": 0.14
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::nudge_gaze",
+          "drive": 0.14
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::nudge_gaze",
+        "action::zoom_visual_focus",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "可生成视觉追踪行动, 控制状态可入池; 下一 tick 视觉传感器会按焦点距离调制对象 salience 和 reconstruction precision。"
+    },
+    {
+      "rule_id": "AC-003",
+      "phase": "action_preselect",
+      "condition": "novelty",
+      "meaning": "陌生/低把握推动视觉扫描。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::scan_visual_field",
+          "drive": 0.12
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::scan_visual_field",
+          "drive": 0.12
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::focus_anchor",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 1.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "可生成扫描行动, 控制状态可入池; 扫描策略仍是简单确定性模式。"
+    },
+    {
+      "rule_id": "AC-004",
+      "phase": "action_preselect",
+      "condition": "visual_uncertainty",
+      "meaning": "视觉不确定推动放大采样。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::zoom_visual_focus",
+          "drive": 0.13
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::zoom_visual_focus",
+          "drive": 0.13
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::zoom_visual_focus",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "可生成视觉放大行动, 控制状态可入池; 下一 tick 焦点高精采样会受 scale 控制。"
+    },
+    {
+      "rule_id": "AC-005",
+      "phase": "action_preselect",
+      "condition": "audio_surprise",
+      "meaning": "听觉突变推动听觉焦段滑动。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::slide_audio_band",
+          "drive": 0.16
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::slide_audio_band",
+          "drive": 0.16
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::slide_audio_band",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::widen_audio_band"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.5,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "可生成听觉焦段滑动, AuditoryBandActuator 能产 control::auditory_band; 下一 tick 音频传感器会消费 band state 调整频段采样。"
+    },
+    {
+      "rule_id": "AC-006",
+      "phase": "action_preselect",
+      "condition": "voice_like",
+      "meaning": "人声样式推动听觉焦段锁定。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::lock_audio_band",
+          "drive": 0.14
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::lock_audio_band",
+          "drive": 0.14
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::lock_audio_band",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::widen_audio_band"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "可生成听觉锁定行动, 控制状态可入池; 后续音频 focus_band / STFT payload precision 会按焦段状态变化。"
+    },
+    {
+      "rule_id": "AC-007",
+      "phase": "action_preselect",
+      "condition": "audio_low_grasp",
+      "meaning": "听觉低把握推动放宽频段寻找声源。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::widen_audio_band",
+          "drive": 0.12
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::widen_audio_band",
+          "drive": 0.12
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::widen_audio_band"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "可生成听觉放宽行动, 控制状态可入池; 下一 tick 采样焦段宽度会影响 focus precision 和 band vector。"
+    },
+    {
+      "rule_id": "AC-008",
+      "phase": "action_preselect",
+      "condition": "text_mismatch",
+      "meaning": "文本违和推动回读。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::text_reread",
+          "drive": 0.14
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::text_reread",
+          "drive": 0.14
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::inspect_residual",
+        "action::diverge_attention",
+        "action::text_replace",
+        "action::text_reread",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 1.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "text_reread 可作为候选; TextActionActuator 已直接消费 text_reread 并生成 text_action::reread SA。"
+    },
+    {
+      "rule_id": "AC-009",
+      "phase": "action_preselect",
+      "condition": "expected_token",
+      "meaning": "强预测 token 推动文本插入准备。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::text_insert",
+          "drive": 0.12
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::text_insert",
+          "drive": 0.12
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::text_insert",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "text_insert 可作为候选并受 SafetyGate 审查; TextActionActuator 已直接执行内部文本插入并入池。"
+    },
+    {
+      "rule_id": "AC-010",
+      "phase": "action_preselect",
+      "condition": "text_revision",
+      "meaning": "文本错配推动替换/修订准备。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::text_replace",
+          "drive": 0.15
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::text_replace",
+          "drive": 0.15
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::inspect_residual",
+        "action::diverge_attention",
+        "action::text_replace",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::text_reread"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 1.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "text_replace 可作为候选并受 SafetyGate 审查; TextActionActuator 已直接执行内部替换/修订并入池。"
+    },
+    {
+      "rule_id": "AC-011",
+      "phase": "action_preselect",
+      "condition": "text_commit_ready",
+      "meaning": "正确且低压力时推动提交准备。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::text_commit",
+          "drive": 0.14
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::text_commit",
+          "drive": 0.14
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::text_commit",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 1.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.1176,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "text_commit 可作为候选并受 SafetyGate 审查, 但没有真实外部提交执行器。"
+    },
+    {
+      "rule_id": "AC-012",
+      "phase": "action_preselect",
+      "condition": "expectation",
+      "meaning": "期待锚推动按期待回忆。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::recall_by_expectation",
+          "drive": 0.14
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::recall_by_expectation",
+          "drive": 0.14
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::recall_by_expectation",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::continue_focus"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 1.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "recall_by_expectation 胜出后会从 B anchor source_memory_id 回灌 core labels, 支持期待/压力自查询。"
+    },
+    {
+      "rule_id": "AC-013",
+      "phase": "action_preselect",
+      "condition": "pressure_external_candidate",
+      "meaning": "外部动作前的压力应推动后果回放。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::replay_episode",
+          "drive": 0.14
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::replay_episode",
+          "drive": 0.14
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::inspect_residual",
+        "action::diverge_attention",
+        "action::replay_episode",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::llm_critique"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [
+        {
+          "type": "safety_gate",
+          "decision": "inhibit_external",
+          "rule_id": "AC-016",
+          "strength": 0.6,
+          "anchor_key": "global"
+        }
+      ],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 1.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.6,
+        "pressure_external_candidate": 1.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "pressure_external_candidate 可触发 replay_episode; episode 回放的 safety_review_hint 可提高 SafetyGate 外部审查。"
+    },
+    {
+      "rule_id": "AC-014",
+      "phase": "action_preselect",
+      "condition": "timefelt",
+      "meaning": "时间感推动按时间感回忆。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::recall_by_timefelt",
+          "drive": 0.16
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::recall_by_timefelt",
+          "drive": 0.16
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::recall_by_timefelt",
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 1.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "recall_by_timefelt 可生成候选, runtime 已按 time_context 回灌目标时间附近记忆内容。"
+    },
+    {
+      "rule_id": "AC-015",
+      "phase": "action_preselect",
+      "condition": "uncertainty",
+      "meaning": "不确定时推动等待, 让不行动成为合法行动。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::wait",
+          "drive": 0.12
+        }
+      ],
+      "fired": true,
+      "raw_strength": 0.8,
+      "effective_strength": 0.8,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::wait",
+          "drive": 0.096
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.2,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 0.8,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 0.8,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "wait 可作为行动候选/行动 SA, 胜出后写入 control::timing_wait 并进入行动反馈学习。"
+    },
+    {
+      "rule_id": "AC-017",
+      "phase": "action_preselect",
+      "condition": "ui_goal",
+      "meaning": "UI 目标应推动鼠标移动, 是电脑控制预留。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::pointer_move",
+          "drive": 0.1
+        }
+      ],
+      "fired": true,
+      "raw_strength": 0.99,
+      "effective_strength": 0.99,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::pointer_move",
+          "drive": 0.099
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::zoom_visual_focus",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::pointer_move",
+        "action::text_commit",
+        "action::pointer_click"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.7,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.99,
+        "click_ready": 0.4585,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "ui_goal 已由 UI 视觉目标/显式 ui_trace 计算并可触发 pointer_move; 真实 OS 鼠标执行器仍保持预留。"
+    },
+    {
+      "rule_id": "AC-018",
+      "phase": "action_preselect",
+      "condition": "click_ready",
+      "meaning": "安全验证后应允许点击准备, 是电脑控制预留。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::pointer_click",
+          "drive": 0.1
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::pointer_click",
+          "drive": 0.1
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::zoom_visual_focus",
+        "action::text_commit",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::pointer_click",
+        "action::pointer_move"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.9,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 1.0,
+        "click_ready": 1.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "click_ready 已由 UI 目标、pointer_on_target、正确感、低压力共同计算并可触发 pointer_click; 真实 OS 点击仍由安全门预留。"
+    },
+    {
+      "rule_id": "AC-019",
+      "phase": "action_preselect",
+      "condition": "hard_task",
+      "meaning": "复杂低把握任务推动 LLM 思考预留接口。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::llm_think",
+          "drive": 0.1
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::llm_think",
+          "drive": 0.1
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::llm_think"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 1.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "预留/未执行",
+      "closure_note": "llm_think 可生成候选, 但 LLM 行动器没有真实调用执行, 且会受 SafetyGate 阻断。"
+    },
+    {
+      "rule_id": "AC-020",
+      "phase": "action_preselect",
+      "condition": "external_risk",
+      "meaning": "高风险外部动作推动 LLM 批判预留接口。",
+      "expected_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::llm_critique",
+          "drive": 0.1
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "action_node",
+          "action_id": "action::llm_critique",
+          "drive": 0.1
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::llm_critique"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [
+        {
+          "type": "safety_gate",
+          "decision": "inhibit_external",
+          "rule_id": "AC-016",
+          "strength": 1.0,
+          "anchor_key": "global"
+        }
+      ],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 1.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "预留/未执行",
+      "closure_note": "llm_critique 可生成候选, 但 LLM 行动器没有真实调用执行; 风险审查由 SafetyGate 实现。"
+    },
+    {
+      "rule_id": "AC-016",
+      "phase": "action_preselect",
+      "condition": "external_risk",
+      "meaning": "外部风险触发安全门, 抑制高风险外部动作。",
+      "expected_outputs": [
+        {
+          "type": "safety_gate",
+          "decision": "inhibit_external"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "safety_gate",
+          "decision": "inhibit_external"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::wait",
+        "action::llm_critique"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [],
+      "trace_safety_gate": [
+        {
+          "type": "safety_gate",
+          "decision": "inhibit_external",
+          "rule_id": "AC-016",
+          "strength": 1.0,
+          "anchor_key": "global"
+        }
+      ],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 1.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "SafetyGate 综合压力/COR/B锚/control risk 抑制外部行动, 并写入 action_inhibition::*。"
+    },
+    {
+      "rule_id": "AF-001",
+      "phase": "tick_end",
+      "condition": "action_selected",
+      "meaning": "行动被选中后形成可记忆的行动选择事件。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_selection"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_selection"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "action_selection",
+        "causal_window"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 1.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "行动选择会生成 action::* SA 并进入状态池/记忆。"
+    },
+    {
+      "rule_id": "AF-002",
+      "phase": "tick_end",
+      "condition": "action_selected",
+      "meaning": "行动胜出后保存因果窗口, 为后果学习定位上下文。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "causal_window"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "causal_window"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "action_selection",
+        "causal_window"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 1.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "runtime 保存 action_causal_window/v1 并写入反馈 anchor_meta。"
+    },
+    {
+      "rule_id": "AF-003",
+      "phase": "tick_end",
+      "condition": "action_feedback",
+      "meaning": "行动反馈进入状态池/记忆/学习链。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_feedback"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_feedback"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "action_outcome",
+        "action_feedback",
+        "reward_signal",
+        "action_outcome_success"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.2,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0101,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "action_feedback::* 能进入状态池、记忆和后果学习, 且受概念学习保护。"
+    },
+    {
+      "rule_id": "AF-004",
+      "phase": "tick_end",
+      "condition": "positive_action_feedback",
+      "meaning": "正反馈产生奖励/正确信号。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "reward_signal"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "reward_signal"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "action_outcome",
+        "action_feedback",
+        "reward_signal",
+        "action_outcome_success"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 1.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.126,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "外部/内部正反馈能生成 signal::reward/signal::correctness。"
+    },
+    {
+      "rule_id": "AF-005",
+      "phase": "tick_end",
+      "condition": "negative_action_feedback",
+      "meaning": "负反馈产生惩罚/压力塑形信号。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "punishment_signal"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "punishment_signal"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "action_outcome",
+        "action_feedback",
+        "punishment_signal",
+        "action_outcome_failure"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 1.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "惩罚作为真实事件和未来压力塑形同时编码。"
+    },
+    {
+      "rule_id": "AF-006",
+      "phase": "tick_end",
+      "condition": "positive_action_feedback",
+      "meaning": "正反馈增强未来同类行动倾向。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_outcome_success"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_outcome_success"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "action_outcome",
+        "action_feedback",
+        "reward_signal",
+        "action_outcome_success"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 1.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.126,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "ActionOutcomeMemory 会记录成功并增强 drive_bias。"
+    },
+    {
+      "rule_id": "AF-007",
+      "phase": "tick_end",
+      "condition": "negative_action_feedback",
+      "meaning": "负反馈抑制未来同类行动倾向。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_outcome_failure"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_outcome_failure"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "action_outcome",
+        "action_feedback",
+        "punishment_signal",
+        "action_outcome_failure"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 1.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 1.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "ActionOutcomeMemory 会记录失败并形成 avoidance/负 drive_bias。"
+    },
+    {
+      "rule_id": "AF-008",
+      "phase": "tick_end",
+      "condition": "action_prediction_error",
+      "meaning": "预测后果和实际反馈不符时记录行动预测误差。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_prediction_error"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_prediction_error"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "action_outcome",
+        "action_feedback",
+        "punishment_signal",
+        "action_outcome_failure",
+        "action_prediction_error"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 1.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 1.0,
+        "action_prediction_error": 1.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "部分闭环",
+      "closure_note": "规则能记录 prediction_error 事件; 目前主要用于 trace/后果学习审计。"
+    },
+    {
+      "rule_id": "AF-009",
+      "phase": "action_preselect",
+      "condition": "successor_action_feedback",
+      "meaning": "从 B/C 后继读出历史 action_feedback 来评估行动后果。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_consequence_estimate"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_consequence_estimate"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "action_consequence_estimate"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 1.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "ActionConsequenceEvaluator 能从 successor action_feedback 读出经验并调制候选。"
+    },
+    {
+      "rule_id": "AF-010",
+      "phase": "action_preselect",
+      "condition": "memory_predicted_action",
+      "meaning": "C/C' 召回 action::* 后把虚能量转成驱动力。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "memory_predicted_action"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "memory_predicted_action"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "memory_predicted_action"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 1.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "planner 能把 action::* 虚能量转为 memory_predicted_action drive。"
+    },
+    {
+      "rule_id": "AF-011",
+      "phase": "action_preselect",
+      "condition": "action_inhibition",
+      "meaning": "安全抑制本身入池, 让想做但不做也可学习。",
+      "expected_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_inhibition"
+        }
+      ],
+      "fired": true,
+      "raw_strength": 1.0,
+      "effective_strength": 1.0,
+      "observed_outputs": [
+        {
+          "type": "learning_event",
+          "event": "action_inhibition"
+        }
+      ],
+      "trace_items": [],
+      "trace_action_nodes": [
+        "action::diverge_attention",
+        "action::scan_visual_field",
+        "action::wait"
+      ],
+      "trace_action_biases": [],
+      "trace_emotion_deltas": {},
+      "trace_learning_events": [
+        "action_inhibition"
+      ],
+      "trace_safety_gate": [],
+      "trace_logs": [],
+      "metrics": {
+        "positive_pressure_mass": 0.0,
+        "negative_pressure_mass": 0.0,
+        "mismatch_ratio": 0.0,
+        "alignment_score": 0.0,
+        "surprise": 0.0,
+        "dissonance": 0.0,
+        "coherence": 0.0,
+        "correctness": 0.0,
+        "grasp": 0.0,
+        "expectation": 0.0,
+        "pressure": 0.0,
+        "uncertainty": 1.0,
+        "timefelt": 0.0,
+        "rhythm_phase": 0.0,
+        "complexity": 0.0,
+        "simplicity": 0.0,
+        "novelty": 1.0,
+        "reward": 0.0,
+        "punishment": 0.0,
+        "external_risk": 0.0,
+        "pressure_external_candidate": 0.0,
+        "ui_goal": 0.0,
+        "click_ready": 0.0,
+        "action_feedback": 0.0,
+        "action_prediction_error": 0.0,
+        "successor_action_feedback": 0.0,
+        "memory_predicted_action": 0.0,
+        "action_selected": 0.0
+      },
+      "closure_status": "完整闭环",
+      "closure_note": "SafetyGate 会写 action_inhibition::* 并进入状态池/记忆。"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "CF attention_bias -> AttentionSelector",
+      "ok": true,
+      "status": "通过",
+      "evidence": "selected=['text::flash']"
+    },
+    {
+      "name": "SafetyGate -> action_inhibition",
+      "ok": true,
+      "status": "通过",
+      "evidence": "blocked=['action::text_commit']"
+    },
+    {
+      "name": "action::* virtual_energy -> drive",
+      "ok": true,
+      "status": "通过",
+      "evidence": "memory_predicted_action note found"
+    },
+    {
+      "name": "B anchor expectation -> satisfaction",
+      "ok": true,
+      "status": "通过",
+      "evidence": "created=1, verified=1"
+    },
+    {
+      "name": "InnateLearningEventRouter guard",
+      "ok": true,
+      "status": "通过",
+      "evidence": "{\"positive_pair\": \"content_online_embedding_trace\", \"action_outcome\": \"action_outcome_learning_trace\"}"
+    },
+    {
+      "name": "visual/audio focus action -> control SA",
+      "ok": true,
+      "status": "通过",
+      "evidence": "visual=control::visual_gaze, audio=control::auditory_band"
+    },
+    {
+      "name": "direct text_insert actuator execution",
+      "ok": true,
+      "status": "通过",
+      "evidence": "visible=hello, items=['text_action::insert::hello']"
+    },
+    {
+      "name": "TextAction cursor/span middle replace",
+      "ok": true,
+      "status": "通过",
+      "evidence": "visible=1230, event={'tick_index': 5, 'event_type': 'replace', 'from_token': '02', 'to_token': '23', 'source': 'action::text_replace', 'notes': ['direct_text_replace_action'], 'target_index': 1, 'span': [1, 3], 'cursor_before': 4, 'cursor_after': 3, 'visible_text_before': '1020', 'visible_text_after': '1230'}"
+    },
+    {
+      "name": "recall_by_timefelt -> time snapshot control",
+      "ok": true,
+      "status": "通过",
+      "evidence": "source=mem-1, labels=['control::timefelt_recall', 'text::beat', 'text::bass']"
+    },
+    {
+      "name": "replay_episode -> SafetyGate action_control risk",
+      "ok": true,
+      "status": "通过",
+      "evidence": "blocked=['action::text_commit'], control_risk={'schema_id': 'safety_gate_action_control_risk/v1', 'pressure': 1.0, 'review_hint_count': 3, 'wait_hint_count': 0, 'top_source_memory_id': 'mem-2'}"
+    },
+    {
+      "name": "wait -> timing control and feedback",
+      "ok": true,
+      "status": "通过",
+      "evidence": "control={'schema_id': 'timing_wait_control/v1', 'action_id': 'action::wait', 'control_kind': 'wait', 'source_action_id': 'action::wait', 'wait_hold_ticks': 1, 'wait_intensity': 0.4, 'rhythm_expectation': 0.8, 'uncertainty': 0.7, 'external_action_review_hint': 0.268, 'meaning': 'legal_non_action_that_can_be_rewarded_or_punished'}, feedback={'reward': 0.17, 'punishment': 0.0304, 'correctness': 0.101, 'confidence': 0.24, 'notes': ['timing_wait_semantics', 'wait_rhythm_phase_guard', 'wait_uncertainty_buffer']}"
+    },
+    {
+      "name": "action competition trace",
+      "ok": true,
+      "status": "通过",
+      "evidence": "{\"schema_id\": \"action_competition_trace/v1\", \"effective_threshold\": 0.1, \"policy\": \"one_winner_per_conflict_domain_with_second_drive_cost\", \"selected_action_ids\": [\"action::inspect_residual\"], \"domains\": [{\"conflict_domain\": \"attention_focus_width_and_anchor\", \"winner_action_id\": \"action::inspect_re"
+    },
+    {
+      "name": "pressure_external_candidate natural trigger",
+      "ok": true,
+      "status": "通过",
+      "evidence": "hits=['AT-004', 'AT-006', 'AC-003', 'AC-013', 'AC-015', 'AC-020', 'AC-016']"
+    },
+    {
+      "name": "UI pointer/click innate metrics",
+      "ok": true,
+      "status": "通过",
+      "evidence": "ui_hits=['AT-006', 'AC-003', 'AC-004', 'AC-011', 'AC-015', 'AC-017', 'AC-018'], click_hits=['AT-006', 'AC-003', 'AC-004', 'AC-011', 'AC-015', 'AC-017', 'AC-018']"
+    }
+  ]
+}

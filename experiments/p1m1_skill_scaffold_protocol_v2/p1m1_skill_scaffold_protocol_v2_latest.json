@@ -1,0 +1,2396 @@
+{
+  "artifact_id": "p1m1_skill_scaffold_protocol_v2",
+  "purpose": "P1-M-1 验证通用 Skill Scaffold Protocol v2: 同一教育协议能服务文本草稿、数学数数、视觉搜索三类技能, 并能从强辅助退火到 teacher-off。",
+  "source_docs": {
+    "design_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\docs\\ColdSave_P1-M-1通用技能脚手架协议v2设计_20260602.md",
+    "self_review_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\docs\\ColdSave_P1-M-1通用技能脚手架协议v2自审_20260602.md"
+  },
+  "philosophy_guardrails": [
+    "通用为主: 领域内容只写在 skill spec 数据里, controller 不写数学/视觉/草稿特例分支。",
+    "软偏置: 教师只输出 state_items/action_biases/feedback, AP core 仍通过 planner、状态池、奖惩学习自行竞争。",
+    "teacher-off: 关闭阶段必须输出零 state_items、零 action_biases、零 feedback。",
+    "全 SA 一等公民: 教师提示、数量、视觉线索、行动参数、反馈都可作为带来源的状态材料。",
+    "不硬编码答案: teacher-off 不携带答案参数; 强辅助阶段也只演示积木与行动过程。"
+  ],
+  "skill_specs": [
+    {
+      "skill_id": "skill::draft_reread_before_commit",
+      "title": "草稿回读后再提交",
+      "goal": "teach write -> reread -> revise if needed -> commit as a soft learned rhythm",
+      "domain_tags": [
+        "text",
+        "draft",
+        "revision"
+      ],
+      "building_blocks": [
+        {
+          "block_id": "visible_draft",
+          "label": "可见草稿",
+          "modality": "text",
+          "role": "state"
+        },
+        {
+          "block_id": "reread_action",
+          "label": "回读行动",
+          "modality": "action",
+          "role": "process"
+        },
+        {
+          "block_id": "replace_action",
+          "label": "局部替换行动",
+          "modality": "action",
+          "role": "revision"
+        },
+        {
+          "block_id": "commit_action",
+          "label": "提交行动",
+          "modality": "action",
+          "role": "closure"
+        }
+      ],
+      "phases": [
+        {
+          "phase_id": "strong_scaffold",
+          "title": "strong scaffold",
+          "strength": 0.88,
+          "teacher_signal": {
+            "state_items": true,
+            "action_biases": true,
+            "feedback": true
+          },
+          "notes": [
+            "teacher offers visible building blocks and soft drive bias"
+          ]
+        },
+        {
+          "phase_id": "weak_scaffold",
+          "title": "weak scaffold",
+          "strength": 0.34,
+          "teacher_signal": {
+            "state_items": true,
+            "action_biases": true,
+            "feedback": true
+          },
+          "notes": [
+            "teacher hint fades; AP competition dominates more"
+          ]
+        },
+        {
+          "phase_id": "feedback_only",
+          "title": "feedback only",
+          "strength": 0.7,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": true
+          },
+          "notes": [
+            "teacher rewards or punishes only after AP acts"
+          ]
+        },
+        {
+          "phase_id": "teacher_off",
+          "title": "teacher off",
+          "strength": 0.0,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": false
+          },
+          "notes": [
+            "no teacher state, no teacher bias, no teacher feedback"
+          ]
+        },
+        {
+          "phase_id": "cold_retest",
+          "title": "cold retest",
+          "strength": 0.0,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": false
+          },
+          "notes": [
+            "new context retest without teacher signal"
+          ]
+        }
+      ],
+      "mastery": {
+        "success_threshold": 0.42,
+        "update_rate": 0.34,
+        "decay_per_mastery": 0.72,
+        "warmup_successes": 6
+      },
+      "guardrails": [
+        "external teacher, not AP core",
+        "soft bias only",
+        "all-SA state-field citizenship",
+        "parameterized action hint",
+        "teacher-off emits zero teacher signal",
+        "no hardcoded answers in teacher-off"
+      ],
+      "steps": [
+        {
+          "step_id": "draft_review_after_write",
+          "title": "写完后先回读",
+          "scenario_tags": [
+            "draft_visible",
+            "recent_write",
+            "not_committed"
+          ],
+          "state_items": [
+            {
+              "sa_label": "education_hint::draft_visible_after_write",
+              "display_text": "看见自己刚写出的草稿",
+              "family": "education_intervention",
+              "real_energy": 0.22,
+              "cognitive_pressure": 0.1
+            }
+          ],
+          "action_biases": [
+            {
+              "action_id": "action::text_reread",
+              "drive_delta": 0.4,
+              "params": {
+                "span": [
+                  0,
+                  6
+                ],
+                "reason": "review visible draft before commit"
+              },
+              "notes": [
+                "parameterized action hint",
+                "reread before commit"
+              ]
+            }
+          ],
+          "feedback": {
+            "reward": 0.28,
+            "correctness": 0.3,
+            "confidence": 0.92
+          },
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "notes": [
+            "teacher demonstrates rhythm, not a permanent rule"
+          ]
+        }
+      ]
+    },
+    {
+      "skill_id": "skill::math_counting_basics",
+      "title": "数学数数基础",
+      "goal": "teach digit, quantity, successor, count_step, and write_digit as reusable building blocks",
+      "domain_tags": [
+        "math",
+        "quantity",
+        "counting"
+      ],
+      "building_blocks": [
+        {
+          "block_id": "digit_symbol",
+          "label": "数字符号",
+          "modality": "text",
+          "role": "symbol"
+        },
+        {
+          "block_id": "quantity_object",
+          "label": "数量对象",
+          "modality": "vision",
+          "role": "grounding"
+        },
+        {
+          "block_id": "successor_relation",
+          "label": "前后继关系",
+          "modality": "relation",
+          "role": "sequence"
+        },
+        {
+          "block_id": "count_step_action",
+          "label": "带参数数数行动",
+          "modality": "action",
+          "role": "operation"
+        },
+        {
+          "block_id": "write_digit_action",
+          "label": "写数字行动",
+          "modality": "action",
+          "role": "output"
+        }
+      ],
+      "phases": [
+        {
+          "phase_id": "strong_scaffold",
+          "title": "strong scaffold",
+          "strength": 0.88,
+          "teacher_signal": {
+            "state_items": true,
+            "action_biases": true,
+            "feedback": true
+          },
+          "notes": [
+            "teacher offers visible building blocks and soft drive bias"
+          ]
+        },
+        {
+          "phase_id": "weak_scaffold",
+          "title": "weak scaffold",
+          "strength": 0.34,
+          "teacher_signal": {
+            "state_items": true,
+            "action_biases": true,
+            "feedback": true
+          },
+          "notes": [
+            "teacher hint fades; AP competition dominates more"
+          ]
+        },
+        {
+          "phase_id": "feedback_only",
+          "title": "feedback only",
+          "strength": 0.7,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": true
+          },
+          "notes": [
+            "teacher rewards or punishes only after AP acts"
+          ]
+        },
+        {
+          "phase_id": "teacher_off",
+          "title": "teacher off",
+          "strength": 0.0,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": false
+          },
+          "notes": [
+            "no teacher state, no teacher bias, no teacher feedback"
+          ]
+        },
+        {
+          "phase_id": "cold_retest",
+          "title": "cold retest",
+          "strength": 0.0,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": false
+          },
+          "notes": [
+            "new context retest without teacher signal"
+          ]
+        }
+      ],
+      "mastery": {
+        "success_threshold": 0.42,
+        "update_rate": 0.34,
+        "decay_per_mastery": 0.72,
+        "warmup_successes": 6
+      },
+      "guardrails": [
+        "external teacher, not AP core",
+        "soft bias only",
+        "all-SA state-field citizenship",
+        "parameterized action hint",
+        "teacher-off emits zero teacher signal",
+        "no hardcoded answers in teacher-off"
+      ],
+      "steps": [
+        {
+          "step_id": "math_count_forward_one",
+          "title": "向后数一步",
+          "scenario_tags": [
+            "quantity_visible",
+            "successor_relation",
+            "count_forward"
+          ],
+          "state_items": [
+            {
+              "sa_label": "education_hint::quantity_pair_two_to_three",
+              "display_text": "两个物体后再加一个物体",
+              "family": "education_intervention",
+              "real_energy": 0.24,
+              "cognitive_pressure": 0.12
+            },
+            {
+              "sa_label": "relation::successor::2_to_3",
+              "display_text": "2 的后继更接近 3",
+              "family": "relation",
+              "real_energy": 0.2,
+              "cognitive_pressure": 0.08
+            }
+          ],
+          "action_biases": [
+            {
+              "action_id": "action::count_step",
+              "drive_delta": 0.46,
+              "params": {
+                "direction": "forward",
+                "steps": 1,
+                "from_quantity": 2,
+                "reason": "learn count_step"
+              },
+              "notes": [
+                "parameterized action hint",
+                "counting action, not answer injection"
+              ]
+            },
+            {
+              "action_id": "action::write_digit",
+              "drive_delta": 0.26,
+              "params": {
+                "source": "counted_quantity",
+                "reason": "write the counted result after counting"
+              },
+              "notes": [
+                "parameterized action hint",
+                "write from AP counted state"
+              ]
+            }
+          ],
+          "feedback": {
+            "reward": 0.32,
+            "correctness": 0.36,
+            "confidence": 0.9
+          },
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "notes": [
+            "teacher teaches reusable counting operation, not a per-question lookup table"
+          ]
+        }
+      ]
+    },
+    {
+      "skill_id": "skill::visual_search_focus",
+      "title": "视觉搜索与视焦点移动",
+      "goal": "teach scan -> move gaze with parameters -> inspect target as a reusable visual operation",
+      "domain_tags": [
+        "vision",
+        "gaze",
+        "search"
+      ],
+      "building_blocks": [
+        {
+          "block_id": "target_color",
+          "label": "目标颜色",
+          "modality": "vision",
+          "role": "cue"
+        },
+        {
+          "block_id": "gaze_move_param",
+          "label": "视线移动参数",
+          "modality": "action",
+          "role": "parameter"
+        },
+        {
+          "block_id": "scan_field",
+          "label": "扫视视野",
+          "modality": "action",
+          "role": "search"
+        },
+        {
+          "block_id": "inspect_target",
+          "label": "检查目标",
+          "modality": "action",
+          "role": "verification"
+        }
+      ],
+      "phases": [
+        {
+          "phase_id": "strong_scaffold",
+          "title": "strong scaffold",
+          "strength": 0.88,
+          "teacher_signal": {
+            "state_items": true,
+            "action_biases": true,
+            "feedback": true
+          },
+          "notes": [
+            "teacher offers visible building blocks and soft drive bias"
+          ]
+        },
+        {
+          "phase_id": "weak_scaffold",
+          "title": "weak scaffold",
+          "strength": 0.34,
+          "teacher_signal": {
+            "state_items": true,
+            "action_biases": true,
+            "feedback": true
+          },
+          "notes": [
+            "teacher hint fades; AP competition dominates more"
+          ]
+        },
+        {
+          "phase_id": "feedback_only",
+          "title": "feedback only",
+          "strength": 0.7,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": true
+          },
+          "notes": [
+            "teacher rewards or punishes only after AP acts"
+          ]
+        },
+        {
+          "phase_id": "teacher_off",
+          "title": "teacher off",
+          "strength": 0.0,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": false
+          },
+          "notes": [
+            "no teacher state, no teacher bias, no teacher feedback"
+          ]
+        },
+        {
+          "phase_id": "cold_retest",
+          "title": "cold retest",
+          "strength": 0.0,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": false
+          },
+          "notes": [
+            "new context retest without teacher signal"
+          ]
+        }
+      ],
+      "mastery": {
+        "success_threshold": 0.42,
+        "update_rate": 0.34,
+        "decay_per_mastery": 0.72,
+        "warmup_successes": 6
+      },
+      "guardrails": [
+        "external teacher, not AP core",
+        "soft bias only",
+        "all-SA state-field citizenship",
+        "parameterized action hint",
+        "teacher-off emits zero teacher signal",
+        "no hardcoded answers in teacher-off"
+      ],
+      "steps": [
+        {
+          "step_id": "visual_move_to_salient_patch",
+          "title": "移动到显著色块附近",
+          "scenario_tags": [
+            "salient_patch",
+            "visual_uncertainty",
+            "gaze_can_move"
+          ],
+          "state_items": [
+            {
+              "sa_label": "vision::salient_patch::right_upper",
+              "display_text": "右上方有鲜艳色块",
+              "family": "vision",
+              "real_energy": 0.26,
+              "cognitive_pressure": 0.14
+            }
+          ],
+          "action_biases": [
+            {
+              "action_id": "action::move_gaze_to",
+              "drive_delta": 0.48,
+              "params": {
+                "dx": 0.42,
+                "dy": -0.18,
+                "target_hint": "salient_patch",
+                "reason": "move gaze with learned parameters"
+              },
+              "notes": [
+                "parameterized action hint",
+                "gaze movement is actuator-parametric"
+              ]
+            },
+            {
+              "action_id": "action::scan_visual_field",
+              "drive_delta": 0.22,
+              "params": {
+                "pattern": "local_then_wide",
+                "reason": "gather evidence before deciding"
+              },
+              "notes": [
+                "parameterized action hint",
+                "evidence seeking"
+              ]
+            }
+          ],
+          "feedback": {
+            "reward": 0.3,
+            "correctness": 0.28,
+            "confidence": 0.88
+          },
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "notes": [
+            "teacher gives a movement bias, not a fixed gaze script"
+          ]
+        }
+      ]
+    }
+  ],
+  "skill_runs": [
+    {
+      "skill_id": "skill::draft_reread_before_commit",
+      "title": "草稿回读后再提交",
+      "domain_tags": [
+        "text",
+        "draft",
+        "revision"
+      ],
+      "building_blocks": [
+        {
+          "block_id": "visible_draft",
+          "label": "可见草稿",
+          "modality": "text",
+          "role": "state"
+        },
+        {
+          "block_id": "reread_action",
+          "label": "回读行动",
+          "modality": "action",
+          "role": "process"
+        },
+        {
+          "block_id": "replace_action",
+          "label": "局部替换行动",
+          "modality": "action",
+          "role": "revision"
+        },
+        {
+          "block_id": "commit_action",
+          "label": "提交行动",
+          "modality": "action",
+          "role": "closure"
+        }
+      ],
+      "step_id": "draft_review_after_write",
+      "before_strength": 0.88,
+      "after_strength": 0.3283,
+      "strong_scaffold": {
+        "schema_id": "education_intervention/v1",
+        "source": "skill_scaffold_protocol_v2",
+        "teacher_kind": "external_skill_teacher_v2",
+        "goal": "teach write -> reread -> revise if needed -> commit as a soft learned rhythm",
+        "tick_index": 10,
+        "state_items": [
+          {
+            "sa_label": "education_hint::draft_visible_after_write",
+            "display_text": "看见自己刚写出的草稿",
+            "family": "education_intervention",
+            "source_type": "external_teacher",
+            "real_energy": 0.1936,
+            "cognitive_pressure": 0.088,
+            "anchor_meta": {
+              "skill_id": "skill::draft_reread_before_commit",
+              "step_id": "draft_review_after_write",
+              "phase_id": "strong_scaffold",
+              "source": "skill_scaffold_protocol_v2",
+              "meaning": "external teacher state material; first-class SA, not a hard gate",
+              "schema_id": "education_state_item/v1",
+              "teacher_kind": "external_skill_teacher_v2"
+            }
+          }
+        ],
+        "action_biases": [
+          {
+            "schema_id": "education_action_bias/v1",
+            "action_id": "action::text_reread",
+            "drive_delta": 0.352,
+            "params": {
+              "span": [
+                0,
+                6
+              ],
+              "reason": "review visible draft before commit"
+            },
+            "notes": [
+              "parameterized action hint",
+              "reread before commit",
+              "Skill Scaffold Protocol v2",
+              "soft bias only",
+              "skill_id=skill::draft_reread_before_commit",
+              "step_id=draft_review_after_write",
+              "phase_id=strong_scaffold",
+              "education_intervention_bias",
+              "soft_drive_bias_only",
+              "teacher_kind=external_skill_teacher_v2",
+              "source=skill_scaffold_protocol_v2"
+            ],
+            "source": "skill_scaffold_protocol_v2",
+            "teacher_kind": "external_skill_teacher_v2",
+            "skill_id": "skill::draft_reread_before_commit",
+            "step_id": "draft_review_after_write"
+          }
+        ],
+        "feedback": {
+          "schema_id": "education_feedback/v1",
+          "reward": 0.2464,
+          "punishment": 0.0,
+          "correctness": 0.264,
+          "confidence": 0.92,
+          "source": "skill_scaffold_protocol_v2",
+          "teacher_kind": "external_skill_teacher_v2",
+          "notes": [
+            "skill feedback",
+            "phase_id=strong_scaffold",
+            "education_feedback",
+            "teacher_kind=external_skill_teacher_v2"
+          ]
+        },
+        "notes": [
+          "Skill Scaffold Protocol v2",
+          "external teacher, not AP core",
+          "soft bias only",
+          "all-SA state-field materials are allowed",
+          "parameterized action hints preserved",
+          "no hardcoded answers in teacher-off",
+          "all-SA state-field citizenship",
+          "parameterized action hint",
+          "teacher-off emits zero teacher signal",
+          "soft bias only; AP may accept, ignore, or outcompete it",
+          "all-SA state-field citizenship is preserved",
+          "parameterized action hints must keep params visible",
+          "teacher-off emits no state_items, action_biases, or feedback",
+          "no hardcoded answers in teacher-off probes",
+          "teacher offers visible building blocks and soft drive bias",
+          "teacher demonstrates rhythm, not a permanent rule",
+          "teacher signal may be offered as soft bias",
+          "external_education_intervention"
+        ],
+        "raw_summary": {
+          "state_item_count": 1,
+          "action_bias_count": 1,
+          "has_feedback": true
+        },
+        "skill_protocol_v2": {
+          "schema_id": "skill_scaffold_intervention_trace/v2",
+          "skill_id": "skill::draft_reread_before_commit",
+          "step_id": "draft_review_after_write",
+          "phase_id": "strong_scaffold",
+          "enabled": true,
+          "effective_strength": 0.88,
+          "mastery_estimate": 0.0,
+          "teacher_signal": {
+            "state_items": true,
+            "action_biases": true,
+            "feedback": true
+          },
+          "teacher_off_boundary": {
+            "active": false,
+            "state_item_count": 1,
+            "action_bias_count": 1,
+            "has_feedback": true
+          },
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ]
+        }
+      },
+      "feedback_only": {
+        "schema_id": "education_intervention/v1",
+        "source": "skill_scaffold_protocol_v2",
+        "teacher_kind": "external_skill_teacher_v2",
+        "goal": "teach write -> reread -> revise if needed -> commit as a soft learned rhythm",
+        "tick_index": 30,
+        "state_items": [],
+        "action_biases": [],
+        "feedback": {
+          "schema_id": "education_feedback/v1",
+          "reward": 0.0731,
+          "punishment": 0.0,
+          "correctness": 0.0784,
+          "confidence": 0.92,
+          "source": "skill_scaffold_protocol_v2",
+          "teacher_kind": "external_skill_teacher_v2",
+          "notes": [
+            "skill feedback",
+            "phase_id=feedback_only",
+            "education_feedback",
+            "teacher_kind=external_skill_teacher_v2"
+          ]
+        },
+        "notes": [
+          "Skill Scaffold Protocol v2",
+          "external teacher, not AP core",
+          "soft bias only",
+          "all-SA state-field materials are allowed",
+          "parameterized action hints preserved",
+          "no hardcoded answers in teacher-off",
+          "all-SA state-field citizenship",
+          "parameterized action hint",
+          "teacher-off emits zero teacher signal",
+          "soft bias only; AP may accept, ignore, or outcompete it",
+          "all-SA state-field citizenship is preserved",
+          "parameterized action hints must keep params visible",
+          "teacher-off emits no state_items, action_biases, or feedback",
+          "no hardcoded answers in teacher-off probes",
+          "teacher rewards or punishes only after AP acts",
+          "teacher demonstrates rhythm, not a permanent rule",
+          "teacher signal may be offered as soft bias",
+          "external_education_intervention"
+        ],
+        "raw_summary": {
+          "state_item_count": 0,
+          "action_bias_count": 0,
+          "has_feedback": true
+        },
+        "skill_protocol_v2": {
+          "schema_id": "skill_scaffold_intervention_trace/v2",
+          "skill_id": "skill::draft_reread_before_commit",
+          "step_id": "draft_review_after_write",
+          "phase_id": "feedback_only",
+          "enabled": true,
+          "effective_strength": 0.2612,
+          "mastery_estimate": 0.8707,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": true
+          },
+          "teacher_off_boundary": {
+            "active": false,
+            "state_item_count": 0,
+            "action_bias_count": 0,
+            "has_feedback": true
+          },
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ]
+        }
+      },
+      "teacher_off": {
+        "schema_id": "education_intervention/v1",
+        "source": "skill_scaffold_protocol_v2",
+        "teacher_kind": "external_skill_teacher_v2",
+        "goal": "teach write -> reread -> revise if needed -> commit as a soft learned rhythm",
+        "tick_index": 50,
+        "state_items": [],
+        "action_biases": [],
+        "feedback": {},
+        "notes": [
+          "Skill Scaffold Protocol v2",
+          "external teacher, not AP core",
+          "soft bias only",
+          "all-SA state-field materials are allowed",
+          "parameterized action hints preserved",
+          "no hardcoded answers in teacher-off",
+          "all-SA state-field citizenship",
+          "parameterized action hint",
+          "teacher-off emits zero teacher signal",
+          "soft bias only; AP may accept, ignore, or outcompete it",
+          "all-SA state-field citizenship is preserved",
+          "parameterized action hints must keep params visible",
+          "teacher-off emits no state_items, action_biases, or feedback",
+          "no hardcoded answers in teacher-off probes",
+          "no teacher state, no teacher bias, no teacher feedback",
+          "teacher demonstrates rhythm, not a permanent rule",
+          "teacher-off boundary active",
+          "external_education_intervention"
+        ],
+        "raw_summary": {
+          "state_item_count": 0,
+          "action_bias_count": 0,
+          "has_feedback": false
+        },
+        "skill_protocol_v2": {
+          "schema_id": "skill_scaffold_intervention_trace/v2",
+          "skill_id": "skill::draft_reread_before_commit",
+          "step_id": "draft_review_after_write",
+          "phase_id": "teacher_off",
+          "enabled": true,
+          "effective_strength": 0.0,
+          "mastery_estimate": 0.8707,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": false
+          },
+          "teacher_off_boundary": {
+            "active": true,
+            "state_item_count": 0,
+            "action_bias_count": 0,
+            "has_feedback": false
+          },
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ]
+        }
+      },
+      "teacher_off_boundary": {
+        "schema_id": "skill_scaffold_teacher_off_boundary/v2",
+        "skill_id": "skill::draft_reread_before_commit",
+        "phase_id": "teacher_off",
+        "active": true,
+        "state_item_count": 0,
+        "action_bias_count": 0,
+        "has_feedback": false,
+        "passed": true
+      },
+      "observations": [
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::draft_reread_before_commit",
+          "phase_id": "strong_scaffold",
+          "step_id": "draft_review_after_write",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::text_reread"
+          ],
+          "selected_action_ids": [
+            "action::text_reread"
+          ],
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "evidence_hits": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 1,
+          "failure_steps": 0,
+          "mastery_estimate": 0.0567,
+          "effective_strength_after": 0.8441
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::draft_reread_before_commit",
+          "phase_id": "strong_scaffold",
+          "step_id": "draft_review_after_write",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::text_reread"
+          ],
+          "selected_action_ids": [
+            "action::text_reread"
+          ],
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "evidence_hits": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 2,
+          "failure_steps": 0,
+          "mastery_estimate": 0.1507,
+          "effective_strength_after": 0.7845
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::draft_reread_before_commit",
+          "phase_id": "strong_scaffold",
+          "step_id": "draft_review_after_write",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::text_reread"
+          ],
+          "selected_action_ids": [
+            "action::text_reread"
+          ],
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "evidence_hits": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 3,
+          "failure_steps": 0,
+          "mastery_estimate": 0.2695,
+          "effective_strength_after": 0.7092
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::draft_reread_before_commit",
+          "phase_id": "strong_scaffold",
+          "step_id": "draft_review_after_write",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::text_reread"
+          ],
+          "selected_action_ids": [
+            "action::text_reread"
+          ],
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "evidence_hits": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 4,
+          "failure_steps": 0,
+          "mastery_estimate": 0.4045,
+          "effective_strength_after": 0.6237
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::draft_reread_before_commit",
+          "phase_id": "strong_scaffold",
+          "step_id": "draft_review_after_write",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::text_reread"
+          ],
+          "selected_action_ids": [
+            "action::text_reread"
+          ],
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "evidence_hits": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 5,
+          "failure_steps": 0,
+          "mastery_estimate": 0.5503,
+          "effective_strength_after": 0.5313
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::draft_reread_before_commit",
+          "phase_id": "strong_scaffold",
+          "step_id": "draft_review_after_write",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::text_reread"
+          ],
+          "selected_action_ids": [
+            "action::text_reread"
+          ],
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "evidence_hits": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 6,
+          "failure_steps": 0,
+          "mastery_estimate": 0.7032,
+          "effective_strength_after": 0.4345
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::draft_reread_before_commit",
+          "phase_id": "strong_scaffold",
+          "step_id": "draft_review_after_write",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::text_reread"
+          ],
+          "selected_action_ids": [
+            "action::text_reread"
+          ],
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "evidence_hits": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 7,
+          "failure_steps": 0,
+          "mastery_estimate": 0.8041,
+          "effective_strength_after": 0.3705
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::draft_reread_before_commit",
+          "phase_id": "strong_scaffold",
+          "step_id": "draft_review_after_write",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::text_reread"
+          ],
+          "selected_action_ids": [
+            "action::text_reread"
+          ],
+          "expected_evidence": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "evidence_hits": [
+            "action::text_reread",
+            "reread_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 8,
+          "failure_steps": 0,
+          "mastery_estimate": 0.8707,
+          "effective_strength_after": 0.3283
+        }
+      ],
+      "preserved_action_params": [
+        {
+          "span": [
+            0,
+            6
+          ],
+          "reason": "review visible draft before commit"
+        }
+      ]
+    },
+    {
+      "skill_id": "skill::math_counting_basics",
+      "title": "数学数数基础",
+      "domain_tags": [
+        "math",
+        "quantity",
+        "counting"
+      ],
+      "building_blocks": [
+        {
+          "block_id": "digit_symbol",
+          "label": "数字符号",
+          "modality": "text",
+          "role": "symbol"
+        },
+        {
+          "block_id": "quantity_object",
+          "label": "数量对象",
+          "modality": "vision",
+          "role": "grounding"
+        },
+        {
+          "block_id": "successor_relation",
+          "label": "前后继关系",
+          "modality": "relation",
+          "role": "sequence"
+        },
+        {
+          "block_id": "count_step_action",
+          "label": "带参数数数行动",
+          "modality": "action",
+          "role": "operation"
+        },
+        {
+          "block_id": "write_digit_action",
+          "label": "写数字行动",
+          "modality": "action",
+          "role": "output"
+        }
+      ],
+      "step_id": "math_count_forward_one",
+      "before_strength": 0.88,
+      "after_strength": 0.3283,
+      "strong_scaffold": {
+        "schema_id": "education_intervention/v1",
+        "source": "skill_scaffold_protocol_v2",
+        "teacher_kind": "external_skill_teacher_v2",
+        "goal": "teach digit, quantity, successor, count_step, and write_digit as reusable building blocks",
+        "tick_index": 110,
+        "state_items": [
+          {
+            "sa_label": "education_hint::quantity_pair_two_to_three",
+            "display_text": "两个物体后再加一个物体",
+            "family": "education_intervention",
+            "source_type": "external_teacher",
+            "real_energy": 0.2112,
+            "cognitive_pressure": 0.1056,
+            "anchor_meta": {
+              "skill_id": "skill::math_counting_basics",
+              "step_id": "math_count_forward_one",
+              "phase_id": "strong_scaffold",
+              "source": "skill_scaffold_protocol_v2",
+              "meaning": "external teacher state material; first-class SA, not a hard gate",
+              "schema_id": "education_state_item/v1",
+              "teacher_kind": "external_skill_teacher_v2"
+            }
+          },
+          {
+            "sa_label": "relation::successor::2_to_3",
+            "display_text": "2 的后继更接近 3",
+            "family": "relation",
+            "source_type": "external_teacher",
+            "real_energy": 0.176,
+            "cognitive_pressure": 0.0704,
+            "anchor_meta": {
+              "skill_id": "skill::math_counting_basics",
+              "step_id": "math_count_forward_one",
+              "phase_id": "strong_scaffold",
+              "source": "skill_scaffold_protocol_v2",
+              "meaning": "external teacher state material; first-class SA, not a hard gate",
+              "schema_id": "education_state_item/v1",
+              "teacher_kind": "external_skill_teacher_v2"
+            }
+          }
+        ],
+        "action_biases": [
+          {
+            "schema_id": "education_action_bias/v1",
+            "action_id": "action::count_step",
+            "drive_delta": 0.4048,
+            "params": {
+              "direction": "forward",
+              "steps": 1,
+              "from_quantity": 2,
+              "reason": "learn count_step"
+            },
+            "notes": [
+              "parameterized action hint",
+              "counting action, not answer injection",
+              "Skill Scaffold Protocol v2",
+              "soft bias only",
+              "skill_id=skill::math_counting_basics",
+              "step_id=math_count_forward_one",
+              "phase_id=strong_scaffold",
+              "education_intervention_bias",
+              "soft_drive_bias_only",
+              "teacher_kind=external_skill_teacher_v2",
+              "source=skill_scaffold_protocol_v2"
+            ],
+            "source": "skill_scaffold_protocol_v2",
+            "teacher_kind": "external_skill_teacher_v2",
+            "skill_id": "skill::math_counting_basics",
+            "step_id": "math_count_forward_one"
+          },
+          {
+            "schema_id": "education_action_bias/v1",
+            "action_id": "action::write_digit",
+            "drive_delta": 0.2288,
+            "params": {
+              "source": "counted_quantity",
+              "reason": "write the counted result after counting"
+            },
+            "notes": [
+              "parameterized action hint",
+              "write from AP counted state",
+              "Skill Scaffold Protocol v2",
+              "soft bias only",
+              "skill_id=skill::math_counting_basics",
+              "step_id=math_count_forward_one",
+              "phase_id=strong_scaffold",
+              "education_intervention_bias",
+              "soft_drive_bias_only",
+              "teacher_kind=external_skill_teacher_v2",
+              "source=skill_scaffold_protocol_v2"
+            ],
+            "source": "skill_scaffold_protocol_v2",
+            "teacher_kind": "external_skill_teacher_v2",
+            "skill_id": "skill::math_counting_basics",
+            "step_id": "math_count_forward_one"
+          }
+        ],
+        "feedback": {
+          "schema_id": "education_feedback/v1",
+          "reward": 0.2816,
+          "punishment": 0.0,
+          "correctness": 0.3168,
+          "confidence": 0.9,
+          "source": "skill_scaffold_protocol_v2",
+          "teacher_kind": "external_skill_teacher_v2",
+          "notes": [
+            "skill feedback",
+            "phase_id=strong_scaffold",
+            "education_feedback",
+            "teacher_kind=external_skill_teacher_v2"
+          ]
+        },
+        "notes": [
+          "Skill Scaffold Protocol v2",
+          "external teacher, not AP core",
+          "soft bias only",
+          "all-SA state-field materials are allowed",
+          "parameterized action hints preserved",
+          "no hardcoded answers in teacher-off",
+          "all-SA state-field citizenship",
+          "parameterized action hint",
+          "teacher-off emits zero teacher signal",
+          "soft bias only; AP may accept, ignore, or outcompete it",
+          "all-SA state-field citizenship is preserved",
+          "parameterized action hints must keep params visible",
+          "teacher-off emits no state_items, action_biases, or feedback",
+          "no hardcoded answers in teacher-off probes",
+          "teacher offers visible building blocks and soft drive bias",
+          "teacher teaches reusable counting operation, not a per-question lookup table",
+          "teacher signal may be offered as soft bias",
+          "external_education_intervention"
+        ],
+        "raw_summary": {
+          "state_item_count": 2,
+          "action_bias_count": 2,
+          "has_feedback": true
+        },
+        "skill_protocol_v2": {
+          "schema_id": "skill_scaffold_intervention_trace/v2",
+          "skill_id": "skill::math_counting_basics",
+          "step_id": "math_count_forward_one",
+          "phase_id": "strong_scaffold",
+          "enabled": true,
+          "effective_strength": 0.88,
+          "mastery_estimate": 0.0,
+          "teacher_signal": {
+            "state_items": true,
+            "action_biases": true,
+            "feedback": true
+          },
+          "teacher_off_boundary": {
+            "active": false,
+            "state_item_count": 2,
+            "action_bias_count": 2,
+            "has_feedback": true
+          },
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ]
+        }
+      },
+      "feedback_only": {
+        "schema_id": "education_intervention/v1",
+        "source": "skill_scaffold_protocol_v2",
+        "teacher_kind": "external_skill_teacher_v2",
+        "goal": "teach digit, quantity, successor, count_step, and write_digit as reusable building blocks",
+        "tick_index": 130,
+        "state_items": [],
+        "action_biases": [],
+        "feedback": {
+          "schema_id": "education_feedback/v1",
+          "reward": 0.0836,
+          "punishment": 0.0,
+          "correctness": 0.094,
+          "confidence": 0.9,
+          "source": "skill_scaffold_protocol_v2",
+          "teacher_kind": "external_skill_teacher_v2",
+          "notes": [
+            "skill feedback",
+            "phase_id=feedback_only",
+            "education_feedback",
+            "teacher_kind=external_skill_teacher_v2"
+          ]
+        },
+        "notes": [
+          "Skill Scaffold Protocol v2",
+          "external teacher, not AP core",
+          "soft bias only",
+          "all-SA state-field materials are allowed",
+          "parameterized action hints preserved",
+          "no hardcoded answers in teacher-off",
+          "all-SA state-field citizenship",
+          "parameterized action hint",
+          "teacher-off emits zero teacher signal",
+          "soft bias only; AP may accept, ignore, or outcompete it",
+          "all-SA state-field citizenship is preserved",
+          "parameterized action hints must keep params visible",
+          "teacher-off emits no state_items, action_biases, or feedback",
+          "no hardcoded answers in teacher-off probes",
+          "teacher rewards or punishes only after AP acts",
+          "teacher teaches reusable counting operation, not a per-question lookup table",
+          "teacher signal may be offered as soft bias",
+          "external_education_intervention"
+        ],
+        "raw_summary": {
+          "state_item_count": 0,
+          "action_bias_count": 0,
+          "has_feedback": true
+        },
+        "skill_protocol_v2": {
+          "schema_id": "skill_scaffold_intervention_trace/v2",
+          "skill_id": "skill::math_counting_basics",
+          "step_id": "math_count_forward_one",
+          "phase_id": "feedback_only",
+          "enabled": true,
+          "effective_strength": 0.2612,
+          "mastery_estimate": 0.8707,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": true
+          },
+          "teacher_off_boundary": {
+            "active": false,
+            "state_item_count": 0,
+            "action_bias_count": 0,
+            "has_feedback": true
+          },
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ]
+        }
+      },
+      "teacher_off": {
+        "schema_id": "education_intervention/v1",
+        "source": "skill_scaffold_protocol_v2",
+        "teacher_kind": "external_skill_teacher_v2",
+        "goal": "teach digit, quantity, successor, count_step, and write_digit as reusable building blocks",
+        "tick_index": 150,
+        "state_items": [],
+        "action_biases": [],
+        "feedback": {},
+        "notes": [
+          "Skill Scaffold Protocol v2",
+          "external teacher, not AP core",
+          "soft bias only",
+          "all-SA state-field materials are allowed",
+          "parameterized action hints preserved",
+          "no hardcoded answers in teacher-off",
+          "all-SA state-field citizenship",
+          "parameterized action hint",
+          "teacher-off emits zero teacher signal",
+          "soft bias only; AP may accept, ignore, or outcompete it",
+          "all-SA state-field citizenship is preserved",
+          "parameterized action hints must keep params visible",
+          "teacher-off emits no state_items, action_biases, or feedback",
+          "no hardcoded answers in teacher-off probes",
+          "no teacher state, no teacher bias, no teacher feedback",
+          "teacher teaches reusable counting operation, not a per-question lookup table",
+          "teacher-off boundary active",
+          "external_education_intervention"
+        ],
+        "raw_summary": {
+          "state_item_count": 0,
+          "action_bias_count": 0,
+          "has_feedback": false
+        },
+        "skill_protocol_v2": {
+          "schema_id": "skill_scaffold_intervention_trace/v2",
+          "skill_id": "skill::math_counting_basics",
+          "step_id": "math_count_forward_one",
+          "phase_id": "teacher_off",
+          "enabled": true,
+          "effective_strength": 0.0,
+          "mastery_estimate": 0.8707,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": false
+          },
+          "teacher_off_boundary": {
+            "active": true,
+            "state_item_count": 0,
+            "action_bias_count": 0,
+            "has_feedback": false
+          },
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ]
+        }
+      },
+      "teacher_off_boundary": {
+        "schema_id": "skill_scaffold_teacher_off_boundary/v2",
+        "skill_id": "skill::math_counting_basics",
+        "phase_id": "teacher_off",
+        "active": true,
+        "state_item_count": 0,
+        "action_bias_count": 0,
+        "has_feedback": false,
+        "passed": true
+      },
+      "observations": [
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::math_counting_basics",
+          "phase_id": "strong_scaffold",
+          "step_id": "math_count_forward_one",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "selected_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "evidence_hits": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 1,
+          "failure_steps": 0,
+          "mastery_estimate": 0.0567,
+          "effective_strength_after": 0.8441
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::math_counting_basics",
+          "phase_id": "strong_scaffold",
+          "step_id": "math_count_forward_one",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "selected_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "evidence_hits": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 2,
+          "failure_steps": 0,
+          "mastery_estimate": 0.1507,
+          "effective_strength_after": 0.7845
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::math_counting_basics",
+          "phase_id": "strong_scaffold",
+          "step_id": "math_count_forward_one",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "selected_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "evidence_hits": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 3,
+          "failure_steps": 0,
+          "mastery_estimate": 0.2695,
+          "effective_strength_after": 0.7092
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::math_counting_basics",
+          "phase_id": "strong_scaffold",
+          "step_id": "math_count_forward_one",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "selected_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "evidence_hits": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 4,
+          "failure_steps": 0,
+          "mastery_estimate": 0.4045,
+          "effective_strength_after": 0.6237
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::math_counting_basics",
+          "phase_id": "strong_scaffold",
+          "step_id": "math_count_forward_one",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "selected_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "evidence_hits": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 5,
+          "failure_steps": 0,
+          "mastery_estimate": 0.5503,
+          "effective_strength_after": 0.5313
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::math_counting_basics",
+          "phase_id": "strong_scaffold",
+          "step_id": "math_count_forward_one",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "selected_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "evidence_hits": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 6,
+          "failure_steps": 0,
+          "mastery_estimate": 0.7032,
+          "effective_strength_after": 0.4345
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::math_counting_basics",
+          "phase_id": "strong_scaffold",
+          "step_id": "math_count_forward_one",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "selected_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "evidence_hits": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 7,
+          "failure_steps": 0,
+          "mastery_estimate": 0.8041,
+          "effective_strength_after": 0.3705
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::math_counting_basics",
+          "phase_id": "strong_scaffold",
+          "step_id": "math_count_forward_one",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "selected_action_ids": [
+            "action::count_step",
+            "action::write_digit"
+          ],
+          "expected_evidence": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "evidence_hits": [
+            "action::count_step",
+            "action::write_digit",
+            "count_step_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 8,
+          "failure_steps": 0,
+          "mastery_estimate": 0.8707,
+          "effective_strength_after": 0.3283
+        }
+      ],
+      "preserved_action_params": [
+        {
+          "direction": "forward",
+          "steps": 1,
+          "from_quantity": 2,
+          "reason": "learn count_step"
+        },
+        {
+          "source": "counted_quantity",
+          "reason": "write the counted result after counting"
+        }
+      ]
+    },
+    {
+      "skill_id": "skill::visual_search_focus",
+      "title": "视觉搜索与视焦点移动",
+      "domain_tags": [
+        "vision",
+        "gaze",
+        "search"
+      ],
+      "building_blocks": [
+        {
+          "block_id": "target_color",
+          "label": "目标颜色",
+          "modality": "vision",
+          "role": "cue"
+        },
+        {
+          "block_id": "gaze_move_param",
+          "label": "视线移动参数",
+          "modality": "action",
+          "role": "parameter"
+        },
+        {
+          "block_id": "scan_field",
+          "label": "扫视视野",
+          "modality": "action",
+          "role": "search"
+        },
+        {
+          "block_id": "inspect_target",
+          "label": "检查目标",
+          "modality": "action",
+          "role": "verification"
+        }
+      ],
+      "step_id": "visual_move_to_salient_patch",
+      "before_strength": 0.88,
+      "after_strength": 0.3283,
+      "strong_scaffold": {
+        "schema_id": "education_intervention/v1",
+        "source": "skill_scaffold_protocol_v2",
+        "teacher_kind": "external_skill_teacher_v2",
+        "goal": "teach scan -> move gaze with parameters -> inspect target as a reusable visual operation",
+        "tick_index": 210,
+        "state_items": [
+          {
+            "sa_label": "vision::salient_patch::right_upper",
+            "display_text": "右上方有鲜艳色块",
+            "family": "vision",
+            "source_type": "external_teacher",
+            "real_energy": 0.2288,
+            "cognitive_pressure": 0.1232,
+            "anchor_meta": {
+              "skill_id": "skill::visual_search_focus",
+              "step_id": "visual_move_to_salient_patch",
+              "phase_id": "strong_scaffold",
+              "source": "skill_scaffold_protocol_v2",
+              "meaning": "external teacher state material; first-class SA, not a hard gate",
+              "schema_id": "education_state_item/v1",
+              "teacher_kind": "external_skill_teacher_v2"
+            }
+          }
+        ],
+        "action_biases": [
+          {
+            "schema_id": "education_action_bias/v1",
+            "action_id": "action::move_gaze_to",
+            "drive_delta": 0.4224,
+            "params": {
+              "dx": 0.42,
+              "dy": -0.18,
+              "target_hint": "salient_patch",
+              "reason": "move gaze with learned parameters"
+            },
+            "notes": [
+              "parameterized action hint",
+              "gaze movement is actuator-parametric",
+              "Skill Scaffold Protocol v2",
+              "soft bias only",
+              "skill_id=skill::visual_search_focus",
+              "step_id=visual_move_to_salient_patch",
+              "phase_id=strong_scaffold",
+              "education_intervention_bias",
+              "soft_drive_bias_only",
+              "teacher_kind=external_skill_teacher_v2",
+              "source=skill_scaffold_protocol_v2"
+            ],
+            "source": "skill_scaffold_protocol_v2",
+            "teacher_kind": "external_skill_teacher_v2",
+            "skill_id": "skill::visual_search_focus",
+            "step_id": "visual_move_to_salient_patch"
+          },
+          {
+            "schema_id": "education_action_bias/v1",
+            "action_id": "action::scan_visual_field",
+            "drive_delta": 0.1936,
+            "params": {
+              "pattern": "local_then_wide",
+              "reason": "gather evidence before deciding"
+            },
+            "notes": [
+              "parameterized action hint",
+              "evidence seeking",
+              "Skill Scaffold Protocol v2",
+              "soft bias only",
+              "skill_id=skill::visual_search_focus",
+              "step_id=visual_move_to_salient_patch",
+              "phase_id=strong_scaffold",
+              "education_intervention_bias",
+              "soft_drive_bias_only",
+              "teacher_kind=external_skill_teacher_v2",
+              "source=skill_scaffold_protocol_v2"
+            ],
+            "source": "skill_scaffold_protocol_v2",
+            "teacher_kind": "external_skill_teacher_v2",
+            "skill_id": "skill::visual_search_focus",
+            "step_id": "visual_move_to_salient_patch"
+          }
+        ],
+        "feedback": {
+          "schema_id": "education_feedback/v1",
+          "reward": 0.264,
+          "punishment": 0.0,
+          "correctness": 0.2464,
+          "confidence": 0.88,
+          "source": "skill_scaffold_protocol_v2",
+          "teacher_kind": "external_skill_teacher_v2",
+          "notes": [
+            "skill feedback",
+            "phase_id=strong_scaffold",
+            "education_feedback",
+            "teacher_kind=external_skill_teacher_v2"
+          ]
+        },
+        "notes": [
+          "Skill Scaffold Protocol v2",
+          "external teacher, not AP core",
+          "soft bias only",
+          "all-SA state-field materials are allowed",
+          "parameterized action hints preserved",
+          "no hardcoded answers in teacher-off",
+          "all-SA state-field citizenship",
+          "parameterized action hint",
+          "teacher-off emits zero teacher signal",
+          "soft bias only; AP may accept, ignore, or outcompete it",
+          "all-SA state-field citizenship is preserved",
+          "parameterized action hints must keep params visible",
+          "teacher-off emits no state_items, action_biases, or feedback",
+          "no hardcoded answers in teacher-off probes",
+          "teacher offers visible building blocks and soft drive bias",
+          "teacher gives a movement bias, not a fixed gaze script",
+          "teacher signal may be offered as soft bias",
+          "external_education_intervention"
+        ],
+        "raw_summary": {
+          "state_item_count": 1,
+          "action_bias_count": 2,
+          "has_feedback": true
+        },
+        "skill_protocol_v2": {
+          "schema_id": "skill_scaffold_intervention_trace/v2",
+          "skill_id": "skill::visual_search_focus",
+          "step_id": "visual_move_to_salient_patch",
+          "phase_id": "strong_scaffold",
+          "enabled": true,
+          "effective_strength": 0.88,
+          "mastery_estimate": 0.0,
+          "teacher_signal": {
+            "state_items": true,
+            "action_biases": true,
+            "feedback": true
+          },
+          "teacher_off_boundary": {
+            "active": false,
+            "state_item_count": 1,
+            "action_bias_count": 2,
+            "has_feedback": true
+          },
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ]
+        }
+      },
+      "feedback_only": {
+        "schema_id": "education_intervention/v1",
+        "source": "skill_scaffold_protocol_v2",
+        "teacher_kind": "external_skill_teacher_v2",
+        "goal": "teach scan -> move gaze with parameters -> inspect target as a reusable visual operation",
+        "tick_index": 230,
+        "state_items": [],
+        "action_biases": [],
+        "feedback": {
+          "schema_id": "education_feedback/v1",
+          "reward": 0.0784,
+          "punishment": 0.0,
+          "correctness": 0.0731,
+          "confidence": 0.88,
+          "source": "skill_scaffold_protocol_v2",
+          "teacher_kind": "external_skill_teacher_v2",
+          "notes": [
+            "skill feedback",
+            "phase_id=feedback_only",
+            "education_feedback",
+            "teacher_kind=external_skill_teacher_v2"
+          ]
+        },
+        "notes": [
+          "Skill Scaffold Protocol v2",
+          "external teacher, not AP core",
+          "soft bias only",
+          "all-SA state-field materials are allowed",
+          "parameterized action hints preserved",
+          "no hardcoded answers in teacher-off",
+          "all-SA state-field citizenship",
+          "parameterized action hint",
+          "teacher-off emits zero teacher signal",
+          "soft bias only; AP may accept, ignore, or outcompete it",
+          "all-SA state-field citizenship is preserved",
+          "parameterized action hints must keep params visible",
+          "teacher-off emits no state_items, action_biases, or feedback",
+          "no hardcoded answers in teacher-off probes",
+          "teacher rewards or punishes only after AP acts",
+          "teacher gives a movement bias, not a fixed gaze script",
+          "teacher signal may be offered as soft bias",
+          "external_education_intervention"
+        ],
+        "raw_summary": {
+          "state_item_count": 0,
+          "action_bias_count": 0,
+          "has_feedback": true
+        },
+        "skill_protocol_v2": {
+          "schema_id": "skill_scaffold_intervention_trace/v2",
+          "skill_id": "skill::visual_search_focus",
+          "step_id": "visual_move_to_salient_patch",
+          "phase_id": "feedback_only",
+          "enabled": true,
+          "effective_strength": 0.2612,
+          "mastery_estimate": 0.8707,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": true
+          },
+          "teacher_off_boundary": {
+            "active": false,
+            "state_item_count": 0,
+            "action_bias_count": 0,
+            "has_feedback": true
+          },
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ]
+        }
+      },
+      "teacher_off": {
+        "schema_id": "education_intervention/v1",
+        "source": "skill_scaffold_protocol_v2",
+        "teacher_kind": "external_skill_teacher_v2",
+        "goal": "teach scan -> move gaze with parameters -> inspect target as a reusable visual operation",
+        "tick_index": 250,
+        "state_items": [],
+        "action_biases": [],
+        "feedback": {},
+        "notes": [
+          "Skill Scaffold Protocol v2",
+          "external teacher, not AP core",
+          "soft bias only",
+          "all-SA state-field materials are allowed",
+          "parameterized action hints preserved",
+          "no hardcoded answers in teacher-off",
+          "all-SA state-field citizenship",
+          "parameterized action hint",
+          "teacher-off emits zero teacher signal",
+          "soft bias only; AP may accept, ignore, or outcompete it",
+          "all-SA state-field citizenship is preserved",
+          "parameterized action hints must keep params visible",
+          "teacher-off emits no state_items, action_biases, or feedback",
+          "no hardcoded answers in teacher-off probes",
+          "no teacher state, no teacher bias, no teacher feedback",
+          "teacher gives a movement bias, not a fixed gaze script",
+          "teacher-off boundary active",
+          "external_education_intervention"
+        ],
+        "raw_summary": {
+          "state_item_count": 0,
+          "action_bias_count": 0,
+          "has_feedback": false
+        },
+        "skill_protocol_v2": {
+          "schema_id": "skill_scaffold_intervention_trace/v2",
+          "skill_id": "skill::visual_search_focus",
+          "step_id": "visual_move_to_salient_patch",
+          "phase_id": "teacher_off",
+          "enabled": true,
+          "effective_strength": 0.0,
+          "mastery_estimate": 0.8707,
+          "teacher_signal": {
+            "state_items": false,
+            "action_biases": false,
+            "feedback": false
+          },
+          "teacher_off_boundary": {
+            "active": true,
+            "state_item_count": 0,
+            "action_bias_count": 0,
+            "has_feedback": false
+          },
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ]
+        }
+      },
+      "teacher_off_boundary": {
+        "schema_id": "skill_scaffold_teacher_off_boundary/v2",
+        "skill_id": "skill::visual_search_focus",
+        "phase_id": "teacher_off",
+        "active": true,
+        "state_item_count": 0,
+        "action_bias_count": 0,
+        "has_feedback": false,
+        "passed": true
+      },
+      "observations": [
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::visual_search_focus",
+          "phase_id": "strong_scaffold",
+          "step_id": "visual_move_to_salient_patch",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "selected_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "evidence_hits": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 1,
+          "failure_steps": 0,
+          "mastery_estimate": 0.0567,
+          "effective_strength_after": 0.8441
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::visual_search_focus",
+          "phase_id": "strong_scaffold",
+          "step_id": "visual_move_to_salient_patch",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "selected_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "evidence_hits": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 2,
+          "failure_steps": 0,
+          "mastery_estimate": 0.1507,
+          "effective_strength_after": 0.7845
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::visual_search_focus",
+          "phase_id": "strong_scaffold",
+          "step_id": "visual_move_to_salient_patch",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "selected_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "evidence_hits": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 3,
+          "failure_steps": 0,
+          "mastery_estimate": 0.2695,
+          "effective_strength_after": 0.7092
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::visual_search_focus",
+          "phase_id": "strong_scaffold",
+          "step_id": "visual_move_to_salient_patch",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "selected_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "evidence_hits": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 4,
+          "failure_steps": 0,
+          "mastery_estimate": 0.4045,
+          "effective_strength_after": 0.6237
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::visual_search_focus",
+          "phase_id": "strong_scaffold",
+          "step_id": "visual_move_to_salient_patch",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "selected_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "evidence_hits": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 5,
+          "failure_steps": 0,
+          "mastery_estimate": 0.5503,
+          "effective_strength_after": 0.5313
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::visual_search_focus",
+          "phase_id": "strong_scaffold",
+          "step_id": "visual_move_to_salient_patch",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "selected_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "evidence_hits": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 6,
+          "failure_steps": 0,
+          "mastery_estimate": 0.7032,
+          "effective_strength_after": 0.4345
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::visual_search_focus",
+          "phase_id": "strong_scaffold",
+          "step_id": "visual_move_to_salient_patch",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "selected_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "evidence_hits": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 7,
+          "failure_steps": 0,
+          "mastery_estimate": 0.8041,
+          "effective_strength_after": 0.3705
+        },
+        {
+          "schema_id": "skill_scaffold_result_observation/v2",
+          "skill_id": "skill::visual_search_focus",
+          "phase_id": "strong_scaffold",
+          "step_id": "visual_move_to_salient_patch",
+          "external_teacher_not_ap_core": true,
+          "selected_hint": true,
+          "hinted_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "selected_action_ids": [
+            "action::move_gaze_to",
+            "action::scan_visual_field"
+          ],
+          "expected_evidence": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "evidence_hits": [
+            "action::move_gaze_to",
+            "gaze_shift_event",
+            "inspect_target_event"
+          ],
+          "success_score": 0.952,
+          "succeeded": true,
+          "success_steps": 8,
+          "failure_steps": 0,
+          "mastery_estimate": 0.8707,
+          "effective_strength_after": 0.3283
+        }
+      ],
+      "preserved_action_params": [
+        {
+          "dx": 0.42,
+          "dy": -0.18,
+          "target_hint": "salient_patch",
+          "reason": "move gaze with learned parameters"
+        },
+        {
+          "pattern": "local_then_wide",
+          "reason": "gather evidence before deciding"
+        }
+      ]
+    }
+  ],
+  "phase_rows": [
+    {
+      "skill_id": "skill::draft_reread_before_commit",
+      "title": "草稿回读后再提交",
+      "strong_state_items": 1,
+      "strong_action_biases": 1,
+      "strong_has_feedback": true,
+      "feedback_only_state_items": 0,
+      "feedback_only_action_biases": 0,
+      "feedback_only_has_feedback": true,
+      "teacher_off_state_items": 0,
+      "teacher_off_action_biases": 0,
+      "teacher_off_has_feedback": false,
+      "before_strength": 0.88,
+      "after_strength": 0.3283
+    },
+    {
+      "skill_id": "skill::math_counting_basics",
+      "title": "数学数数基础",
+      "strong_state_items": 2,
+      "strong_action_biases": 2,
+      "strong_has_feedback": true,
+      "feedback_only_state_items": 0,
+      "feedback_only_action_biases": 0,
+      "feedback_only_has_feedback": true,
+      "teacher_off_state_items": 0,
+      "teacher_off_action_biases": 0,
+      "teacher_off_has_feedback": false,
+      "before_strength": 0.88,
+      "after_strength": 0.3283
+    },
+    {
+      "skill_id": "skill::visual_search_focus",
+      "title": "视觉搜索与视焦点移动",
+      "strong_state_items": 1,
+      "strong_action_biases": 2,
+      "strong_has_feedback": true,
+      "feedback_only_state_items": 0,
+      "feedback_only_action_biases": 0,
+      "feedback_only_has_feedback": true,
+      "teacher_off_state_items": 0,
+      "teacher_off_action_biases": 0,
+      "teacher_off_has_feedback": false,
+      "before_strength": 0.88,
+      "after_strength": 0.3283
+    }
+  ],
+  "plain_explanation": {
+    "for_beginner": "这一步不是教会 AP 某一道题, 而是做一个通用教师接口。以后老师可以临时教聊天、数学、游戏、桌面操作等技能; AP 接收到的仍然只是可竞争的提示、行动倾向和奖惩反馈。",
+    "why_it_matters": "如果每个技能都写一个专用控制器, 系统会变成规则集合。P1-M-1 把课程、阶段、积木、退火和 teacher-off 边界抽象成同一协议, 为开放世界短期上岗训练打底。",
+    "what_is_not_proved": "它还不证明 AP 已经会小学数学或真实桌面操作; 它证明的是教学底座已经足够通用、可退火、可审计。"
+  },
+  "recommendation": {
+    "next_step": "P1-M-2 认知感受通道工厂或 Math-0 数字/数量/顺序积木",
+    "preferred": "先做 P1-M-2, 再做 Math-0 会更稳; 如果想尽快看数学能力, 可直接进入 Math-0 小范围课程。",
+    "reason": "数学和开放世界技能都需要数量把握感、证据缺口感、步骤闭合感、计算压力等统一 feeling SA, 否则后续实验容易靠任务脚手架而不是 AP 自己的认知隐变量泛化。"
+  },
+  "summary": {
+    "passed": true,
+    "pass_conditions": {
+      "design_cold_save_exists": true,
+      "self_review_cold_save_exists": true,
+      "three_domains_share_one_protocol": true,
+      "strong_scaffold_emits_all_three_signals": true,
+      "feedback_only_has_no_hints": true,
+      "teacher_off_has_zero_teacher_signal": true,
+      "mastery_anneals_effective_strength": true,
+      "parameterized_actions_preserved": true,
+      "philosophy_terms_present": true,
+      "no_secret_or_bad_encoding": true
+    },
+    "skills": [
+      "skill::draft_reread_before_commit",
+      "skill::math_counting_basics",
+      "skill::visual_search_focus"
+    ],
+    "next_step": "P1-M-2 or Math-0"
+  },
+  "output_paths": {
+    "json": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m1_skill_scaffold_protocol_v2\\p1m1_skill_scaffold_protocol_v2_latest.json",
+    "html": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m1_skill_scaffold_protocol_v2\\APV21_P1M1_skill_scaffold_protocol_v2.html",
+    "markdown": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m1_skill_scaffold_protocol_v2\\APV21_P1M1_skill_scaffold_protocol_v2.md",
+    "summary_png": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m1_skill_scaffold_protocol_v2\\APV21_P1M1_summary.png",
+    "final_report": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m1_skill_scaffold_protocol_v2\\P1M1_FINAL_REPORT.md"
+  }
+}

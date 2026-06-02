@@ -1,0 +1,3148 @@
+{
+  "artifact_id": "p1m2_cognitive_feeling_factory",
+  "purpose": "P1-M-2 验证认知感受通道工厂: 将数量把握、证据缺口、步骤闭合、计算压力、感官清晰和自定义隐变量标准化为普通 feeling SA。",
+  "source_docs": {
+    "design_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\docs\\ColdSave_P1-M-2认知感受通道工厂设计_20260602.md",
+    "self_review_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\docs\\ColdSave_P1-M-2认知感受通道工厂自审_20260602.md"
+  },
+  "philosophy_guardrails": [
+    "认知感受不是答案器: quantity_grasp 不输出数字答案, step_closure 不直接提交。",
+    "认知感受不是能力本体: 真实能力仍来自 B/C 召回、带参行动、多 tick 展开和奖惩后果。",
+    "通用为主: 新领域通过 feature/spec 添加 feeling, 不改 controller 分支。",
+    "all-SA / 全 SA 一等公民: 输出为普通 feeling::* SA, 进入状态池参与召回和行动竞争。",
+    "可退化可校准: 感受弱或错时, AP 仍可回看、重算、补证据, 后续由奖惩校准。"
+  ],
+  "cases": [
+    {
+      "case_id": "small_quantity_grounded",
+      "title": "少量物体: 一眼有数",
+      "plain": "几个以内的物体, AP 可以有较强数量把握感, 但它仍然不会直接把 feeling 当作答案。",
+      "features": {
+        "quantity_small_set_confidence": 0.92,
+        "quantity_grounding": 0.86,
+        "counting_progress": 0.3,
+        "grasp": 0.78,
+        "low_grasp": 0.22,
+        "visual_clarity": 0.82,
+        "focus_clarity": 0.76,
+        "cross_modal_consistency": 0.4,
+        "mismatch_ratio": 0.04,
+        "low_mismatch": 0.96
+      },
+      "trace": {
+        "schema_id": "cognitive_feeling_factory_trace/v1",
+        "source": "p1m2::small_quantity_grounded",
+        "tick_index": null,
+        "policy": "generic_feature_to_feeling_sa_soft_bias_not_answer_judge",
+        "channels": {
+          "uncertainty": 0.0,
+          "evidence_gap": 0.0396,
+          "quantity_grasp": 0.746,
+          "step_closure": 0.3648,
+          "computation_pressure": 0.0,
+          "sensory_clarity": 0.4768
+        },
+        "items": [
+          {
+            "sa_label": "feeling::quantity_grasp",
+            "display_text": "数量把握感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.746,
+            "cognitive_pressure": 0.746,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "quantity_grasp",
+              "feeling_value": 0.746,
+              "source": "p1m2::small_quantity_grounded",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.746,
+                "negative": 0.0,
+                "gain": 1.0,
+                "value": 0.746,
+                "positive_components": {
+                  "quantity_small_set_confidence": {
+                    "value": 0.92,
+                    "weight": 0.44,
+                    "contribution": 0.4048
+                  },
+                  "quantity_grounding": {
+                    "value": 0.86,
+                    "weight": 0.32,
+                    "contribution": 0.2752
+                  },
+                  "counting_progress": {
+                    "value": 0.3,
+                    "weight": 0.22,
+                    "contribution": 0.066
+                  },
+                  "step_expected_evidence_hit": {
+                    "value": 0.0,
+                    "weight": 0.12,
+                    "contribution": 0.0
+                  }
+                },
+                "negative_components": {
+                  "quantity_overflow": {
+                    "value": 0.0,
+                    "weight": 0.32,
+                    "contribution": 0.0
+                  },
+                  "ambiguity": {
+                    "value": 0.0,
+                    "weight": 0.14,
+                    "contribution": 0.0
+                  },
+                  "conflict_strength": {
+                    "value": 0.0,
+                    "weight": 0.16,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "quantity_grasp is not a numeric answer"
+                ]
+              }
+            }
+          },
+          {
+            "sa_label": "feeling::step_closure",
+            "display_text": "步骤闭合感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.3648,
+            "cognitive_pressure": 0.3648,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "step_closure",
+              "feeling_value": 0.3648,
+              "source": "p1m2::small_quantity_grounded",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.3744,
+                "negative": 0.0096,
+                "gain": 1.0,
+                "value": 0.3648,
+                "positive_components": {
+                  "step_expected_evidence_hit": {
+                    "value": 0.0,
+                    "weight": 0.38,
+                    "contribution": 0.0
+                  },
+                  "action_feedback_success": {
+                    "value": 0.0,
+                    "weight": 0.3,
+                    "contribution": 0.0
+                  },
+                  "grasp": {
+                    "value": 0.78,
+                    "weight": 0.22,
+                    "contribution": 0.1716
+                  },
+                  "low_mismatch": {
+                    "value": 0.96,
+                    "weight": 0.18,
+                    "contribution": 0.1728
+                  },
+                  "counting_progress": {
+                    "value": 0.3,
+                    "weight": 0.1,
+                    "contribution": 0.03
+                  }
+                },
+                "negative_components": {
+                  "mismatch_ratio": {
+                    "value": 0.04,
+                    "weight": 0.24,
+                    "contribution": 0.0096
+                  },
+                  "residual_pressure": {
+                    "value": 0.0,
+                    "weight": 0.16,
+                    "contribution": 0.0
+                  },
+                  "evidence_gap": {
+                    "value": 0.0,
+                    "weight": 0.14,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "step_closure can be overturned by later dissonance or punishment"
+                ]
+              }
+            }
+          },
+          {
+            "sa_label": "feeling::sensory_clarity",
+            "display_text": "感官清晰感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.4768,
+            "cognitive_pressure": 0.4768,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "sensory_clarity",
+              "feeling_value": 0.4768,
+              "source": "p1m2::small_quantity_grounded",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.4768,
+                "negative": 0.0,
+                "gain": 1.0,
+                "value": 0.4768,
+                "positive_components": {
+                  "visual_clarity": {
+                    "value": 0.82,
+                    "weight": 0.28,
+                    "contribution": 0.2296
+                  },
+                  "audio_clarity": {
+                    "value": 0.0,
+                    "weight": 0.28,
+                    "contribution": 0.0
+                  },
+                  "focus_clarity": {
+                    "value": 0.76,
+                    "weight": 0.22,
+                    "contribution": 0.1672
+                  },
+                  "cross_modal_consistency": {
+                    "value": 0.4,
+                    "weight": 0.2,
+                    "contribution": 0.08
+                  }
+                },
+                "negative_components": {
+                  "noise_level": {
+                    "value": 0.0,
+                    "weight": 0.2,
+                    "contribution": 0.0
+                  },
+                  "missing_modality": {
+                    "value": 0.0,
+                    "weight": 0.16,
+                    "contribution": 0.0
+                  },
+                  "conflict_strength": {
+                    "value": 0.0,
+                    "weight": 0.12,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "sensory_clarity is confidence material, not a truth oracle"
+                ]
+              }
+            }
+          }
+        ],
+        "features": {
+          "counting_progress": 0.3,
+          "cross_modal_consistency": 0.4,
+          "focus_clarity": 0.76,
+          "grasp": 0.78,
+          "low_grasp": 0.22,
+          "low_mismatch": 0.96,
+          "mismatch_ratio": 0.04,
+          "quantity_grounding": 0.86,
+          "quantity_small_set_confidence": 0.92,
+          "visual_clarity": 0.82
+        },
+        "spec_traces": {
+          "uncertainty": {
+            "positive": 0.0744,
+            "negative": 0.1404,
+            "gain": 1.0,
+            "value": 0.0,
+            "positive_components": {
+              "mismatch_ratio": {
+                "value": 0.04,
+                "weight": 0.32,
+                "contribution": 0.0128
+              },
+              "low_grasp": {
+                "value": 0.22,
+                "weight": 0.28,
+                "contribution": 0.0616
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "ambiguity": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "residual_pressure": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              },
+              "evidence_gap": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "grasp": {
+                "value": 0.78,
+                "weight": 0.18,
+                "contribution": 0.1404
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              },
+              "sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.08,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "uncertainty raises evidence-seeking but does not decide answers"
+            ]
+          },
+          "evidence_gap": {
+            "positive": 0.0396,
+            "negative": 0.0,
+            "gain": 1.0,
+            "value": 0.0396,
+            "positive_components": {
+              "explicit_evidence_gap": {
+                "value": 0.0,
+                "weight": 0.36,
+                "contribution": 0.0
+              },
+              "missing_modality": {
+                "value": 0.0,
+                "weight": 0.28,
+                "contribution": 0.0
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "low_sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "low_grasp": {
+                "value": 0.22,
+                "weight": 0.18,
+                "contribution": 0.0396
+              }
+            },
+            "negative_components": {
+              "sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "evidence_gap is soft action material for resampling or recall"
+            ]
+          },
+          "quantity_grasp": {
+            "positive": 0.746,
+            "negative": 0.0,
+            "gain": 1.0,
+            "value": 0.746,
+            "positive_components": {
+              "quantity_small_set_confidence": {
+                "value": 0.92,
+                "weight": 0.44,
+                "contribution": 0.4048
+              },
+              "quantity_grounding": {
+                "value": 0.86,
+                "weight": 0.32,
+                "contribution": 0.2752
+              },
+              "counting_progress": {
+                "value": 0.3,
+                "weight": 0.22,
+                "contribution": 0.066
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "quantity_overflow": {
+                "value": 0.0,
+                "weight": 0.32,
+                "contribution": 0.0
+              },
+              "ambiguity": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "quantity_grasp is not a numeric answer"
+            ]
+          },
+          "step_closure": {
+            "positive": 0.3744,
+            "negative": 0.0096,
+            "gain": 1.0,
+            "value": 0.3648,
+            "positive_components": {
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.38,
+                "contribution": 0.0
+              },
+              "action_feedback_success": {
+                "value": 0.0,
+                "weight": 0.3,
+                "contribution": 0.0
+              },
+              "grasp": {
+                "value": 0.78,
+                "weight": 0.22,
+                "contribution": 0.1716
+              },
+              "low_mismatch": {
+                "value": 0.96,
+                "weight": 0.18,
+                "contribution": 0.1728
+              },
+              "counting_progress": {
+                "value": 0.3,
+                "weight": 0.1,
+                "contribution": 0.03
+              }
+            },
+            "negative_components": {
+              "mismatch_ratio": {
+                "value": 0.04,
+                "weight": 0.24,
+                "contribution": 0.0096
+              },
+              "residual_pressure": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "evidence_gap": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "step_closure can be overturned by later dissonance or punishment"
+            ]
+          },
+          "computation_pressure": {
+            "positive": 0.0,
+            "negative": 0.0624,
+            "gain": 1.0,
+            "value": 0.0,
+            "positive_components": {
+              "working_memory_load": {
+                "value": 0.0,
+                "weight": 0.28,
+                "contribution": 0.0
+              },
+              "operation_chain_length": {
+                "value": 0.0,
+                "weight": 0.24,
+                "contribution": 0.0
+              },
+              "quantity_overflow": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              },
+              "residual_pressure": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              },
+              "ambiguity": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "carry_borrow_pressure": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "step_closure_hint": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              },
+              "grasp": {
+                "value": 0.78,
+                "weight": 0.08,
+                "contribution": 0.0624
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "computation_pressure favors decomposition, reread, recompute, or wait"
+            ]
+          },
+          "sensory_clarity": {
+            "positive": 0.4768,
+            "negative": 0.0,
+            "gain": 1.0,
+            "value": 0.4768,
+            "positive_components": {
+              "visual_clarity": {
+                "value": 0.82,
+                "weight": 0.28,
+                "contribution": 0.2296
+              },
+              "audio_clarity": {
+                "value": 0.0,
+                "weight": 0.28,
+                "contribution": 0.0
+              },
+              "focus_clarity": {
+                "value": 0.76,
+                "weight": 0.22,
+                "contribution": 0.1672
+              },
+              "cross_modal_consistency": {
+                "value": 0.4,
+                "weight": 0.2,
+                "contribution": 0.08
+              }
+            },
+            "negative_components": {
+              "noise_level": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              },
+              "missing_modality": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "sensory_clarity is confidence material, not a truth oracle"
+            ]
+          }
+        }
+      },
+      "channels": {
+        "uncertainty": 0.0,
+        "evidence_gap": 0.0396,
+        "quantity_grasp": 0.746,
+        "step_closure": 0.3648,
+        "computation_pressure": 0.0,
+        "sensory_clarity": 0.4768
+      },
+      "item_labels": [
+        "feeling::quantity_grasp",
+        "feeling::step_closure",
+        "feeling::sensory_clarity"
+      ]
+    },
+    {
+      "case_id": "large_quantity_needs_counting",
+      "title": "数量变多: 需要数/拆分",
+      "plain": "数量变多时, 数量把握下降, 计算压力和不确定感上升; 这会推动数数/拆分/重算, 不是直接输出答案。",
+      "features": {
+        "quantity_small_set_confidence": 0.12,
+        "quantity_grounding": 0.48,
+        "quantity_overflow": 0.88,
+        "working_memory_load": 0.74,
+        "operation_chain_length": 0.68,
+        "ambiguity": 0.52,
+        "grasp": 0.22,
+        "low_grasp": 0.78,
+        "residual_pressure": 0.46,
+        "visual_clarity": 0.62,
+        "mismatch_ratio": 0.12,
+        "low_mismatch": 0.88
+      },
+      "trace": {
+        "schema_id": "cognitive_feeling_factory_trace/v1",
+        "source": "p1m2::large_quantity_needs_counting",
+        "tick_index": null,
+        "policy": "generic_feature_to_feeling_sa_soft_bias_not_answer_judge",
+        "channels": {
+          "uncertainty": 0.4144,
+          "evidence_gap": 0.1404,
+          "quantity_grasp": 0.0,
+          "step_closure": 0.1044,
+          "computation_pressure": 0.6948,
+          "sensory_clarity": 0.1736
+        },
+        "items": [
+          {
+            "sa_label": "feeling::uncertainty",
+            "display_text": "不确定感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.4144,
+            "cognitive_pressure": 0.4144,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "uncertainty",
+              "feeling_value": 0.4144,
+              "source": "p1m2::large_quantity_needs_counting",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.454,
+                "negative": 0.0396,
+                "gain": 1.0,
+                "value": 0.4144,
+                "positive_components": {
+                  "mismatch_ratio": {
+                    "value": 0.12,
+                    "weight": 0.32,
+                    "contribution": 0.0384
+                  },
+                  "low_grasp": {
+                    "value": 0.78,
+                    "weight": 0.28,
+                    "contribution": 0.2184
+                  },
+                  "conflict_strength": {
+                    "value": 0.0,
+                    "weight": 0.22,
+                    "contribution": 0.0
+                  },
+                  "ambiguity": {
+                    "value": 0.52,
+                    "weight": 0.22,
+                    "contribution": 0.1144
+                  },
+                  "residual_pressure": {
+                    "value": 0.46,
+                    "weight": 0.18,
+                    "contribution": 0.0828
+                  },
+                  "evidence_gap": {
+                    "value": 0.0,
+                    "weight": 0.18,
+                    "contribution": 0.0
+                  }
+                },
+                "negative_components": {
+                  "grasp": {
+                    "value": 0.22,
+                    "weight": 0.18,
+                    "contribution": 0.0396
+                  },
+                  "step_expected_evidence_hit": {
+                    "value": 0.0,
+                    "weight": 0.12,
+                    "contribution": 0.0
+                  },
+                  "sensory_clarity": {
+                    "value": 0.0,
+                    "weight": 0.08,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "uncertainty raises evidence-seeking but does not decide answers"
+                ]
+              }
+            }
+          },
+          {
+            "sa_label": "feeling::evidence_gap",
+            "display_text": "证据缺口感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.1404,
+            "cognitive_pressure": 0.1404,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "evidence_gap",
+              "feeling_value": 0.1404,
+              "source": "p1m2::large_quantity_needs_counting",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.1404,
+                "negative": 0.0,
+                "gain": 1.0,
+                "value": 0.1404,
+                "positive_components": {
+                  "explicit_evidence_gap": {
+                    "value": 0.0,
+                    "weight": 0.36,
+                    "contribution": 0.0
+                  },
+                  "missing_modality": {
+                    "value": 0.0,
+                    "weight": 0.28,
+                    "contribution": 0.0
+                  },
+                  "conflict_strength": {
+                    "value": 0.0,
+                    "weight": 0.22,
+                    "contribution": 0.0
+                  },
+                  "low_sensory_clarity": {
+                    "value": 0.0,
+                    "weight": 0.22,
+                    "contribution": 0.0
+                  },
+                  "low_grasp": {
+                    "value": 0.78,
+                    "weight": 0.18,
+                    "contribution": 0.1404
+                  }
+                },
+                "negative_components": {
+                  "sensory_clarity": {
+                    "value": 0.0,
+                    "weight": 0.16,
+                    "contribution": 0.0
+                  },
+                  "step_expected_evidence_hit": {
+                    "value": 0.0,
+                    "weight": 0.12,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "evidence_gap is soft action material for resampling or recall"
+                ]
+              }
+            }
+          },
+          {
+            "sa_label": "feeling::step_closure",
+            "display_text": "步骤闭合感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.1044,
+            "cognitive_pressure": 0.1044,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "step_closure",
+              "feeling_value": 0.1044,
+              "source": "p1m2::large_quantity_needs_counting",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.2068,
+                "negative": 0.1024,
+                "gain": 1.0,
+                "value": 0.1044,
+                "positive_components": {
+                  "step_expected_evidence_hit": {
+                    "value": 0.0,
+                    "weight": 0.38,
+                    "contribution": 0.0
+                  },
+                  "action_feedback_success": {
+                    "value": 0.0,
+                    "weight": 0.3,
+                    "contribution": 0.0
+                  },
+                  "grasp": {
+                    "value": 0.22,
+                    "weight": 0.22,
+                    "contribution": 0.0484
+                  },
+                  "low_mismatch": {
+                    "value": 0.88,
+                    "weight": 0.18,
+                    "contribution": 0.1584
+                  },
+                  "counting_progress": {
+                    "value": 0.0,
+                    "weight": 0.1,
+                    "contribution": 0.0
+                  }
+                },
+                "negative_components": {
+                  "mismatch_ratio": {
+                    "value": 0.12,
+                    "weight": 0.24,
+                    "contribution": 0.0288
+                  },
+                  "residual_pressure": {
+                    "value": 0.46,
+                    "weight": 0.16,
+                    "contribution": 0.0736
+                  },
+                  "evidence_gap": {
+                    "value": 0.0,
+                    "weight": 0.14,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "step_closure can be overturned by later dissonance or punishment"
+                ]
+              }
+            }
+          },
+          {
+            "sa_label": "feeling::computation_pressure",
+            "display_text": "计算压力",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.6948,
+            "cognitive_pressure": 0.6948,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "computation_pressure",
+              "feeling_value": 0.6948,
+              "source": "p1m2::large_quantity_needs_counting",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.7124,
+                "negative": 0.0176,
+                "gain": 1.0,
+                "value": 0.6948,
+                "positive_components": {
+                  "working_memory_load": {
+                    "value": 0.74,
+                    "weight": 0.28,
+                    "contribution": 0.2072
+                  },
+                  "operation_chain_length": {
+                    "value": 0.68,
+                    "weight": 0.24,
+                    "contribution": 0.1632
+                  },
+                  "quantity_overflow": {
+                    "value": 0.88,
+                    "weight": 0.2,
+                    "contribution": 0.176
+                  },
+                  "residual_pressure": {
+                    "value": 0.46,
+                    "weight": 0.18,
+                    "contribution": 0.0828
+                  },
+                  "ambiguity": {
+                    "value": 0.52,
+                    "weight": 0.16,
+                    "contribution": 0.0832
+                  },
+                  "carry_borrow_pressure": {
+                    "value": 0.0,
+                    "weight": 0.2,
+                    "contribution": 0.0
+                  }
+                },
+                "negative_components": {
+                  "step_closure_hint": {
+                    "value": 0.0,
+                    "weight": 0.14,
+                    "contribution": 0.0
+                  },
+                  "grasp": {
+                    "value": 0.22,
+                    "weight": 0.08,
+                    "contribution": 0.0176
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "computation_pressure favors decomposition, reread, recompute, or wait"
+                ]
+              }
+            }
+          },
+          {
+            "sa_label": "feeling::sensory_clarity",
+            "display_text": "感官清晰感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.1736,
+            "cognitive_pressure": 0.1736,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "sensory_clarity",
+              "feeling_value": 0.1736,
+              "source": "p1m2::large_quantity_needs_counting",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.1736,
+                "negative": 0.0,
+                "gain": 1.0,
+                "value": 0.1736,
+                "positive_components": {
+                  "visual_clarity": {
+                    "value": 0.62,
+                    "weight": 0.28,
+                    "contribution": 0.1736
+                  },
+                  "audio_clarity": {
+                    "value": 0.0,
+                    "weight": 0.28,
+                    "contribution": 0.0
+                  },
+                  "focus_clarity": {
+                    "value": 0.0,
+                    "weight": 0.22,
+                    "contribution": 0.0
+                  },
+                  "cross_modal_consistency": {
+                    "value": 0.0,
+                    "weight": 0.2,
+                    "contribution": 0.0
+                  }
+                },
+                "negative_components": {
+                  "noise_level": {
+                    "value": 0.0,
+                    "weight": 0.2,
+                    "contribution": 0.0
+                  },
+                  "missing_modality": {
+                    "value": 0.0,
+                    "weight": 0.16,
+                    "contribution": 0.0
+                  },
+                  "conflict_strength": {
+                    "value": 0.0,
+                    "weight": 0.12,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "sensory_clarity is confidence material, not a truth oracle"
+                ]
+              }
+            }
+          }
+        ],
+        "features": {
+          "ambiguity": 0.52,
+          "grasp": 0.22,
+          "low_grasp": 0.78,
+          "low_mismatch": 0.88,
+          "mismatch_ratio": 0.12,
+          "operation_chain_length": 0.68,
+          "quantity_grounding": 0.48,
+          "quantity_overflow": 0.88,
+          "quantity_small_set_confidence": 0.12,
+          "residual_pressure": 0.46,
+          "visual_clarity": 0.62,
+          "working_memory_load": 0.74
+        },
+        "spec_traces": {
+          "uncertainty": {
+            "positive": 0.454,
+            "negative": 0.0396,
+            "gain": 1.0,
+            "value": 0.4144,
+            "positive_components": {
+              "mismatch_ratio": {
+                "value": 0.12,
+                "weight": 0.32,
+                "contribution": 0.0384
+              },
+              "low_grasp": {
+                "value": 0.78,
+                "weight": 0.28,
+                "contribution": 0.2184
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "ambiguity": {
+                "value": 0.52,
+                "weight": 0.22,
+                "contribution": 0.1144
+              },
+              "residual_pressure": {
+                "value": 0.46,
+                "weight": 0.18,
+                "contribution": 0.0828
+              },
+              "evidence_gap": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "grasp": {
+                "value": 0.22,
+                "weight": 0.18,
+                "contribution": 0.0396
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              },
+              "sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.08,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "uncertainty raises evidence-seeking but does not decide answers"
+            ]
+          },
+          "evidence_gap": {
+            "positive": 0.1404,
+            "negative": 0.0,
+            "gain": 1.0,
+            "value": 0.1404,
+            "positive_components": {
+              "explicit_evidence_gap": {
+                "value": 0.0,
+                "weight": 0.36,
+                "contribution": 0.0
+              },
+              "missing_modality": {
+                "value": 0.0,
+                "weight": 0.28,
+                "contribution": 0.0
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "low_sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "low_grasp": {
+                "value": 0.78,
+                "weight": 0.18,
+                "contribution": 0.1404
+              }
+            },
+            "negative_components": {
+              "sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "evidence_gap is soft action material for resampling or recall"
+            ]
+          },
+          "quantity_grasp": {
+            "positive": 0.2064,
+            "negative": 0.3544,
+            "gain": 1.0,
+            "value": 0.0,
+            "positive_components": {
+              "quantity_small_set_confidence": {
+                "value": 0.12,
+                "weight": 0.44,
+                "contribution": 0.0528
+              },
+              "quantity_grounding": {
+                "value": 0.48,
+                "weight": 0.32,
+                "contribution": 0.1536
+              },
+              "counting_progress": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "quantity_overflow": {
+                "value": 0.88,
+                "weight": 0.32,
+                "contribution": 0.2816
+              },
+              "ambiguity": {
+                "value": 0.52,
+                "weight": 0.14,
+                "contribution": 0.0728
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "quantity_grasp is not a numeric answer"
+            ]
+          },
+          "step_closure": {
+            "positive": 0.2068,
+            "negative": 0.1024,
+            "gain": 1.0,
+            "value": 0.1044,
+            "positive_components": {
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.38,
+                "contribution": 0.0
+              },
+              "action_feedback_success": {
+                "value": 0.0,
+                "weight": 0.3,
+                "contribution": 0.0
+              },
+              "grasp": {
+                "value": 0.22,
+                "weight": 0.22,
+                "contribution": 0.0484
+              },
+              "low_mismatch": {
+                "value": 0.88,
+                "weight": 0.18,
+                "contribution": 0.1584
+              },
+              "counting_progress": {
+                "value": 0.0,
+                "weight": 0.1,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "mismatch_ratio": {
+                "value": 0.12,
+                "weight": 0.24,
+                "contribution": 0.0288
+              },
+              "residual_pressure": {
+                "value": 0.46,
+                "weight": 0.16,
+                "contribution": 0.0736
+              },
+              "evidence_gap": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "step_closure can be overturned by later dissonance or punishment"
+            ]
+          },
+          "computation_pressure": {
+            "positive": 0.7124,
+            "negative": 0.0176,
+            "gain": 1.0,
+            "value": 0.6948,
+            "positive_components": {
+              "working_memory_load": {
+                "value": 0.74,
+                "weight": 0.28,
+                "contribution": 0.2072
+              },
+              "operation_chain_length": {
+                "value": 0.68,
+                "weight": 0.24,
+                "contribution": 0.1632
+              },
+              "quantity_overflow": {
+                "value": 0.88,
+                "weight": 0.2,
+                "contribution": 0.176
+              },
+              "residual_pressure": {
+                "value": 0.46,
+                "weight": 0.18,
+                "contribution": 0.0828
+              },
+              "ambiguity": {
+                "value": 0.52,
+                "weight": 0.16,
+                "contribution": 0.0832
+              },
+              "carry_borrow_pressure": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "step_closure_hint": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              },
+              "grasp": {
+                "value": 0.22,
+                "weight": 0.08,
+                "contribution": 0.0176
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "computation_pressure favors decomposition, reread, recompute, or wait"
+            ]
+          },
+          "sensory_clarity": {
+            "positive": 0.1736,
+            "negative": 0.0,
+            "gain": 1.0,
+            "value": 0.1736,
+            "positive_components": {
+              "visual_clarity": {
+                "value": 0.62,
+                "weight": 0.28,
+                "contribution": 0.1736
+              },
+              "audio_clarity": {
+                "value": 0.0,
+                "weight": 0.28,
+                "contribution": 0.0
+              },
+              "focus_clarity": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "cross_modal_consistency": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "noise_level": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              },
+              "missing_modality": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "sensory_clarity is confidence material, not a truth oracle"
+            ]
+          }
+        }
+      },
+      "channels": {
+        "uncertainty": 0.4144,
+        "evidence_gap": 0.1404,
+        "quantity_grasp": 0.0,
+        "step_closure": 0.1044,
+        "computation_pressure": 0.6948,
+        "sensory_clarity": 0.1736
+      },
+      "item_labels": [
+        "feeling::uncertainty",
+        "feeling::evidence_gap",
+        "feeling::step_closure",
+        "feeling::computation_pressure",
+        "feeling::sensory_clarity"
+      ]
+    },
+    {
+      "case_id": "missing_audio_visual_conflict",
+      "title": "证据缺口: 看听不一致",
+      "plain": "视觉和听觉信息缺失或冲突时, 证据缺口和不确定感上升, 适合触发回看、重听、请求补证据等行动竞争。",
+      "features": {
+        "explicit_evidence_gap": 0.72,
+        "missing_modality": 1.0,
+        "conflict_strength": 0.64,
+        "low_sensory_clarity": 0.74,
+        "visual_clarity": 0.24,
+        "audio_clarity": 0.18,
+        "noise_level": 0.58,
+        "grasp": 0.18,
+        "low_grasp": 0.82,
+        "mismatch_ratio": 0.46,
+        "low_mismatch": 0.54
+      },
+      "trace": {
+        "schema_id": "cognitive_feeling_factory_trace/v1",
+        "source": "p1m2::missing_audio_visual_conflict",
+        "tick_index": null,
+        "policy": "generic_feature_to_feeling_sa_soft_bias_not_answer_judge",
+        "channels": {
+          "uncertainty": 0.4852,
+          "evidence_gap": 0.9904,
+          "quantity_grasp": 0.0,
+          "step_closure": 0.0264,
+          "computation_pressure": 0.0,
+          "sensory_clarity": 0.0
+        },
+        "items": [
+          {
+            "sa_label": "feeling::uncertainty",
+            "display_text": "不确定感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.4852,
+            "cognitive_pressure": 0.4852,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "uncertainty",
+              "feeling_value": 0.4852,
+              "source": "p1m2::missing_audio_visual_conflict",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.5176,
+                "negative": 0.0324,
+                "gain": 1.0,
+                "value": 0.4852,
+                "positive_components": {
+                  "mismatch_ratio": {
+                    "value": 0.46,
+                    "weight": 0.32,
+                    "contribution": 0.1472
+                  },
+                  "low_grasp": {
+                    "value": 0.82,
+                    "weight": 0.28,
+                    "contribution": 0.2296
+                  },
+                  "conflict_strength": {
+                    "value": 0.64,
+                    "weight": 0.22,
+                    "contribution": 0.1408
+                  },
+                  "ambiguity": {
+                    "value": 0.0,
+                    "weight": 0.22,
+                    "contribution": 0.0
+                  },
+                  "residual_pressure": {
+                    "value": 0.0,
+                    "weight": 0.18,
+                    "contribution": 0.0
+                  },
+                  "evidence_gap": {
+                    "value": 0.0,
+                    "weight": 0.18,
+                    "contribution": 0.0
+                  }
+                },
+                "negative_components": {
+                  "grasp": {
+                    "value": 0.18,
+                    "weight": 0.18,
+                    "contribution": 0.0324
+                  },
+                  "step_expected_evidence_hit": {
+                    "value": 0.0,
+                    "weight": 0.12,
+                    "contribution": 0.0
+                  },
+                  "sensory_clarity": {
+                    "value": 0.0,
+                    "weight": 0.08,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "uncertainty raises evidence-seeking but does not decide answers"
+                ]
+              }
+            }
+          },
+          {
+            "sa_label": "feeling::evidence_gap",
+            "display_text": "证据缺口感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.9904,
+            "cognitive_pressure": 0.9904,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "evidence_gap",
+              "feeling_value": 0.9904,
+              "source": "p1m2::missing_audio_visual_conflict",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.9904,
+                "negative": 0.0,
+                "gain": 1.0,
+                "value": 0.9904,
+                "positive_components": {
+                  "explicit_evidence_gap": {
+                    "value": 0.72,
+                    "weight": 0.36,
+                    "contribution": 0.2592
+                  },
+                  "missing_modality": {
+                    "value": 1.0,
+                    "weight": 0.28,
+                    "contribution": 0.28
+                  },
+                  "conflict_strength": {
+                    "value": 0.64,
+                    "weight": 0.22,
+                    "contribution": 0.1408
+                  },
+                  "low_sensory_clarity": {
+                    "value": 0.74,
+                    "weight": 0.22,
+                    "contribution": 0.1628
+                  },
+                  "low_grasp": {
+                    "value": 0.82,
+                    "weight": 0.18,
+                    "contribution": 0.1476
+                  }
+                },
+                "negative_components": {
+                  "sensory_clarity": {
+                    "value": 0.0,
+                    "weight": 0.16,
+                    "contribution": 0.0
+                  },
+                  "step_expected_evidence_hit": {
+                    "value": 0.0,
+                    "weight": 0.12,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "evidence_gap is soft action material for resampling or recall"
+                ]
+              }
+            }
+          }
+        ],
+        "features": {
+          "audio_clarity": 0.18,
+          "conflict_strength": 0.64,
+          "explicit_evidence_gap": 0.72,
+          "grasp": 0.18,
+          "low_grasp": 0.82,
+          "low_mismatch": 0.54,
+          "low_sensory_clarity": 0.74,
+          "mismatch_ratio": 0.46,
+          "missing_modality": 1.0,
+          "noise_level": 0.58,
+          "visual_clarity": 0.24
+        },
+        "spec_traces": {
+          "uncertainty": {
+            "positive": 0.5176,
+            "negative": 0.0324,
+            "gain": 1.0,
+            "value": 0.4852,
+            "positive_components": {
+              "mismatch_ratio": {
+                "value": 0.46,
+                "weight": 0.32,
+                "contribution": 0.1472
+              },
+              "low_grasp": {
+                "value": 0.82,
+                "weight": 0.28,
+                "contribution": 0.2296
+              },
+              "conflict_strength": {
+                "value": 0.64,
+                "weight": 0.22,
+                "contribution": 0.1408
+              },
+              "ambiguity": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "residual_pressure": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              },
+              "evidence_gap": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "grasp": {
+                "value": 0.18,
+                "weight": 0.18,
+                "contribution": 0.0324
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              },
+              "sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.08,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "uncertainty raises evidence-seeking but does not decide answers"
+            ]
+          },
+          "evidence_gap": {
+            "positive": 0.9904,
+            "negative": 0.0,
+            "gain": 1.0,
+            "value": 0.9904,
+            "positive_components": {
+              "explicit_evidence_gap": {
+                "value": 0.72,
+                "weight": 0.36,
+                "contribution": 0.2592
+              },
+              "missing_modality": {
+                "value": 1.0,
+                "weight": 0.28,
+                "contribution": 0.28
+              },
+              "conflict_strength": {
+                "value": 0.64,
+                "weight": 0.22,
+                "contribution": 0.1408
+              },
+              "low_sensory_clarity": {
+                "value": 0.74,
+                "weight": 0.22,
+                "contribution": 0.1628
+              },
+              "low_grasp": {
+                "value": 0.82,
+                "weight": 0.18,
+                "contribution": 0.1476
+              }
+            },
+            "negative_components": {
+              "sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "evidence_gap is soft action material for resampling or recall"
+            ]
+          },
+          "quantity_grasp": {
+            "positive": 0.0,
+            "negative": 0.1024,
+            "gain": 1.0,
+            "value": 0.0,
+            "positive_components": {
+              "quantity_small_set_confidence": {
+                "value": 0.0,
+                "weight": 0.44,
+                "contribution": 0.0
+              },
+              "quantity_grounding": {
+                "value": 0.0,
+                "weight": 0.32,
+                "contribution": 0.0
+              },
+              "counting_progress": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "quantity_overflow": {
+                "value": 0.0,
+                "weight": 0.32,
+                "contribution": 0.0
+              },
+              "ambiguity": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              },
+              "conflict_strength": {
+                "value": 0.64,
+                "weight": 0.16,
+                "contribution": 0.1024
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "quantity_grasp is not a numeric answer"
+            ]
+          },
+          "step_closure": {
+            "positive": 0.1368,
+            "negative": 0.1104,
+            "gain": 1.0,
+            "value": 0.0264,
+            "positive_components": {
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.38,
+                "contribution": 0.0
+              },
+              "action_feedback_success": {
+                "value": 0.0,
+                "weight": 0.3,
+                "contribution": 0.0
+              },
+              "grasp": {
+                "value": 0.18,
+                "weight": 0.22,
+                "contribution": 0.0396
+              },
+              "low_mismatch": {
+                "value": 0.54,
+                "weight": 0.18,
+                "contribution": 0.0972
+              },
+              "counting_progress": {
+                "value": 0.0,
+                "weight": 0.1,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "mismatch_ratio": {
+                "value": 0.46,
+                "weight": 0.24,
+                "contribution": 0.1104
+              },
+              "residual_pressure": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "evidence_gap": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "step_closure can be overturned by later dissonance or punishment"
+            ]
+          },
+          "computation_pressure": {
+            "positive": 0.0,
+            "negative": 0.0144,
+            "gain": 1.0,
+            "value": 0.0,
+            "positive_components": {
+              "working_memory_load": {
+                "value": 0.0,
+                "weight": 0.28,
+                "contribution": 0.0
+              },
+              "operation_chain_length": {
+                "value": 0.0,
+                "weight": 0.24,
+                "contribution": 0.0
+              },
+              "quantity_overflow": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              },
+              "residual_pressure": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              },
+              "ambiguity": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "carry_borrow_pressure": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "step_closure_hint": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              },
+              "grasp": {
+                "value": 0.18,
+                "weight": 0.08,
+                "contribution": 0.0144
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "computation_pressure favors decomposition, reread, recompute, or wait"
+            ]
+          },
+          "sensory_clarity": {
+            "positive": 0.1176,
+            "negative": 0.3528,
+            "gain": 1.0,
+            "value": 0.0,
+            "positive_components": {
+              "visual_clarity": {
+                "value": 0.24,
+                "weight": 0.28,
+                "contribution": 0.0672
+              },
+              "audio_clarity": {
+                "value": 0.18,
+                "weight": 0.28,
+                "contribution": 0.0504
+              },
+              "focus_clarity": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "cross_modal_consistency": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "noise_level": {
+                "value": 0.58,
+                "weight": 0.2,
+                "contribution": 0.116
+              },
+              "missing_modality": {
+                "value": 1.0,
+                "weight": 0.16,
+                "contribution": 0.16
+              },
+              "conflict_strength": {
+                "value": 0.64,
+                "weight": 0.12,
+                "contribution": 0.0768
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "sensory_clarity is confidence material, not a truth oracle"
+            ]
+          }
+        }
+      },
+      "channels": {
+        "uncertainty": 0.4852,
+        "evidence_gap": 0.9904,
+        "quantity_grasp": 0.0,
+        "step_closure": 0.0264,
+        "computation_pressure": 0.0,
+        "sensory_clarity": 0.0
+      },
+      "item_labels": [
+        "feeling::uncertainty",
+        "feeling::evidence_gap"
+      ]
+    },
+    {
+      "case_id": "step_closed_after_reread",
+      "title": "步骤闭合: 回读后一致",
+      "plain": "行动后的预期证据命中、回读一致、反馈成功, 会产生步骤闭合感; 它只表示这一步可能完成, 后面仍可被现实反馈推翻。",
+      "features": {
+        "step_expected_evidence_hit": 0.9,
+        "action_feedback_success": 0.82,
+        "grasp": 0.76,
+        "low_grasp": 0.24,
+        "low_mismatch": 0.94,
+        "mismatch_ratio": 0.06,
+        "residual_pressure": 0.05,
+        "visual_clarity": 0.72,
+        "focus_clarity": 0.7
+      },
+      "trace": {
+        "schema_id": "cognitive_feeling_factory_trace/v1",
+        "source": "p1m2::step_closed_after_reread",
+        "tick_index": null,
+        "policy": "generic_feature_to_feeling_sa_soft_bias_not_answer_judge",
+        "channels": {
+          "uncertainty": 0.0,
+          "evidence_gap": 0.0,
+          "quantity_grasp": 0.108,
+          "step_closure": 0.902,
+          "computation_pressure": 0.0,
+          "sensory_clarity": 0.3556
+        },
+        "items": [
+          {
+            "sa_label": "feeling::quantity_grasp",
+            "display_text": "数量把握感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.108,
+            "cognitive_pressure": 0.108,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "quantity_grasp",
+              "feeling_value": 0.108,
+              "source": "p1m2::step_closed_after_reread",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.108,
+                "negative": 0.0,
+                "gain": 1.0,
+                "value": 0.108,
+                "positive_components": {
+                  "quantity_small_set_confidence": {
+                    "value": 0.0,
+                    "weight": 0.44,
+                    "contribution": 0.0
+                  },
+                  "quantity_grounding": {
+                    "value": 0.0,
+                    "weight": 0.32,
+                    "contribution": 0.0
+                  },
+                  "counting_progress": {
+                    "value": 0.0,
+                    "weight": 0.22,
+                    "contribution": 0.0
+                  },
+                  "step_expected_evidence_hit": {
+                    "value": 0.9,
+                    "weight": 0.12,
+                    "contribution": 0.108
+                  }
+                },
+                "negative_components": {
+                  "quantity_overflow": {
+                    "value": 0.0,
+                    "weight": 0.32,
+                    "contribution": 0.0
+                  },
+                  "ambiguity": {
+                    "value": 0.0,
+                    "weight": 0.14,
+                    "contribution": 0.0
+                  },
+                  "conflict_strength": {
+                    "value": 0.0,
+                    "weight": 0.16,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "quantity_grasp is not a numeric answer"
+                ]
+              }
+            }
+          },
+          {
+            "sa_label": "feeling::step_closure",
+            "display_text": "步骤闭合感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.902,
+            "cognitive_pressure": 0.902,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "step_closure",
+              "feeling_value": 0.902,
+              "source": "p1m2::step_closed_after_reread",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.9244,
+                "negative": 0.0224,
+                "gain": 1.0,
+                "value": 0.902,
+                "positive_components": {
+                  "step_expected_evidence_hit": {
+                    "value": 0.9,
+                    "weight": 0.38,
+                    "contribution": 0.342
+                  },
+                  "action_feedback_success": {
+                    "value": 0.82,
+                    "weight": 0.3,
+                    "contribution": 0.246
+                  },
+                  "grasp": {
+                    "value": 0.76,
+                    "weight": 0.22,
+                    "contribution": 0.1672
+                  },
+                  "low_mismatch": {
+                    "value": 0.94,
+                    "weight": 0.18,
+                    "contribution": 0.1692
+                  },
+                  "counting_progress": {
+                    "value": 0.0,
+                    "weight": 0.1,
+                    "contribution": 0.0
+                  }
+                },
+                "negative_components": {
+                  "mismatch_ratio": {
+                    "value": 0.06,
+                    "weight": 0.24,
+                    "contribution": 0.0144
+                  },
+                  "residual_pressure": {
+                    "value": 0.05,
+                    "weight": 0.16,
+                    "contribution": 0.008
+                  },
+                  "evidence_gap": {
+                    "value": 0.0,
+                    "weight": 0.14,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "step_closure can be overturned by later dissonance or punishment"
+                ]
+              }
+            }
+          },
+          {
+            "sa_label": "feeling::sensory_clarity",
+            "display_text": "感官清晰感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.3556,
+            "cognitive_pressure": 0.3556,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "sensory_clarity",
+              "feeling_value": 0.3556,
+              "source": "p1m2::step_closed_after_reread",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.3556,
+                "negative": 0.0,
+                "gain": 1.0,
+                "value": 0.3556,
+                "positive_components": {
+                  "visual_clarity": {
+                    "value": 0.72,
+                    "weight": 0.28,
+                    "contribution": 0.2016
+                  },
+                  "audio_clarity": {
+                    "value": 0.0,
+                    "weight": 0.28,
+                    "contribution": 0.0
+                  },
+                  "focus_clarity": {
+                    "value": 0.7,
+                    "weight": 0.22,
+                    "contribution": 0.154
+                  },
+                  "cross_modal_consistency": {
+                    "value": 0.0,
+                    "weight": 0.2,
+                    "contribution": 0.0
+                  }
+                },
+                "negative_components": {
+                  "noise_level": {
+                    "value": 0.0,
+                    "weight": 0.2,
+                    "contribution": 0.0
+                  },
+                  "missing_modality": {
+                    "value": 0.0,
+                    "weight": 0.16,
+                    "contribution": 0.0
+                  },
+                  "conflict_strength": {
+                    "value": 0.0,
+                    "weight": 0.12,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "sensory_clarity is confidence material, not a truth oracle"
+                ]
+              }
+            }
+          }
+        ],
+        "features": {
+          "action_feedback_success": 0.82,
+          "focus_clarity": 0.7,
+          "grasp": 0.76,
+          "low_grasp": 0.24,
+          "low_mismatch": 0.94,
+          "mismatch_ratio": 0.06,
+          "residual_pressure": 0.05,
+          "step_expected_evidence_hit": 0.9,
+          "visual_clarity": 0.72
+        },
+        "spec_traces": {
+          "uncertainty": {
+            "positive": 0.0954,
+            "negative": 0.2448,
+            "gain": 1.0,
+            "value": 0.0,
+            "positive_components": {
+              "mismatch_ratio": {
+                "value": 0.06,
+                "weight": 0.32,
+                "contribution": 0.0192
+              },
+              "low_grasp": {
+                "value": 0.24,
+                "weight": 0.28,
+                "contribution": 0.0672
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "ambiguity": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "residual_pressure": {
+                "value": 0.05,
+                "weight": 0.18,
+                "contribution": 0.009
+              },
+              "evidence_gap": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "grasp": {
+                "value": 0.76,
+                "weight": 0.18,
+                "contribution": 0.1368
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.9,
+                "weight": 0.12,
+                "contribution": 0.108
+              },
+              "sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.08,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "uncertainty raises evidence-seeking but does not decide answers"
+            ]
+          },
+          "evidence_gap": {
+            "positive": 0.0432,
+            "negative": 0.108,
+            "gain": 1.0,
+            "value": 0.0,
+            "positive_components": {
+              "explicit_evidence_gap": {
+                "value": 0.0,
+                "weight": 0.36,
+                "contribution": 0.0
+              },
+              "missing_modality": {
+                "value": 0.0,
+                "weight": 0.28,
+                "contribution": 0.0
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "low_sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "low_grasp": {
+                "value": 0.24,
+                "weight": 0.18,
+                "contribution": 0.0432
+              }
+            },
+            "negative_components": {
+              "sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.9,
+                "weight": 0.12,
+                "contribution": 0.108
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "evidence_gap is soft action material for resampling or recall"
+            ]
+          },
+          "quantity_grasp": {
+            "positive": 0.108,
+            "negative": 0.0,
+            "gain": 1.0,
+            "value": 0.108,
+            "positive_components": {
+              "quantity_small_set_confidence": {
+                "value": 0.0,
+                "weight": 0.44,
+                "contribution": 0.0
+              },
+              "quantity_grounding": {
+                "value": 0.0,
+                "weight": 0.32,
+                "contribution": 0.0
+              },
+              "counting_progress": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.9,
+                "weight": 0.12,
+                "contribution": 0.108
+              }
+            },
+            "negative_components": {
+              "quantity_overflow": {
+                "value": 0.0,
+                "weight": 0.32,
+                "contribution": 0.0
+              },
+              "ambiguity": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "quantity_grasp is not a numeric answer"
+            ]
+          },
+          "step_closure": {
+            "positive": 0.9244,
+            "negative": 0.0224,
+            "gain": 1.0,
+            "value": 0.902,
+            "positive_components": {
+              "step_expected_evidence_hit": {
+                "value": 0.9,
+                "weight": 0.38,
+                "contribution": 0.342
+              },
+              "action_feedback_success": {
+                "value": 0.82,
+                "weight": 0.3,
+                "contribution": 0.246
+              },
+              "grasp": {
+                "value": 0.76,
+                "weight": 0.22,
+                "contribution": 0.1672
+              },
+              "low_mismatch": {
+                "value": 0.94,
+                "weight": 0.18,
+                "contribution": 0.1692
+              },
+              "counting_progress": {
+                "value": 0.0,
+                "weight": 0.1,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "mismatch_ratio": {
+                "value": 0.06,
+                "weight": 0.24,
+                "contribution": 0.0144
+              },
+              "residual_pressure": {
+                "value": 0.05,
+                "weight": 0.16,
+                "contribution": 0.008
+              },
+              "evidence_gap": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "step_closure can be overturned by later dissonance or punishment"
+            ]
+          },
+          "computation_pressure": {
+            "positive": 0.009,
+            "negative": 0.0608,
+            "gain": 1.0,
+            "value": 0.0,
+            "positive_components": {
+              "working_memory_load": {
+                "value": 0.0,
+                "weight": 0.28,
+                "contribution": 0.0
+              },
+              "operation_chain_length": {
+                "value": 0.0,
+                "weight": 0.24,
+                "contribution": 0.0
+              },
+              "quantity_overflow": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              },
+              "residual_pressure": {
+                "value": 0.05,
+                "weight": 0.18,
+                "contribution": 0.009
+              },
+              "ambiguity": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "carry_borrow_pressure": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "step_closure_hint": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              },
+              "grasp": {
+                "value": 0.76,
+                "weight": 0.08,
+                "contribution": 0.0608
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "computation_pressure favors decomposition, reread, recompute, or wait"
+            ]
+          },
+          "sensory_clarity": {
+            "positive": 0.3556,
+            "negative": 0.0,
+            "gain": 1.0,
+            "value": 0.3556,
+            "positive_components": {
+              "visual_clarity": {
+                "value": 0.72,
+                "weight": 0.28,
+                "contribution": 0.2016
+              },
+              "audio_clarity": {
+                "value": 0.0,
+                "weight": 0.28,
+                "contribution": 0.0
+              },
+              "focus_clarity": {
+                "value": 0.7,
+                "weight": 0.22,
+                "contribution": 0.154
+              },
+              "cross_modal_consistency": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "noise_level": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              },
+              "missing_modality": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "sensory_clarity is confidence material, not a truth oracle"
+            ]
+          }
+        }
+      },
+      "channels": {
+        "uncertainty": 0.0,
+        "evidence_gap": 0.0,
+        "quantity_grasp": 0.108,
+        "step_closure": 0.902,
+        "computation_pressure": 0.0,
+        "sensory_clarity": 0.3556
+      },
+      "item_labels": [
+        "feeling::quantity_grasp",
+        "feeling::step_closure",
+        "feeling::sensory_clarity"
+      ]
+    },
+    {
+      "case_id": "noisy_sensory_unclear",
+      "title": "感官不清晰: 需要重新采样",
+      "plain": "噪声高、视焦点不清或音频含混时, 感官清晰感下降, 证据缺口上升。",
+      "features": {
+        "visual_clarity": 0.2,
+        "audio_clarity": 0.22,
+        "focus_clarity": 0.16,
+        "noise_level": 0.76,
+        "missing_modality": 0.4,
+        "low_sensory_clarity": 0.84,
+        "explicit_evidence_gap": 0.4,
+        "grasp": 0.26,
+        "low_grasp": 0.74,
+        "ambiguity": 0.48
+      },
+      "trace": {
+        "schema_id": "cognitive_feeling_factory_trace/v1",
+        "source": "p1m2::noisy_sensory_unclear",
+        "tick_index": null,
+        "policy": "generic_feature_to_feeling_sa_soft_bias_not_answer_judge",
+        "channels": {
+          "uncertainty": 0.266,
+          "evidence_gap": 0.574,
+          "quantity_grasp": 0.0,
+          "step_closure": 0.0572,
+          "computation_pressure": 0.056,
+          "sensory_clarity": 0.0
+        },
+        "items": [
+          {
+            "sa_label": "feeling::uncertainty",
+            "display_text": "不确定感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.266,
+            "cognitive_pressure": 0.266,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "uncertainty",
+              "feeling_value": 0.266,
+              "source": "p1m2::noisy_sensory_unclear",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.3128,
+                "negative": 0.0468,
+                "gain": 1.0,
+                "value": 0.266,
+                "positive_components": {
+                  "mismatch_ratio": {
+                    "value": 0.0,
+                    "weight": 0.32,
+                    "contribution": 0.0
+                  },
+                  "low_grasp": {
+                    "value": 0.74,
+                    "weight": 0.28,
+                    "contribution": 0.2072
+                  },
+                  "conflict_strength": {
+                    "value": 0.0,
+                    "weight": 0.22,
+                    "contribution": 0.0
+                  },
+                  "ambiguity": {
+                    "value": 0.48,
+                    "weight": 0.22,
+                    "contribution": 0.1056
+                  },
+                  "residual_pressure": {
+                    "value": 0.0,
+                    "weight": 0.18,
+                    "contribution": 0.0
+                  },
+                  "evidence_gap": {
+                    "value": 0.0,
+                    "weight": 0.18,
+                    "contribution": 0.0
+                  }
+                },
+                "negative_components": {
+                  "grasp": {
+                    "value": 0.26,
+                    "weight": 0.18,
+                    "contribution": 0.0468
+                  },
+                  "step_expected_evidence_hit": {
+                    "value": 0.0,
+                    "weight": 0.12,
+                    "contribution": 0.0
+                  },
+                  "sensory_clarity": {
+                    "value": 0.0,
+                    "weight": 0.08,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "uncertainty raises evidence-seeking but does not decide answers"
+                ]
+              }
+            }
+          },
+          {
+            "sa_label": "feeling::evidence_gap",
+            "display_text": "证据缺口感",
+            "source_type": "cognitive_feeling_factory",
+            "family": "cognitive_feeling",
+            "real_energy": 0.574,
+            "cognitive_pressure": 0.574,
+            "anchor_meta": {
+              "schema_id": "cognitive_feeling_factory_item/v1",
+              "feeling_key": "evidence_gap",
+              "feeling_value": 0.574,
+              "source": "p1m2::noisy_sensory_unclear",
+              "tick_index": null,
+              "policy": "non_answer_judge_soft_state_material",
+              "meaning": "soft_state_material_not_answer_or_action_judge",
+              "non_answer_judge": true,
+              "soft_state_material": true,
+              "components": {
+                "positive": 0.574,
+                "negative": 0.0,
+                "gain": 1.0,
+                "value": 0.574,
+                "positive_components": {
+                  "explicit_evidence_gap": {
+                    "value": 0.4,
+                    "weight": 0.36,
+                    "contribution": 0.144
+                  },
+                  "missing_modality": {
+                    "value": 0.4,
+                    "weight": 0.28,
+                    "contribution": 0.112
+                  },
+                  "conflict_strength": {
+                    "value": 0.0,
+                    "weight": 0.22,
+                    "contribution": 0.0
+                  },
+                  "low_sensory_clarity": {
+                    "value": 0.84,
+                    "weight": 0.22,
+                    "contribution": 0.1848
+                  },
+                  "low_grasp": {
+                    "value": 0.74,
+                    "weight": 0.18,
+                    "contribution": 0.1332
+                  }
+                },
+                "negative_components": {
+                  "sensory_clarity": {
+                    "value": 0.0,
+                    "weight": 0.16,
+                    "contribution": 0.0
+                  },
+                  "step_expected_evidence_hit": {
+                    "value": 0.0,
+                    "weight": 0.12,
+                    "contribution": 0.0
+                  }
+                },
+                "policy": "non_answer_judge_soft_state_material",
+                "notes": [
+                  "evidence_gap is soft action material for resampling or recall"
+                ]
+              }
+            }
+          }
+        ],
+        "features": {
+          "ambiguity": 0.48,
+          "audio_clarity": 0.22,
+          "explicit_evidence_gap": 0.4,
+          "focus_clarity": 0.16,
+          "grasp": 0.26,
+          "low_grasp": 0.74,
+          "low_sensory_clarity": 0.84,
+          "missing_modality": 0.4,
+          "noise_level": 0.76,
+          "visual_clarity": 0.2
+        },
+        "spec_traces": {
+          "uncertainty": {
+            "positive": 0.3128,
+            "negative": 0.0468,
+            "gain": 1.0,
+            "value": 0.266,
+            "positive_components": {
+              "mismatch_ratio": {
+                "value": 0.0,
+                "weight": 0.32,
+                "contribution": 0.0
+              },
+              "low_grasp": {
+                "value": 0.74,
+                "weight": 0.28,
+                "contribution": 0.2072
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "ambiguity": {
+                "value": 0.48,
+                "weight": 0.22,
+                "contribution": 0.1056
+              },
+              "residual_pressure": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              },
+              "evidence_gap": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "grasp": {
+                "value": 0.26,
+                "weight": 0.18,
+                "contribution": 0.0468
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              },
+              "sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.08,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "uncertainty raises evidence-seeking but does not decide answers"
+            ]
+          },
+          "evidence_gap": {
+            "positive": 0.574,
+            "negative": 0.0,
+            "gain": 1.0,
+            "value": 0.574,
+            "positive_components": {
+              "explicit_evidence_gap": {
+                "value": 0.4,
+                "weight": 0.36,
+                "contribution": 0.144
+              },
+              "missing_modality": {
+                "value": 0.4,
+                "weight": 0.28,
+                "contribution": 0.112
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "low_sensory_clarity": {
+                "value": 0.84,
+                "weight": 0.22,
+                "contribution": 0.1848
+              },
+              "low_grasp": {
+                "value": 0.74,
+                "weight": 0.18,
+                "contribution": 0.1332
+              }
+            },
+            "negative_components": {
+              "sensory_clarity": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "evidence_gap is soft action material for resampling or recall"
+            ]
+          },
+          "quantity_grasp": {
+            "positive": 0.0,
+            "negative": 0.0672,
+            "gain": 1.0,
+            "value": 0.0,
+            "positive_components": {
+              "quantity_small_set_confidence": {
+                "value": 0.0,
+                "weight": 0.44,
+                "contribution": 0.0
+              },
+              "quantity_grounding": {
+                "value": 0.0,
+                "weight": 0.32,
+                "contribution": 0.0
+              },
+              "counting_progress": {
+                "value": 0.0,
+                "weight": 0.22,
+                "contribution": 0.0
+              },
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "quantity_overflow": {
+                "value": 0.0,
+                "weight": 0.32,
+                "contribution": 0.0
+              },
+              "ambiguity": {
+                "value": 0.48,
+                "weight": 0.14,
+                "contribution": 0.0672
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "quantity_grasp is not a numeric answer"
+            ]
+          },
+          "step_closure": {
+            "positive": 0.0572,
+            "negative": 0.0,
+            "gain": 1.0,
+            "value": 0.0572,
+            "positive_components": {
+              "step_expected_evidence_hit": {
+                "value": 0.0,
+                "weight": 0.38,
+                "contribution": 0.0
+              },
+              "action_feedback_success": {
+                "value": 0.0,
+                "weight": 0.3,
+                "contribution": 0.0
+              },
+              "grasp": {
+                "value": 0.26,
+                "weight": 0.22,
+                "contribution": 0.0572
+              },
+              "low_mismatch": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              },
+              "counting_progress": {
+                "value": 0.0,
+                "weight": 0.1,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "mismatch_ratio": {
+                "value": 0.0,
+                "weight": 0.24,
+                "contribution": 0.0
+              },
+              "residual_pressure": {
+                "value": 0.0,
+                "weight": 0.16,
+                "contribution": 0.0
+              },
+              "evidence_gap": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "step_closure can be overturned by later dissonance or punishment"
+            ]
+          },
+          "computation_pressure": {
+            "positive": 0.0768,
+            "negative": 0.0208,
+            "gain": 1.0,
+            "value": 0.056,
+            "positive_components": {
+              "working_memory_load": {
+                "value": 0.0,
+                "weight": 0.28,
+                "contribution": 0.0
+              },
+              "operation_chain_length": {
+                "value": 0.0,
+                "weight": 0.24,
+                "contribution": 0.0
+              },
+              "quantity_overflow": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              },
+              "residual_pressure": {
+                "value": 0.0,
+                "weight": 0.18,
+                "contribution": 0.0
+              },
+              "ambiguity": {
+                "value": 0.48,
+                "weight": 0.16,
+                "contribution": 0.0768
+              },
+              "carry_borrow_pressure": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "step_closure_hint": {
+                "value": 0.0,
+                "weight": 0.14,
+                "contribution": 0.0
+              },
+              "grasp": {
+                "value": 0.26,
+                "weight": 0.08,
+                "contribution": 0.0208
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "computation_pressure favors decomposition, reread, recompute, or wait"
+            ]
+          },
+          "sensory_clarity": {
+            "positive": 0.1528,
+            "negative": 0.216,
+            "gain": 1.0,
+            "value": 0.0,
+            "positive_components": {
+              "visual_clarity": {
+                "value": 0.2,
+                "weight": 0.28,
+                "contribution": 0.056
+              },
+              "audio_clarity": {
+                "value": 0.22,
+                "weight": 0.28,
+                "contribution": 0.0616
+              },
+              "focus_clarity": {
+                "value": 0.16,
+                "weight": 0.22,
+                "contribution": 0.0352
+              },
+              "cross_modal_consistency": {
+                "value": 0.0,
+                "weight": 0.2,
+                "contribution": 0.0
+              }
+            },
+            "negative_components": {
+              "noise_level": {
+                "value": 0.76,
+                "weight": 0.2,
+                "contribution": 0.152
+              },
+              "missing_modality": {
+                "value": 0.4,
+                "weight": 0.16,
+                "contribution": 0.064
+              },
+              "conflict_strength": {
+                "value": 0.0,
+                "weight": 0.12,
+                "contribution": 0.0
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "sensory_clarity is confidence material, not a truth oracle"
+            ]
+          }
+        }
+      },
+      "channels": {
+        "uncertainty": 0.266,
+        "evidence_gap": 0.574,
+        "quantity_grasp": 0.0,
+        "step_closure": 0.0572,
+        "computation_pressure": 0.056,
+        "sensory_clarity": 0.0
+      },
+      "item_labels": [
+        "feeling::uncertainty",
+        "feeling::evidence_gap"
+      ]
+    }
+  ],
+  "custom_spec_trace": {
+    "schema_id": "cognitive_feeling_factory_trace/v1",
+    "source": "p1m2::custom_tool",
+    "tick_index": null,
+    "policy": "generic_feature_to_feeling_sa_soft_bias_not_answer_judge",
+    "channels": {
+      "tool_safety_grasp": 0.8088
+    },
+    "items": [
+      {
+        "sa_label": "feeling::tool_safety_grasp",
+        "display_text": "工具安全把握感",
+        "source_type": "cognitive_feeling_factory",
+        "family": "cognitive_feeling",
+        "real_energy": 0.8088,
+        "cognitive_pressure": 0.8088,
+        "anchor_meta": {
+          "schema_id": "cognitive_feeling_factory_item/v1",
+          "feeling_key": "tool_safety_grasp",
+          "feeling_value": 0.8088,
+          "source": "p1m2::custom_tool",
+          "tick_index": null,
+          "policy": "non_answer_judge_soft_state_material",
+          "meaning": "soft_state_material_not_answer_or_action_judge",
+          "non_answer_judge": true,
+          "soft_state_material": true,
+          "components": {
+            "positive": 0.848,
+            "negative": 0.0392,
+            "gain": 1.0,
+            "value": 0.8088,
+            "positive_components": {
+              "tool_scope_known": {
+                "value": 0.88,
+                "weight": 0.44,
+                "contribution": 0.3872
+              },
+              "sandbox_visible": {
+                "value": 0.82,
+                "weight": 0.34,
+                "contribution": 0.2788
+              },
+              "permission_feedback_ok": {
+                "value": 0.7,
+                "weight": 0.26,
+                "contribution": 0.182
+              }
+            },
+            "negative_components": {
+              "dangerous_button_visible": {
+                "value": 0.04,
+                "weight": 0.42,
+                "contribution": 0.0168
+              },
+              "unknown_target": {
+                "value": 0.08,
+                "weight": 0.28,
+                "contribution": 0.0224
+              }
+            },
+            "policy": "non_answer_judge_soft_state_material",
+            "notes": [
+              "custom domain feeling added by spec data, not controller code"
+            ]
+          }
+        }
+      }
+    ],
+    "features": {
+      "dangerous_button_visible": 0.04,
+      "permission_feedback_ok": 0.7,
+      "sandbox_visible": 0.82,
+      "tool_scope_known": 0.88,
+      "unknown_target": 0.08
+    },
+    "spec_traces": {
+      "tool_safety_grasp": {
+        "positive": 0.848,
+        "negative": 0.0392,
+        "gain": 1.0,
+        "value": 0.8088,
+        "positive_components": {
+          "tool_scope_known": {
+            "value": 0.88,
+            "weight": 0.44,
+            "contribution": 0.3872
+          },
+          "sandbox_visible": {
+            "value": 0.82,
+            "weight": 0.34,
+            "contribution": 0.2788
+          },
+          "permission_feedback_ok": {
+            "value": 0.7,
+            "weight": 0.26,
+            "contribution": 0.182
+          }
+        },
+        "negative_components": {
+          "dangerous_button_visible": {
+            "value": 0.04,
+            "weight": 0.42,
+            "contribution": 0.0168
+          },
+          "unknown_target": {
+            "value": 0.08,
+            "weight": 0.28,
+            "contribution": 0.0224
+          }
+        },
+        "policy": "non_answer_judge_soft_state_material",
+        "notes": [
+          "custom domain feeling added by spec data, not controller code"
+        ]
+      }
+    }
+  },
+  "channel_probe": {
+    "schema_id": "p1m2_channel_probe/v1",
+    "channels": {
+      "surprise": 0.196,
+      "coherence": 0.7633,
+      "dissonance": 0.0501,
+      "correctness": 0.9078,
+      "grasp": 0.759,
+      "expectation": 0.5539,
+      "pressure": 0.0448,
+      "uncertainty": 0.0,
+      "evidence_gap": 0.0,
+      "quantity_grasp": 0.8999,
+      "step_closure": 0.9254,
+      "computation_pressure": 0.0,
+      "sensory_clarity": 0.4644
+    },
+    "factory_channels": {
+      "uncertainty": 0.0,
+      "evidence_gap": 0.0,
+      "quantity_grasp": 0.8999,
+      "step_closure": 0.9254,
+      "computation_pressure": 0.0,
+      "sensory_clarity": 0.4644
+    },
+    "item_labels": [
+      "feeling::surprise",
+      "feeling::coherence",
+      "feeling::correctness",
+      "feeling::grasp",
+      "feeling::expectation",
+      "feeling::quantity_grasp",
+      "feeling::step_closure",
+      "feeling::sensory_clarity"
+    ],
+    "factory_policy": "generic_feature_to_feeling_sa_soft_bias_not_answer_judge"
+  },
+  "plain_explanation": {
+    "for_beginner": "这一步像给 AP 装了一个通用的自我状态表达接口。它不会告诉 AP 答案, 只告诉 AP 现在像是有把握、没证据、算得累、步骤好像闭合、看听是否清楚。",
+    "for_developer": "领域系统只要提供 features 和 spec, 工厂就能输出 bounded feeling SA。AP core 仍通过状态池、召回、planner 和反馈学习使用这些 SA。",
+    "paper_note": "该接口可作为论文中“显式隐变量接口”的例子: AP 不把隐变量隐藏在黑箱向量里, 而是以可审计、可学习、非裁决性的 SA 形式暴露。"
+  },
+  "recommendation": {
+    "next_step": "Math-0 数字/数量/顺序积木",
+    "reason": "P1-M-2 已提供数量把握、计算压力、步骤闭合等通用隐变量底座, 可以开始做受控数学基础课程。"
+  },
+  "summary": {
+    "passed": true,
+    "pass_conditions": {
+      "design_cold_save_exists": true,
+      "self_review_cold_save_exists": true,
+      "small_quantity_has_quantity_grasp": true,
+      "large_quantity_has_computation_pressure": true,
+      "missing_evidence_has_gap_and_uncertainty": true,
+      "closed_step_has_closure": true,
+      "noisy_sensory_lowers_clarity_and_raises_gap": true,
+      "custom_spec_extends_without_controller_branch": true,
+      "channel_probe_integrates_factory_items": true,
+      "non_answer_judge_boundary_present": true,
+      "no_secret_or_bad_encoding": true
+    },
+    "next_step": "Math-0"
+  },
+  "output_paths": {
+    "json": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m2_cognitive_feeling_factory\\p1m2_cognitive_feeling_factory_latest.json",
+    "html": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m2_cognitive_feeling_factory\\APV21_P1M2_cognitive_feeling_factory.html",
+    "markdown": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m2_cognitive_feeling_factory\\APV21_P1M2_cognitive_feeling_factory.md",
+    "summary_png": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m2_cognitive_feeling_factory\\APV21_P1M2_summary.png",
+    "final_report": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m2_cognitive_feeling_factory\\P1M2_FINAL_REPORT.md"
+  }
+}

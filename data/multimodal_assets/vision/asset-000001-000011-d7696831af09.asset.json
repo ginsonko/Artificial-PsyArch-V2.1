@@ -1,0 +1,37 @@
+{
+  "asset_id": "asset-000001-000011-d7696831af09",
+  "asset_type": "vision_object_proxy",
+  "fidelity_level": "low",
+  "focus_distance": 0.8757,
+  "modality": "vision",
+  "payload_ref": {
+    "byte_length": 304,
+    "encoding": "json",
+    "path": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\data\\multimodal_assets\\vision\\asset-000001-000011-d7696831af09.json",
+    "sha256": "d7696831af09fc6cffb184486984ea70466ab5299c16cf57bdbd8144fe8fc4a0",
+    "storage_tier": "disk_hot_cache",
+    "store": "multimodal_asset_store"
+  },
+  "retention_policy": {
+    "kind": "tick_window",
+    "ticks": 256
+  },
+  "schema_id": "multimodal_evidence_asset/v1",
+  "scope": "object",
+  "summary_features": {
+    "bbox_norm": [
+      0.5188,
+      0.5062,
+      0.25,
+      0.6625
+    ],
+    "mean_rgb": [
+      0.4274,
+      0.4274,
+      0.4274
+    ],
+    "salience": 0.1243,
+    "slot": 0
+  },
+  "tick_index": 1
+}

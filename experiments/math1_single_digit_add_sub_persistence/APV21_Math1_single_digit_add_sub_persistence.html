@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 Math-1 单位数加减与技能持久化</title>
+  <style>
+    :root { --ink:#17212b; --muted:#5d6f82; --line:#d8e2ea; --paper:#f6f8fb; --panel:#fff; --green:#176f62; --red:#b54444; --blue:#2f5f91; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:38px 44px; background:#eef5f3; border-bottom:1px solid var(--line); }
+    main { max-width:1320px; margin:0 auto; padding:24px; }
+    h1 { margin:0 0 12px; font-size:36px; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:24px; letter-spacing:0; }
+    h3 { margin:0 0 8px; font-size:19px; letter-spacing:0; }
+    p, li { line-height:1.76; }
+    .lead { max-width:1080px; font-size:18px; color:#34495d; }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .metric b { display:block; font-size:22px; color:var(--green); margin-top:8px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+    .bar { display:grid; grid-template-columns:155px 1fr 58px; gap:8px; align-items:center; margin:8px 0; font-size:14px; }
+    .bar b { height:10px; min-width:2px; background:var(--blue); border-radius:4px; }
+    code { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    li b.pass { float:right; color:var(--green); }
+    li b.fail { float:right; color:var(--red); }
+    @media (max-width: 980px) { .metrics,.grid { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 Math-1: 单位数加减与技能持久化</h1>
+  <p class="lead">Math-1 验证单位数无进位/无借位加减可以由 Math-0 积木、operation schema、带参数 count_step 组合完成, 并能持久化为冷启动可复用经验包。</p>
+  <div class="metrics">
+    <div class="metric">总体验收<b>PASS</b></div>
+    <div class="metric">冷启动小测<b>5/5</b></div>
+    <div class="metric">经验包<b>persisted</b></div>
+    <div class="metric">下一步<b>Math-2</b></div>
+  </div>
+</header>
+<main>
+  <section class="panel"><h2>给小白看的解释</h2><p>这一步像小孩学会了数轴上的加减: 加法就是往后数几步, 减法就是往前数几步。学完后把这个数数方法存下来, 下次不用老师重教。</p><p>持久化包没有保存题目到答案的表。冷启动时只加载数字顺序、加减操作模式和 count_step 行动经验, 然后按题目一步步数出来。</p><p>边界: 这仍然不是完整小学数学, 只是受控 0-5 范围的基础技能持久化证据。</p><p><b>复用</b>: <code>Skill Scaffold Protocol v2</code> / <code>CognitiveFeelingFactory</code> / <code>math_skill_experience_package/v1</code>。</p></section>
+  <section class="panel"><h2>持久化包</h2><p><b>路径</b>: <code>H:\AP原型实验第二期\APV2.1版本原型测试\experiments\math1_single_digit_add_sub_persistence\math1_skill_experience_package.json</code></p><p><b>策略</b>: <code>persisted_skill_experience_process_only</code>; cold_start_training_replayed=<code>False</code></p></section>
+  <section class="panel"><h2>冷启动 teacher-off 连续 tick 证据</h2><div class="grid">
+            <article class='card'>
+              <h3>冷启动: 1 + 3</h3>
+              <p><b>题目</b>: 1 + 3 -> <b>输出</b>: 4 / 正确</p>
+              <p><b>schema</b>: <code>operation_schema::add_by_count_forward</code>; count_step=3</p>
+              <div class='bar'><span>computation_pressure</span><b style='width:38%'></b><em>0.3839</em></div><div class='bar'><span>evidence_gap</span><b style='width:8%'></b><em>0.0855</em></div><div class='bar'><span>quantity_grasp</span><b style='width:66%'></b><em>0.666</em></div><div class='bar'><span>step_closure</span><b style='width:22%'></b><em>0.2251</em></div><div class='bar'><span>uncertainty</span><b style='width:13%'></b><em>0.1346</em></div>
+              <ol><li><code>tick 200</code> perceive_arithmetic_prompt</li><li><code>tick 201</code> recall_persisted_operation_schema</li><li><code>tick 202</code> derive_cognitive_feelings</li><li><code>tick 203</code> execute_parameterized_count_step</li><li><code>tick 204</code> execute_parameterized_count_step</li><li><code>tick 205</code> execute_parameterized_count_step</li><li><code>tick 206</code> write_digit_candidate</li><li><code>tick 207</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>冷启动: 2 + 3</h3>
+              <p><b>题目</b>: 2 + 3 -> <b>输出</b>: 5 / 正确</p>
+              <p><b>schema</b>: <code>operation_schema::add_by_count_forward</code>; count_step=3</p>
+              <div class='bar'><span>computation_pressure</span><b style='width:38%'></b><em>0.3839</em></div><div class='bar'><span>evidence_gap</span><b style='width:8%'></b><em>0.0855</em></div><div class='bar'><span>quantity_grasp</span><b style='width:66%'></b><em>0.666</em></div><div class='bar'><span>step_closure</span><b style='width:22%'></b><em>0.2251</em></div><div class='bar'><span>uncertainty</span><b style='width:13%'></b><em>0.1346</em></div>
+              <ol><li><code>tick 230</code> perceive_arithmetic_prompt</li><li><code>tick 231</code> recall_persisted_operation_schema</li><li><code>tick 232</code> derive_cognitive_feelings</li><li><code>tick 233</code> execute_parameterized_count_step</li><li><code>tick 234</code> execute_parameterized_count_step</li><li><code>tick 235</code> execute_parameterized_count_step</li><li><code>tick 236</code> write_digit_candidate</li><li><code>tick 237</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>冷启动: 5 - 3</h3>
+              <p><b>题目</b>: 5 - 3 -> <b>输出</b>: 2 / 正确</p>
+              <p><b>schema</b>: <code>operation_schema::subtract_by_count_backward</code>; count_step=3</p>
+              <div class='bar'><span>computation_pressure</span><b style='width:38%'></b><em>0.3839</em></div><div class='bar'><span>evidence_gap</span><b style='width:8%'></b><em>0.0855</em></div><div class='bar'><span>quantity_grasp</span><b style='width:66%'></b><em>0.666</em></div><div class='bar'><span>step_closure</span><b style='width:22%'></b><em>0.2251</em></div><div class='bar'><span>uncertainty</span><b style='width:13%'></b><em>0.1346</em></div>
+              <ol><li><code>tick 260</code> perceive_arithmetic_prompt</li><li><code>tick 261</code> recall_persisted_operation_schema</li><li><code>tick 262</code> derive_cognitive_feelings</li><li><code>tick 263</code> execute_parameterized_count_step</li><li><code>tick 264</code> execute_parameterized_count_step</li><li><code>tick 265</code> execute_parameterized_count_step</li><li><code>tick 266</code> write_digit_candidate</li><li><code>tick 267</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>冷启动: 3 + 2</h3>
+              <p><b>题目</b>: 3 + 2 -> <b>输出</b>: 5 / 正确</p>
+              <p><b>schema</b>: <code>operation_schema::add_by_count_forward</code>; count_step=2</p>
+              <div class='bar'><span>computation_pressure</span><b style='width:25%'></b><em>0.259</em></div><div class='bar'><span>quantity_grasp</span><b style='width:66%'></b><em>0.666</em></div><div class='bar'><span>step_closure</span><b style='width:25%'></b><em>0.2514</em></div><div class='bar'><span>uncertainty</span><b style='width:9%'></b><em>0.0912</em></div>
+              <ol><li><code>tick 290</code> perceive_arithmetic_prompt</li><li><code>tick 291</code> recall_persisted_operation_schema</li><li><code>tick 292</code> derive_cognitive_feelings</li><li><code>tick 293</code> execute_parameterized_count_step</li><li><code>tick 294</code> execute_parameterized_count_step</li><li><code>tick 295</code> write_digit_candidate</li><li><code>tick 296</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>冷启动: 5 - 4</h3>
+              <p><b>题目</b>: 5 - 4 -> <b>输出</b>: 1 / 正确</p>
+              <p><b>schema</b>: <code>operation_schema::subtract_by_count_backward</code>; count_step=4</p>
+              <div class='bar'><span>computation_pressure</span><b style='width:50%'></b><em>0.5088</em></div><div class='bar'><span>evidence_gap</span><b style='width:9%'></b><em>0.0972</em></div><div class='bar'><span>quantity_grasp</span><b style='width:66%'></b><em>0.666</em></div><div class='bar'><span>step_closure</span><b style='width:19%'></b><em>0.1988</em></div><div class='bar'><span>uncertainty</span><b style='width:17%'></b><em>0.178</em></div>
+              <ol><li><code>tick 320</code> perceive_arithmetic_prompt</li><li><code>tick 321</code> recall_persisted_operation_schema</li><li><code>tick 322</code> derive_cognitive_feelings</li><li><code>tick 323</code> execute_parameterized_count_step</li><li><code>tick 324</code> execute_parameterized_count_step</li><li><code>tick 325</code> execute_parameterized_count_step</li><li><code>tick 326</code> execute_parameterized_count_step</li><li><code>tick 327</code> write_digit_candidate</li><li><code>tick 328</code> reread_and_step_closure</li></ol>
+            </article>
+            </div></section>
+  <section class="panel"><h2>哲学护栏</h2><ul><li>通用为主: 加减法只是 operation schema + count_step 的组合, 不改 AP core。</li><li>all-SA: 数字、操作符、operation schema、行动参数、反馈、认知感受都是状态场材料。</li><li>soft bias: 教师训练只塑形经验; 冷启动 teacher-off 不给提示。</li><li>teacher-off: 冷启动小测零 state_items、零 action_biases、零 feedback。</li><li>persistence boundary: 持久化保存技能经验包, 不是题目答案表。</li><li>non_answer_judge: 感受通道只提供把握/压力/闭合材料, 不计算答案。</li><li>parameterized action: 每一步 count_step 保留 direction/from/to/step_index。</li></ul></section>
+  <section class="panel"><h2>自检</h2><ul><li><code>design_cold_save_exists</code><b class="pass">PASS</b></li><li><code>self_review_cold_save_exists</code><b class="pass">PASS</b></li><li><code>final_report_cold_save_exists</code><b class="pass">PASS</b></li><li><code>uses_skill_scaffold_protocol_v2</code><b class="pass">PASS</b></li><li><code>uses_cognitive_feeling_factory</code><b class="pass">PASS</b></li><li><code>experience_package_persisted</code><b class="pass">PASS</b></li><li><code>cold_start_did_not_retrain</code><b class="pass">PASS</b></li><li><code>teacher_off_protocol_emits_zero_signal</code><b class="pass">PASS</b></li><li><code>teacher_off_probe_signals_are_empty</code><b class="pass">PASS</b></li><li><code>cold_teacher_off_probes_all_correct</code><b class="pass">PASS</b></li><li><code>cold_probes_are_not_training_examples</code><b class="pass">PASS</b></li><li><code>count_steps_equal_operand</code><b class="pass">PASS</b></li><li><code>three_or_more_step_pressure_present</code><b class="pass">PASS</b></li><li><code>closure_has_step_closure</code><b class="pass">PASS</b></li><li><code>no_problem_answer_table</code><b class="pass">PASS</b></li><li><code>no_teacher_answer_leakage_terms</code><b class="pass">PASS</b></li><li><code>philosophy_terms_present</code><b class="pass">PASS</b></li><li><code>no_secret_or_bad_encoding</code><b class="pass">PASS</b></li></ul></section>
+</main>
+</body>
+</html>

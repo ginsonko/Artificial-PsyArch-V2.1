@@ -1,0 +1,710 @@
+{
+  "schema_id": "longrun5_temporal_applicability_dashboard/v1",
+  "cognition_feedback": "none",
+  "humanlike_testing": {
+    "tick_seconds": 0.1,
+    "day_ticks": 864000,
+    "sampling_policy": "sparse_day_month_queries_without_shortening_default_half_life"
+  },
+  "trauma_fade": {
+    "schema_id": "longrun5_trauma_fade_curve/v1",
+    "source_memory_id": "mem-1",
+    "points": [
+      {
+        "day": 0,
+        "tick": 0,
+        "trauma_row": {
+          "memory_id": "mem-1",
+          "source_text": "day0 needle pressure trauma",
+          "tick_index": -1,
+          "score": 2.8623,
+          "score_before_temporal": 3.1112,
+          "normalized_weight": 1.0,
+          "grasp_confidence": 0.8919,
+          "temporal_applicability": 0.92,
+          "temporal_age_ticks": 0,
+          "temporal_applicability_phase": "short_fatigue"
+        },
+        "plain": "同一旧创伤仍可召回, 但 temporal_applicability 和 score 随时间变淡。"
+      },
+      {
+        "day": 1,
+        "tick": 864000,
+        "trauma_row": {
+          "memory_id": "mem-1",
+          "source_text": "day0 needle pressure trauma",
+          "tick_index": -1,
+          "score": 3.1112,
+          "score_before_temporal": 3.1112,
+          "normalized_weight": 1.0,
+          "grasp_confidence": 0.9036,
+          "temporal_applicability": 1.0,
+          "temporal_age_ticks": 864000,
+          "temporal_applicability_phase": "recent_gain"
+        },
+        "plain": "同一旧创伤仍可召回, 但 temporal_applicability 和 score 随时间变淡。"
+      },
+      {
+        "day": 7,
+        "tick": 6048000,
+        "trauma_row": {
+          "memory_id": "mem-1",
+          "source_text": "day0 needle pressure trauma",
+          "tick_index": -1,
+          "score": 2.7811,
+          "score_before_temporal": 3.1112,
+          "normalized_weight": 1.0,
+          "grasp_confidence": 0.8877,
+          "temporal_applicability": 0.8939,
+          "temporal_age_ticks": 6048000,
+          "temporal_applicability_phase": "long_decay"
+        },
+        "plain": "同一旧创伤仍可召回, 但 temporal_applicability 和 score 随时间变淡。"
+      },
+      {
+        "day": 30,
+        "tick": 25920000,
+        "trauma_row": {
+          "memory_id": "mem-1",
+          "source_text": "day0 needle pressure trauma",
+          "tick_index": -1,
+          "score": 1.8655,
+          "score_before_temporal": 3.1112,
+          "normalized_weight": 1.0,
+          "grasp_confidence": 0.8258,
+          "temporal_applicability": 0.5996,
+          "temporal_age_ticks": 25920000,
+          "temporal_applicability_phase": "long_decay"
+        },
+        "plain": "同一旧创伤仍可召回, 但 temporal_applicability 和 score 随时间变淡。"
+      },
+      {
+        "day": 60,
+        "tick": 51840000,
+        "trauma_row": {
+          "memory_id": "mem-1",
+          "source_text": "day0 needle pressure trauma",
+          "tick_index": -1,
+          "score": 1.2127,
+          "score_before_temporal": 3.1112,
+          "normalized_weight": 1.0,
+          "grasp_confidence": 0.7549,
+          "temporal_applicability": 0.3898,
+          "temporal_age_ticks": 51840000,
+          "temporal_applicability_phase": "long_decay"
+        },
+        "plain": "同一旧创伤仍可召回, 但 temporal_applicability 和 score 随时间变淡。"
+      },
+      {
+        "day": 120,
+        "tick": 103680000,
+        "trauma_row": {
+          "memory_id": "mem-1",
+          "source_text": "day0 needle pressure trauma",
+          "tick_index": -1,
+          "score": 0.723,
+          "score_before_temporal": 3.1112,
+          "normalized_weight": 1.0,
+          "grasp_confidence": 0.6728,
+          "temporal_applicability": 0.2324,
+          "temporal_age_ticks": 103680000,
+          "temporal_applicability_phase": "long_decay"
+        },
+        "plain": "同一旧创伤仍可召回, 但 temporal_applicability 和 score 随时间变淡。"
+      }
+    ],
+    "drop": 0.6876,
+    "passed": true
+  },
+  "new_memory_cover": {
+    "schema_id": "longrun5_new_memory_cover_curve/v1",
+    "source_memory_id": "mem-1",
+    "points": [
+      {
+        "day": 7,
+        "tick": 6048000,
+        "old_weight": 1.0,
+        "old_temporal_applicability": 0.8939,
+        "new_weight_total": 0.0,
+        "new_count": 0,
+        "top_rows": [
+          {
+            "memory_id": "mem-1",
+            "source_text": "old dog scare",
+            "tick_index": -1,
+            "score": 7.1138,
+            "score_before_temporal": 7.9582,
+            "normalized_weight": 1.0,
+            "grasp_confidence": 0.983,
+            "temporal_applicability": 0.8939,
+            "temporal_age_ticks": 6048000,
+            "temporal_applicability_phase": "long_decay"
+          }
+        ]
+      },
+      {
+        "day": 30,
+        "tick": 25920000,
+        "old_weight": 0.4546,
+        "old_temporal_applicability": 0.5996,
+        "new_weight_total": 0.5454,
+        "new_count": 1,
+        "top_rows": [
+          {
+            "memory_id": "mem-2",
+            "source_text": "new calm dog memory day30",
+            "tick_index": 25920000,
+            "score": 5.7057,
+            "score_before_temporal": 6.2018,
+            "normalized_weight": 0.5454,
+            "grasp_confidence": 0.9691,
+            "temporal_applicability": 0.92,
+            "temporal_age_ticks": 0,
+            "temporal_applicability_phase": "short_fatigue"
+          },
+          {
+            "memory_id": "mem-1",
+            "source_text": "old dog scare",
+            "tick_index": -1,
+            "score": 4.7553,
+            "score_before_temporal": 7.9307,
+            "normalized_weight": 0.4546,
+            "grasp_confidence": 0.9069,
+            "temporal_applicability": 0.5996,
+            "temporal_age_ticks": 25920000,
+            "temporal_applicability_phase": "long_decay"
+          }
+        ]
+      },
+      {
+        "day": 45,
+        "tick": 38880000,
+        "old_weight": 0.2647,
+        "old_temporal_applicability": 0.4767,
+        "new_weight_total": 0.7353,
+        "new_count": 2,
+        "top_rows": [
+          {
+            "memory_id": "mem-3",
+            "source_text": "new calm dog memory day45",
+            "tick_index": 38880000,
+            "score": 5.7019,
+            "score_before_temporal": 6.1977,
+            "normalized_weight": 0.3995,
+            "grasp_confidence": 0.9691,
+            "temporal_applicability": 0.92,
+            "temporal_age_ticks": 0,
+            "temporal_applicability_phase": "short_fatigue"
+          },
+          {
+            "memory_id": "mem-2",
+            "source_text": "new calm dog memory day30",
+            "tick_index": 25920000,
+            "score": 4.7933,
+            "score_before_temporal": 6.1977,
+            "normalized_weight": 0.3358,
+            "grasp_confidence": 0.9096,
+            "temporal_applicability": 0.7734,
+            "temporal_age_ticks": 12960000,
+            "temporal_applicability_phase": "long_decay"
+          },
+          {
+            "memory_id": "mem-1",
+            "source_text": "old dog scare",
+            "tick_index": -1,
+            "score": 3.7777,
+            "score_before_temporal": 7.9247,
+            "normalized_weight": 0.2647,
+            "grasp_confidence": 0.8341,
+            "temporal_applicability": 0.4767,
+            "temporal_age_ticks": 38880000,
+            "temporal_applicability_phase": "long_decay"
+          }
+        ]
+      },
+      {
+        "day": 60,
+        "tick": 51840000,
+        "old_weight": 0.1784,
+        "old_temporal_applicability": 0.3898,
+        "new_weight_total": 0.8215,
+        "new_count": 3,
+        "top_rows": [
+          {
+            "memory_id": "mem-4",
+            "source_text": "new calm dog memory day60",
+            "tick_index": 51840000,
+            "score": 5.706,
+            "score_before_temporal": 6.2022,
+            "normalized_weight": 0.3296,
+            "grasp_confidence": 0.9691,
+            "temporal_applicability": 0.92,
+            "temporal_age_ticks": 0,
+            "temporal_applicability_phase": "short_fatigue"
+          },
+          {
+            "memory_id": "mem-3",
+            "source_text": "new calm dog memory day45",
+            "tick_index": 38880000,
+            "score": 4.7968,
+            "score_before_temporal": 6.2022,
+            "normalized_weight": 0.2771,
+            "grasp_confidence": 0.9097,
+            "temporal_applicability": 0.7734,
+            "temporal_age_ticks": 12960000,
+            "temporal_applicability_phase": "long_decay"
+          },
+          {
+            "memory_id": "mem-2",
+            "source_text": "new calm dog memory day30",
+            "tick_index": 25920000,
+            "score": 3.7188,
+            "score_before_temporal": 6.2022,
+            "normalized_weight": 0.2148,
+            "grasp_confidence": 0.8292,
+            "temporal_applicability": 0.5996,
+            "temporal_age_ticks": 25920000,
+            "temporal_applicability_phase": "long_decay"
+          },
+          {
+            "memory_id": "mem-1",
+            "source_text": "old dog scare",
+            "tick_index": -1,
+            "score": 3.0879,
+            "score_before_temporal": 7.9217,
+            "normalized_weight": 0.1784,
+            "grasp_confidence": 0.7741,
+            "temporal_applicability": 0.3898,
+            "temporal_age_ticks": 51840000,
+            "temporal_applicability_phase": "long_decay"
+          }
+        ]
+      },
+      {
+        "day": 90,
+        "tick": 77760000,
+        "old_weight": 0.1988,
+        "old_temporal_applicability": 0.2849,
+        "new_weight_total": 0.8012,
+        "new_count": 3,
+        "top_rows": [
+          {
+            "memory_id": "mem-4",
+            "source_text": "new calm dog memory day60",
+            "tick_index": 51840000,
+            "score": 3.7188,
+            "score_before_temporal": 6.2022,
+            "normalized_weight": 0.3277,
+            "grasp_confidence": 0.9267,
+            "temporal_applicability": 0.5996,
+            "temporal_age_ticks": 25920000,
+            "temporal_applicability_phase": "long_decay"
+          },
+          {
+            "memory_id": "mem-3",
+            "source_text": "new calm dog memory day45",
+            "tick_index": 38880000,
+            "score": 2.9566,
+            "score_before_temporal": 6.2022,
+            "normalized_weight": 0.2605,
+            "grasp_confidence": 0.8391,
+            "temporal_applicability": 0.4767,
+            "temporal_age_ticks": 38880000,
+            "temporal_applicability_phase": "long_decay"
+          },
+          {
+            "memory_id": "mem-2",
+            "source_text": "new calm dog memory day30",
+            "tick_index": 25920000,
+            "score": 2.4176,
+            "score_before_temporal": 6.2022,
+            "normalized_weight": 0.213,
+            "grasp_confidence": 0.7689,
+            "temporal_applicability": 0.3898,
+            "temporal_age_ticks": 51840000,
+            "temporal_applicability_phase": "long_decay"
+          },
+          {
+            "memory_id": "mem-1",
+            "source_text": "old dog scare",
+            "tick_index": -1,
+            "score": 2.2569,
+            "score_before_temporal": 7.9217,
+            "normalized_weight": 0.1988,
+            "grasp_confidence": 0.7461,
+            "temporal_applicability": 0.2849,
+            "temporal_age_ticks": 77760000,
+            "temporal_applicability_phase": "long_decay"
+          }
+        ]
+      }
+    ],
+    "old_weight_drop_after_repairs": 0.8012,
+    "new_weight_gain_after_repairs": 0.8012,
+    "passed": true
+  },
+  "refresher_handfeel": {
+    "schema_id": "longrun5_refresher_handfeel_curve/v1",
+    "old_memory_id": "mem-1",
+    "refresher_memory_id": "mem-2",
+    "before": {
+      "day": 59,
+      "top": {
+        "memory_id": "mem-1",
+        "source_text": "old piano clumsy lesson",
+        "tick_index": -1,
+        "score": 2.6626,
+        "score_before_temporal": 6.7459,
+        "normalized_weight": 1.0,
+        "grasp_confidence": 0.8814,
+        "temporal_applicability": 0.3947,
+        "temporal_age_ticks": 50976000,
+        "temporal_applicability_phase": "long_decay"
+      },
+      "rows": [
+        {
+          "memory_id": "mem-1",
+          "source_text": "old piano clumsy lesson",
+          "tick_index": -1,
+          "score": 2.6626,
+          "score_before_temporal": 6.7459,
+          "normalized_weight": 1.0,
+          "grasp_confidence": 0.8814,
+          "temporal_applicability": 0.3947,
+          "temporal_age_ticks": 50976000,
+          "temporal_applicability_phase": "long_decay"
+        }
+      ]
+    },
+    "after": {
+      "day": 61,
+      "top": {
+        "memory_id": "mem-2",
+        "source_text": "recent piano refresher",
+        "tick_index": 51840000,
+        "score": 5.3468,
+        "score_before_temporal": 5.3468,
+        "normalized_weight": 0.6738,
+        "grasp_confidence": 0.964,
+        "temporal_applicability": 1.0,
+        "temporal_age_ticks": 864000,
+        "temporal_applicability_phase": "recent_gain"
+      },
+      "rows": [
+        {
+          "memory_id": "mem-2",
+          "source_text": "recent piano refresher",
+          "tick_index": 51840000,
+          "score": 5.3468,
+          "score_before_temporal": 5.3468,
+          "normalized_weight": 0.6738,
+          "grasp_confidence": 0.964,
+          "temporal_applicability": 1.0,
+          "temporal_age_ticks": 864000,
+          "temporal_applicability_phase": "recent_gain"
+        },
+        {
+          "memory_id": "mem-1",
+          "source_text": "old piano clumsy lesson",
+          "tick_index": -1,
+          "score": 2.5887,
+          "score_before_temporal": 6.7238,
+          "normalized_weight": 0.3262,
+          "grasp_confidence": 0.7327,
+          "temporal_applicability": 0.385,
+          "temporal_age_ticks": 52704000,
+          "temporal_applicability_phase": "long_decay"
+        }
+      ]
+    },
+    "passed": true
+  },
+  "action_consequence_recovery": {
+    "schema_id": "longrun5_action_consequence_recovery_curve/v1",
+    "points": [
+      {
+        "day": 1.0,
+        "tick": 872640,
+        "support": 0.1496,
+        "reward": 0.0,
+        "punishment": 1.0,
+        "pressure": 0.72,
+        "suppression_pressure": 0.2573,
+        "evidence_paths": [
+          {
+            "successor_memory_id": "mem-2",
+            "depth": 1,
+            "source_score": 1.0571,
+            "temporal_applicability": 0.9998,
+            "temporal_age_ticks": 871776,
+            "temporal_applicability_phase": "long_decay",
+            "path": [
+              "mem-1",
+              "mem-2"
+            ]
+          }
+        ],
+        "top_bn": [
+          {
+            "memory_id": "mem-1",
+            "source_text": "old food cue",
+            "tick_index": -1,
+            "score": 4.1938,
+            "score_before_temporal": 4.1947,
+            "normalized_weight": 0.563,
+            "grasp_confidence": 0.9406,
+            "temporal_applicability": 0.9998,
+            "temporal_age_ticks": 872640,
+            "temporal_applicability_phase": "long_decay"
+          },
+          {
+            "memory_id": "mem-2",
+            "source_text": "old bitter punishment",
+            "tick_index": 864,
+            "score": 3.255,
+            "score_before_temporal": 3.2556,
+            "normalized_weight": 0.437,
+            "grasp_confidence": 0.847,
+            "temporal_applicability": 0.9998,
+            "temporal_age_ticks": 871776,
+            "temporal_applicability_phase": "long_decay"
+          }
+        ],
+        "old_cue_weight": 0.563
+      },
+      {
+        "day": 60.0,
+        "tick": 51848640,
+        "support": 0.098,
+        "reward": 0.0,
+        "punishment": 1.0,
+        "pressure": 0.72,
+        "suppression_pressure": 0.1686,
+        "evidence_paths": [
+          {
+            "successor_memory_id": "mem-2",
+            "depth": 1,
+            "source_score": 0.412,
+            "temporal_applicability": 0.3897,
+            "temporal_age_ticks": 51847776,
+            "temporal_applicability_phase": "long_decay",
+            "path": [
+              "mem-1",
+              "mem-2"
+            ]
+          }
+        ],
+        "top_bn": [
+          {
+            "memory_id": "mem-1",
+            "source_text": "old food cue",
+            "tick_index": -1,
+            "score": 1.6347,
+            "score_before_temporal": 4.1947,
+            "normalized_weight": 0.563,
+            "grasp_confidence": 0.8042,
+            "temporal_applicability": 0.3897,
+            "temporal_age_ticks": 51848640,
+            "temporal_applicability_phase": "long_decay"
+          },
+          {
+            "memory_id": "mem-2",
+            "source_text": "old bitter punishment",
+            "tick_index": 864,
+            "score": 1.2687,
+            "score_before_temporal": 3.2556,
+            "normalized_weight": 0.437,
+            "grasp_confidence": 0.6997,
+            "temporal_applicability": 0.3897,
+            "temporal_age_ticks": 51847776,
+            "temporal_applicability_phase": "long_decay"
+          }
+        ],
+        "old_cue_weight": 0.563
+      },
+      {
+        "day": 61.0,
+        "tick": 52712640,
+        "support": 0.2624,
+        "reward": 0.7473,
+        "punishment": 0.2527,
+        "pressure": 0.0474,
+        "suppression_pressure": 0.0787,
+        "evidence_paths": [
+          {
+            "successor_memory_id": "mem-4",
+            "depth": 1,
+            "source_score": 1.2365,
+            "temporal_applicability": 1.1387,
+            "temporal_age_ticks": 7776,
+            "temporal_applicability_phase": "recent_gain",
+            "path": [
+              "mem-3",
+              "mem-4"
+            ]
+          },
+          {
+            "successor_memory_id": "mem-2",
+            "depth": 1,
+            "source_score": 0.4181,
+            "temporal_applicability": 0.385,
+            "temporal_age_ticks": 52711776,
+            "temporal_applicability_phase": "long_decay",
+            "path": [
+              "mem-1",
+              "mem-2"
+            ]
+          }
+        ],
+        "top_bn": [
+          {
+            "memory_id": "mem-3",
+            "source_text": "new food cue day61",
+            "tick_index": 52704000,
+            "score": 3.8464,
+            "score_before_temporal": 3.3782,
+            "normalized_weight": 0.3981,
+            "grasp_confidence": 0.9307,
+            "temporal_applicability": 1.1386,
+            "temporal_age_ticks": 8640,
+            "temporal_applicability_phase": "recent_gain"
+          },
+          {
+            "memory_id": "mem-4",
+            "source_text": "new pleasant reward day61",
+            "tick_index": 52704864,
+            "score": 2.8623,
+            "score_before_temporal": 2.5137,
+            "normalized_weight": 0.2962,
+            "grasp_confidence": 0.8202,
+            "temporal_applicability": 1.1387,
+            "temporal_age_ticks": 7776,
+            "temporal_applicability_phase": "recent_gain"
+          },
+          {
+            "memory_id": "mem-1",
+            "source_text": "old food cue",
+            "tick_index": -1,
+            "score": 1.6635,
+            "score_before_temporal": 4.3207,
+            "normalized_weight": 0.1722,
+            "grasp_confidence": 0.6482,
+            "temporal_applicability": 0.385,
+            "temporal_age_ticks": 52712640,
+            "temporal_applicability_phase": "long_decay"
+          }
+        ],
+        "old_cue_weight": 0.1722
+      },
+      {
+        "day": 90.0,
+        "tick": 77768640,
+        "support": 0.2077,
+        "reward": 0.6814,
+        "punishment": 0.3186,
+        "pressure": 0.1068,
+        "suppression_pressure": 0.0884,
+        "evidence_paths": [
+          {
+            "successor_memory_id": "mem-4",
+            "depth": 1,
+            "source_score": 0.6616,
+            "temporal_applicability": 0.6093,
+            "temporal_age_ticks": 25063776,
+            "temporal_applicability_phase": "long_decay",
+            "path": [
+              "mem-3",
+              "mem-4"
+            ]
+          },
+          {
+            "successor_memory_id": "mem-2",
+            "depth": 1,
+            "source_score": 0.3094,
+            "temporal_applicability": 0.2849,
+            "temporal_age_ticks": 77767776,
+            "temporal_applicability_phase": "long_decay",
+            "path": [
+              "mem-1",
+              "mem-2"
+            ]
+          }
+        ],
+        "top_bn": [
+          {
+            "memory_id": "mem-3",
+            "source_text": "new food cue day61",
+            "tick_index": 52704000,
+            "score": 2.0583,
+            "score_before_temporal": 3.3782,
+            "normalized_weight": 0.3564,
+            "grasp_confidence": 0.8416,
+            "temporal_applicability": 0.6093,
+            "temporal_age_ticks": 25064640,
+            "temporal_applicability_phase": "long_decay"
+          },
+          {
+            "memory_id": "mem-4",
+            "source_text": "new pleasant reward day61",
+            "tick_index": 52704864,
+            "score": 1.5316,
+            "score_before_temporal": 2.5137,
+            "normalized_weight": 0.2652,
+            "grasp_confidence": 0.7218,
+            "temporal_applicability": 0.6093,
+            "temporal_age_ticks": 25063776,
+            "temporal_applicability_phase": "long_decay"
+          },
+          {
+            "memory_id": "mem-1",
+            "source_text": "old food cue",
+            "tick_index": -1,
+            "score": 1.231,
+            "score_before_temporal": 4.3207,
+            "normalized_weight": 0.2131,
+            "grasp_confidence": 0.6448,
+            "temporal_applicability": 0.2849,
+            "temporal_age_ticks": 77768640,
+            "temporal_applicability_phase": "long_decay"
+          }
+        ],
+        "old_cue_weight": 0.2131
+      }
+    ],
+    "suppression_drop_old_only": 0.0887,
+    "reward_after_repair": 0.7473,
+    "punishment_after_repair": 0.2527,
+    "passed": true
+  },
+  "pass_conditions": {
+    "read_only_boundary": true,
+    "trauma_temporal_fades": true,
+    "new_memory_covers_old_weight": true,
+    "refresher_becomes_top_bn": true,
+    "old_punishment_drive_recovers": true,
+    "uses_humanlike_day_tick_scale": true,
+    "no_memory_deletion_claim": true,
+    "all_sa_philosophy_preserved": true
+  },
+  "passed": true,
+  "summary": {
+    "conditions_passed": 8,
+    "conditions_total": 8,
+    "trauma_temporal_drop": 0.6876,
+    "new_memory_weight_gain": 0.8012,
+    "old_weight_drop_after_repairs": 0.8012,
+    "old_punishment_suppression_drop": 0.0887,
+    "reward_after_repair": 0.7473,
+    "punishment_after_repair": 0.2527
+  },
+  "failure_notes": [
+    "本轮 P1-L 时间适用性代表项均通过; 边界是稀疏跨天采样, 不是实际连续运行 120 天。"
+  ],
+  "output_paths": {
+    "json": "experiments\\longrun5_temporal_applicability_dashboard\\longrun5_temporal_applicability_latest.json",
+    "html": "experiments\\longrun5_temporal_applicability_dashboard\\APV21_LongRun5_temporal_applicability_dashboard.html",
+    "markdown": "experiments\\longrun5_temporal_applicability_dashboard\\APV21_LongRun5_temporal_applicability_dashboard.md",
+    "curves": "experiments\\longrun5_temporal_applicability_dashboard\\longrun5_temporal_curves.svg",
+    "summary_png": "experiments\\longrun5_temporal_applicability_dashboard\\APV21_LongRun5_summary.png"
+  }
+}

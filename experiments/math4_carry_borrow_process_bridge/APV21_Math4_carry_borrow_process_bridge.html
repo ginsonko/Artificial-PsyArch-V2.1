@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 Math-4 进位借位桥接</title>
+  <style>
+    :root { --ink:#15202b; --line:#d8e2ea; --paper:#f6f8fb; --panel:#fff; --green:#176f62; --red:#b54444; --blue:#2f5f91; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:38px 44px; background:#eef5f3; border-bottom:1px solid var(--line); }
+    main { max-width:1320px; margin:0 auto; padding:24px; }
+    h1 { margin:0 0 12px; font-size:36px; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:24px; letter-spacing:0; }
+    h3 { margin:0 0 8px; font-size:19px; letter-spacing:0; }
+    p, li { line-height:1.76; }
+    .lead { max-width:1080px; font-size:18px; color:#34495d; }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .metric b { display:block; font-size:22px; color:var(--green); margin-top:8px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+    code { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    li b.pass { float:right; color:var(--green); }
+    li b.fail { float:right; color:var(--red); }
+    @media (max-width: 980px) { .metrics,.grid { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 Math-4: 进位借位桥接</h1>
+  <p class="lead">Math-4 验证 APV2.1 可以把逢十进一和不够借一作为一等 SA、带参行动和可回读过程经验累计起来。</p>
+  <div class="metrics">
+    <div class="metric">总体验收<b>PASS</b></div>
+    <div class="metric">最终正确<b>16/16</b></div>
+    <div class="metric">进位/借位<b>8/8</b></div>
+    <div class="metric">奖惩<b>16/6</b></div>
+  </div>
+</header>
+<main>
+  <section class="panel"><h2>给小白看的解释</h2><p>这一步像小孩开始学跨十: 8+7 不是直接背答案, 而是数到 9 后进一, 个位归零继续数; 13-8 不是直接背答案, 而是发现 3 不够减 8, 从十位借一再减。</p><p>经验包保存 carry/borrow 过程、带参行动、奖惩反馈和修订过程, 不是题目到答案的查表。</p><p><b>复用</b>: <code>CognitiveFeelingFactory</code> / <code>math_skill_experience_package/v4</code> / teacher-off / all-SA / soft bias。</p></section>
+  <section class="panel"><h2>累计经验包</h2><p><b>策略</b>: <code>cumulative_skill_experience_process_feedback_revision_carry_borrow_only</code></p><p><b>路径</b>: <code>H:\AP原型实验第二期\APV2.1版本原型测试\experiments\math4_carry_borrow_process_bridge\math4_skill_experience_package_v4.json</code></p><pre>{
+  &quot;practice_count&quot;: 16,
+  &quot;first_correct_count&quot;: 10,
+  &quot;first_correct_rate&quot;: 0.625,
+  &quot;final_correct_count&quot;: 16,
+  &quot;final_correct_rate&quot;: 1.0,
+  &quot;feedback_count&quot;: 22,
+  &quot;reward_count&quot;: 16,
+  &quot;punishment_count&quot;: 6,
+  &quot;revision_count&quot;: 6,
+  &quot;place_value_event_count&quot;: 2,
+  &quot;carry_skill_event_count&quot;: 1,
+  &quot;borrow_skill_event_count&quot;: 1,
+  &quot;inherited_event_count&quot;: 136,
+  &quot;new_event_count&quot;: 48,
+  &quot;cumulative_event_count&quot;: 184
+}</pre></section>
+  <section class="panel"><h2>连续 tick 证据</h2><div class="grid">
+            <article class='card'>
+              <h3>8 + 7</h3>
+              <p>kind=carry_add; first=5; final=15; corrected=True</p>
+              <p>carry=True; borrow=False; slip=missing_carry_marker</p>
+              <ol><li><code>tick 700</code> perceive_arithmetic_prompt</li><li><code>tick 701</code> recall_process_schema</li><li><code>tick 702</code> derive_cognitive_feelings</li><li><code>tick 703</code> execute_parameterized_count_step</li><li><code>tick 704</code> carry_one</li><li><code>tick 705</code> execute_parameterized_count_step</li><li><code>tick 706</code> execute_parameterized_count_step</li><li><code>tick 707</code> execute_parameterized_count_step</li><li><code>tick 708</code> execute_parameterized_count_step</li><li><code>tick 709</code> execute_parameterized_count_step</li><li><code>tick 710</code> execute_parameterized_count_step</li><li><code>tick 711</code> write_carry_marker</li><li><code>tick 712</code> compose_result_candidate</li><li><code>tick 713</code> punishment_feedback</li><li><code>tick 714</code> reread_written_process</li><li><code>tick 715</code> recompute_carry_or_borrow</li><li><code>tick 716</code> execute_parameterized_count_step</li><li><code>tick 717</code> carry_one</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>9 + 4</h3>
+              <p>kind=carry_add; first=13; final=13; corrected=False</p>
+              <p>carry=True; borrow=False; slip=none</p>
+              <ol><li><code>tick 750</code> perceive_arithmetic_prompt</li><li><code>tick 751</code> recall_process_schema</li><li><code>tick 752</code> derive_cognitive_feelings</li><li><code>tick 753</code> carry_one</li><li><code>tick 754</code> execute_parameterized_count_step</li><li><code>tick 755</code> execute_parameterized_count_step</li><li><code>tick 756</code> execute_parameterized_count_step</li><li><code>tick 757</code> execute_parameterized_count_step</li><li><code>tick 758</code> write_carry_marker</li><li><code>tick 759</code> compose_result_candidate</li><li><code>tick 760</code> reward_feedback</li><li><code>tick 761</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>6 + 8</h3>
+              <p>kind=carry_add; first=13; final=14; corrected=True</p>
+              <p>carry=True; borrow=False; slip=ones_digit_slip</p>
+              <ol><li><code>tick 800</code> perceive_arithmetic_prompt</li><li><code>tick 801</code> recall_process_schema</li><li><code>tick 802</code> derive_cognitive_feelings</li><li><code>tick 803</code> execute_parameterized_count_step</li><li><code>tick 804</code> execute_parameterized_count_step</li><li><code>tick 805</code> execute_parameterized_count_step</li><li><code>tick 806</code> carry_one</li><li><code>tick 807</code> execute_parameterized_count_step</li><li><code>tick 808</code> execute_parameterized_count_step</li><li><code>tick 809</code> execute_parameterized_count_step</li><li><code>tick 810</code> execute_parameterized_count_step</li><li><code>tick 811</code> execute_parameterized_count_step</li><li><code>tick 812</code> write_carry_marker</li><li><code>tick 813</code> compose_result_candidate</li><li><code>tick 814</code> punishment_feedback</li><li><code>tick 815</code> reread_written_process</li><li><code>tick 816</code> recompute_carry_or_borrow</li><li><code>tick 817</code> execute_parameterized_count_step</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>7 + 6</h3>
+              <p>kind=carry_add; first=13; final=13; corrected=False</p>
+              <p>carry=True; borrow=False; slip=none</p>
+              <ol><li><code>tick 850</code> perceive_arithmetic_prompt</li><li><code>tick 851</code> recall_process_schema</li><li><code>tick 852</code> derive_cognitive_feelings</li><li><code>tick 853</code> execute_parameterized_count_step</li><li><code>tick 854</code> execute_parameterized_count_step</li><li><code>tick 855</code> carry_one</li><li><code>tick 856</code> execute_parameterized_count_step</li><li><code>tick 857</code> execute_parameterized_count_step</li><li><code>tick 858</code> execute_parameterized_count_step</li><li><code>tick 859</code> execute_parameterized_count_step</li><li><code>tick 860</code> write_carry_marker</li><li><code>tick 861</code> compose_result_candidate</li><li><code>tick 862</code> reward_feedback</li><li><code>tick 863</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>5 + 9</h3>
+              <p>kind=carry_add; first=14; final=14; corrected=False</p>
+              <p>carry=True; borrow=False; slip=none</p>
+              <ol><li><code>tick 900</code> perceive_arithmetic_prompt</li><li><code>tick 901</code> recall_process_schema</li><li><code>tick 902</code> derive_cognitive_feelings</li><li><code>tick 903</code> execute_parameterized_count_step</li><li><code>tick 904</code> execute_parameterized_count_step</li><li><code>tick 905</code> execute_parameterized_count_step</li><li><code>tick 906</code> execute_parameterized_count_step</li><li><code>tick 907</code> carry_one</li><li><code>tick 908</code> execute_parameterized_count_step</li><li><code>tick 909</code> execute_parameterized_count_step</li><li><code>tick 910</code> execute_parameterized_count_step</li><li><code>tick 911</code> execute_parameterized_count_step</li><li><code>tick 912</code> execute_parameterized_count_step</li><li><code>tick 913</code> write_carry_marker</li><li><code>tick 914</code> compose_result_candidate</li><li><code>tick 915</code> reward_feedback</li><li><code>tick 916</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>4 + 8</h3>
+              <p>kind=carry_add; first=2; final=12; corrected=True</p>
+              <p>carry=True; borrow=False; slip=missing_carry_marker</p>
+              <ol><li><code>tick 950</code> perceive_arithmetic_prompt</li><li><code>tick 951</code> recall_process_schema</li><li><code>tick 952</code> derive_cognitive_feelings</li><li><code>tick 953</code> execute_parameterized_count_step</li><li><code>tick 954</code> execute_parameterized_count_step</li><li><code>tick 955</code> execute_parameterized_count_step</li><li><code>tick 956</code> execute_parameterized_count_step</li><li><code>tick 957</code> execute_parameterized_count_step</li><li><code>tick 958</code> carry_one</li><li><code>tick 959</code> execute_parameterized_count_step</li><li><code>tick 960</code> execute_parameterized_count_step</li><li><code>tick 961</code> execute_parameterized_count_step</li><li><code>tick 962</code> write_carry_marker</li><li><code>tick 963</code> compose_result_candidate</li><li><code>tick 964</code> punishment_feedback</li><li><code>tick 965</code> reread_written_process</li><li><code>tick 966</code> recompute_carry_or_borrow</li><li><code>tick 967</code> execute_parameterized_count_step</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>3 + 9</h3>
+              <p>kind=carry_add; first=12; final=12; corrected=False</p>
+              <p>carry=True; borrow=False; slip=none</p>
+              <ol><li><code>tick 1000</code> perceive_arithmetic_prompt</li><li><code>tick 1001</code> recall_process_schema</li><li><code>tick 1002</code> derive_cognitive_feelings</li><li><code>tick 1003</code> execute_parameterized_count_step</li><li><code>tick 1004</code> execute_parameterized_count_step</li><li><code>tick 1005</code> execute_parameterized_count_step</li><li><code>tick 1006</code> execute_parameterized_count_step</li><li><code>tick 1007</code> execute_parameterized_count_step</li><li><code>tick 1008</code> execute_parameterized_count_step</li><li><code>tick 1009</code> carry_one</li><li><code>tick 1010</code> execute_parameterized_count_step</li><li><code>tick 1011</code> execute_parameterized_count_step</li><li><code>tick 1012</code> execute_parameterized_count_step</li><li><code>tick 1013</code> write_carry_marker</li><li><code>tick 1014</code> compose_result_candidate</li><li><code>tick 1015</code> reward_feedback</li><li><code>tick 1016</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>2 + 9</h3>
+              <p>kind=carry_add; first=11; final=11; corrected=False</p>
+              <p>carry=True; borrow=False; slip=none</p>
+              <ol><li><code>tick 1050</code> perceive_arithmetic_prompt</li><li><code>tick 1051</code> recall_process_schema</li><li><code>tick 1052</code> derive_cognitive_feelings</li><li><code>tick 1053</code> execute_parameterized_count_step</li><li><code>tick 1054</code> execute_parameterized_count_step</li><li><code>tick 1055</code> execute_parameterized_count_step</li><li><code>tick 1056</code> execute_parameterized_count_step</li><li><code>tick 1057</code> execute_parameterized_count_step</li><li><code>tick 1058</code> execute_parameterized_count_step</li><li><code>tick 1059</code> execute_parameterized_count_step</li><li><code>tick 1060</code> carry_one</li><li><code>tick 1061</code> execute_parameterized_count_step</li><li><code>tick 1062</code> execute_parameterized_count_step</li><li><code>tick 1063</code> write_carry_marker</li><li><code>tick 1064</code> compose_result_candidate</li><li><code>tick 1065</code> reward_feedback</li><li><code>tick 1066</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>13 - 8</h3>
+              <p>kind=borrow_subtract; first=3; final=5; corrected=True</p>
+              <p>carry=False; borrow=True; slip=missing_borrow_regroup</p>
+              <ol><li><code>tick 1100</code> perceive_arithmetic_prompt</li><li><code>tick 1101</code> recall_process_schema</li><li><code>tick 1102</code> derive_cognitive_feelings</li><li><code>tick 1103</code> borrow_one</li><li><code>tick 1104</code> execute_parameterized_count_step</li><li><code>tick 1105</code> execute_parameterized_count_step</li><li><code>tick 1106</code> execute_parameterized_count_step</li><li><code>tick 1107</code> execute_parameterized_count_step</li><li><code>tick 1108</code> execute_parameterized_count_step</li><li><code>tick 1109</code> execute_parameterized_count_step</li><li><code>tick 1110</code> execute_parameterized_count_step</li><li><code>tick 1111</code> execute_parameterized_count_step</li><li><code>tick 1112</code> write_borrow_regroup</li><li><code>tick 1113</code> compose_result_candidate</li><li><code>tick 1114</code> punishment_feedback</li><li><code>tick 1115</code> reread_written_process</li><li><code>tick 1116</code> recompute_carry_or_borrow</li><li><code>tick 1117</code> borrow_one</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>12 - 7</h3>
+              <p>kind=borrow_subtract; first=5; final=5; corrected=False</p>
+              <p>carry=False; borrow=True; slip=none</p>
+              <ol><li><code>tick 1150</code> perceive_arithmetic_prompt</li><li><code>tick 1151</code> recall_process_schema</li><li><code>tick 1152</code> derive_cognitive_feelings</li><li><code>tick 1153</code> borrow_one</li><li><code>tick 1154</code> execute_parameterized_count_step</li><li><code>tick 1155</code> execute_parameterized_count_step</li><li><code>tick 1156</code> execute_parameterized_count_step</li><li><code>tick 1157</code> execute_parameterized_count_step</li><li><code>tick 1158</code> execute_parameterized_count_step</li><li><code>tick 1159</code> execute_parameterized_count_step</li><li><code>tick 1160</code> execute_parameterized_count_step</li><li><code>tick 1161</code> write_borrow_regroup</li><li><code>tick 1162</code> compose_result_candidate</li><li><code>tick 1163</code> reward_feedback</li><li><code>tick 1164</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>15 - 9</h3>
+              <p>kind=borrow_subtract; first=5; final=6; corrected=True</p>
+              <p>carry=False; borrow=True; slip=ones_digit_slip</p>
+              <ol><li><code>tick 1200</code> perceive_arithmetic_prompt</li><li><code>tick 1201</code> recall_process_schema</li><li><code>tick 1202</code> derive_cognitive_feelings</li><li><code>tick 1203</code> borrow_one</li><li><code>tick 1204</code> execute_parameterized_count_step</li><li><code>tick 1205</code> execute_parameterized_count_step</li><li><code>tick 1206</code> execute_parameterized_count_step</li><li><code>tick 1207</code> execute_parameterized_count_step</li><li><code>tick 1208</code> execute_parameterized_count_step</li><li><code>tick 1209</code> execute_parameterized_count_step</li><li><code>tick 1210</code> execute_parameterized_count_step</li><li><code>tick 1211</code> execute_parameterized_count_step</li><li><code>tick 1212</code> execute_parameterized_count_step</li><li><code>tick 1213</code> write_borrow_regroup</li><li><code>tick 1214</code> compose_result_candidate</li><li><code>tick 1215</code> punishment_feedback</li><li><code>tick 1216</code> reread_written_process</li><li><code>tick 1217</code> recompute_carry_or_borrow</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>11 - 6</h3>
+              <p>kind=borrow_subtract; first=5; final=5; corrected=False</p>
+              <p>carry=False; borrow=True; slip=none</p>
+              <ol><li><code>tick 1250</code> perceive_arithmetic_prompt</li><li><code>tick 1251</code> recall_process_schema</li><li><code>tick 1252</code> derive_cognitive_feelings</li><li><code>tick 1253</code> borrow_one</li><li><code>tick 1254</code> execute_parameterized_count_step</li><li><code>tick 1255</code> execute_parameterized_count_step</li><li><code>tick 1256</code> execute_parameterized_count_step</li><li><code>tick 1257</code> execute_parameterized_count_step</li><li><code>tick 1258</code> execute_parameterized_count_step</li><li><code>tick 1259</code> execute_parameterized_count_step</li><li><code>tick 1260</code> write_borrow_regroup</li><li><code>tick 1261</code> compose_result_candidate</li><li><code>tick 1262</code> reward_feedback</li><li><code>tick 1263</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>14 - 8</h3>
+              <p>kind=borrow_subtract; first=6; final=6; corrected=False</p>
+              <p>carry=False; borrow=True; slip=none</p>
+              <ol><li><code>tick 1300</code> perceive_arithmetic_prompt</li><li><code>tick 1301</code> recall_process_schema</li><li><code>tick 1302</code> derive_cognitive_feelings</li><li><code>tick 1303</code> borrow_one</li><li><code>tick 1304</code> execute_parameterized_count_step</li><li><code>tick 1305</code> execute_parameterized_count_step</li><li><code>tick 1306</code> execute_parameterized_count_step</li><li><code>tick 1307</code> execute_parameterized_count_step</li><li><code>tick 1308</code> execute_parameterized_count_step</li><li><code>tick 1309</code> execute_parameterized_count_step</li><li><code>tick 1310</code> execute_parameterized_count_step</li><li><code>tick 1311</code> execute_parameterized_count_step</li><li><code>tick 1312</code> write_borrow_regroup</li><li><code>tick 1313</code> compose_result_candidate</li><li><code>tick 1314</code> reward_feedback</li><li><code>tick 1315</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>16 - 9</h3>
+              <p>kind=borrow_subtract; first=6; final=7; corrected=True</p>
+              <p>carry=False; borrow=True; slip=missing_borrow_regroup</p>
+              <ol><li><code>tick 1350</code> perceive_arithmetic_prompt</li><li><code>tick 1351</code> recall_process_schema</li><li><code>tick 1352</code> derive_cognitive_feelings</li><li><code>tick 1353</code> borrow_one</li><li><code>tick 1354</code> execute_parameterized_count_step</li><li><code>tick 1355</code> execute_parameterized_count_step</li><li><code>tick 1356</code> execute_parameterized_count_step</li><li><code>tick 1357</code> execute_parameterized_count_step</li><li><code>tick 1358</code> execute_parameterized_count_step</li><li><code>tick 1359</code> execute_parameterized_count_step</li><li><code>tick 1360</code> execute_parameterized_count_step</li><li><code>tick 1361</code> execute_parameterized_count_step</li><li><code>tick 1362</code> execute_parameterized_count_step</li><li><code>tick 1363</code> write_borrow_regroup</li><li><code>tick 1364</code> compose_result_candidate</li><li><code>tick 1365</code> punishment_feedback</li><li><code>tick 1366</code> reread_written_process</li><li><code>tick 1367</code> recompute_carry_or_borrow</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>10 - 7</h3>
+              <p>kind=borrow_subtract; first=3; final=3; corrected=False</p>
+              <p>carry=False; borrow=True; slip=none</p>
+              <ol><li><code>tick 1400</code> perceive_arithmetic_prompt</li><li><code>tick 1401</code> recall_process_schema</li><li><code>tick 1402</code> derive_cognitive_feelings</li><li><code>tick 1403</code> borrow_one</li><li><code>tick 1404</code> execute_parameterized_count_step</li><li><code>tick 1405</code> execute_parameterized_count_step</li><li><code>tick 1406</code> execute_parameterized_count_step</li><li><code>tick 1407</code> execute_parameterized_count_step</li><li><code>tick 1408</code> execute_parameterized_count_step</li><li><code>tick 1409</code> execute_parameterized_count_step</li><li><code>tick 1410</code> execute_parameterized_count_step</li><li><code>tick 1411</code> write_borrow_regroup</li><li><code>tick 1412</code> compose_result_candidate</li><li><code>tick 1413</code> reward_feedback</li><li><code>tick 1414</code> reread_and_step_closure</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>18 - 9</h3>
+              <p>kind=borrow_subtract; first=9; final=9; corrected=False</p>
+              <p>carry=False; borrow=True; slip=none</p>
+              <ol><li><code>tick 1450</code> perceive_arithmetic_prompt</li><li><code>tick 1451</code> recall_process_schema</li><li><code>tick 1452</code> derive_cognitive_feelings</li><li><code>tick 1453</code> borrow_one</li><li><code>tick 1454</code> execute_parameterized_count_step</li><li><code>tick 1455</code> execute_parameterized_count_step</li><li><code>tick 1456</code> execute_parameterized_count_step</li><li><code>tick 1457</code> execute_parameterized_count_step</li><li><code>tick 1458</code> execute_parameterized_count_step</li><li><code>tick 1459</code> execute_parameterized_count_step</li><li><code>tick 1460</code> execute_parameterized_count_step</li><li><code>tick 1461</code> execute_parameterized_count_step</li><li><code>tick 1462</code> execute_parameterized_count_step</li><li><code>tick 1463</code> write_borrow_regroup</li><li><code>tick 1464</code> compose_result_candidate</li><li><code>tick 1465</code> reward_feedback</li><li><code>tick 1466</code> reread_and_step_closure</li></ol>
+            </article>
+            </div></section>
+  <section class="panel"><h2>哲学护栏</h2><ul><li>通用为主: carry/borrow 是位值重组过程, 不是题目答案规则。</li><li>all-SA: carry、borrow、位值、过程动作、奖励、惩罚、违和、不确定、步骤闭合都可作为状态场材料。</li><li>soft bias: 奖惩写入经验, 只塑形未来行动倾向, 不直接替换结果。</li><li>teacher-off: 练习题阶段零 state_items、零 action_biases、零 feedback; 反馈只在行动后出现。</li><li>parameterized action: count/carry/borrow/write/replace/compose 全部保留参数。</li><li>persistence boundary: v4 累计包保存过程与后果, 不保存题库答案。</li></ul></section>
+  <section class="panel"><h2>自检</h2><ul><li><code>design_cold_save_exists</code><b class="pass">PASS</b></li><li><code>self_review_cold_save_exists</code><b class="pass">PASS</b></li><li><code>final_report_cold_save_exists</code><b class="pass">PASS</b></li><li><code>loaded_math3_package</code><b class="pass">PASS</b></li><li><code>cumulative_package_persisted</code><b class="pass">PASS</b></li><li><code>experience_events_accumulated</code><b class="pass">PASS</b></li><li><code>retains_zero_to_nine_digits</code><b class="pass">PASS</b></li><li><code>place_value_events_added</code><b class="pass">PASS</b></li><li><code>carry_and_borrow_skill_events_added</code><b class="pass">PASS</b></li><li><code>practice_case_count</code><b class="pass">PASS</b></li><li><code>teacher_off_prompt_signals_empty</code><b class="pass">PASS</b></li><li><code>all_final_results_correct</code><b class="pass">PASS</b></li><li><code>carry_cases_have_carry_one</code><b class="pass">PASS</b></li><li><code>borrow_cases_have_borrow_one</code><b class="pass">PASS</b></li><li><code>reward_and_punishment_recorded</code><b class="pass">PASS</b></li><li><code>revision_events_recorded</code><b class="pass">PASS</b></li><li><code>slip_cases_start_wrong_then_correct</code><b class="pass">PASS</b></li><li><code>wrong_cases_have_punishment</code><b class="pass">PASS</b></li><li><code>revised_cases_have_reward</code><b class="pass">PASS</b></li><li><code>revised_cases_have_reread_recompute_replace</code><b class="pass">PASS</b></li><li><code>uses_cognitive_feeling_factory</code><b class="pass">PASS</b></li><li><code>no_lookup_or_teacher_answer_terms_in_package</code><b class="pass">PASS</b></li><li><code>philosophy_terms_present</code><b class="pass">PASS</b></li><li><code>no_secret_or_bad_encoding</code><b class="pass">PASS</b></li></ul></section>
+</main>
+</body>
+</html>

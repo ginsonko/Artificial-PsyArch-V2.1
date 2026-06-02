@@ -1,0 +1,27 @@
+{
+  "asset_id": "asset-000005-000022-7e9589397b60",
+  "asset_type": "vision_frame_preview",
+  "fidelity_level": "mid",
+  "focus_distance": null,
+  "modality": "vision",
+  "payload_ref": {
+    "byte_length": 1574,
+    "encoding": "png",
+    "path": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\data\\multimodal_assets\\vision\\asset-000005-000022-7e9589397b60.png",
+    "sha256": "7e9589397b605288ebdad414f98b32b9ee9c7d70737bea33351595c37b03821c",
+    "storage_tier": "disk_hot_cache",
+    "store": "multimodal_asset_store"
+  },
+  "retention_policy": {
+    "kind": "tick_window",
+    "ticks": 64
+  },
+  "schema_id": "multimodal_evidence_asset/v1",
+  "scope": "global",
+  "summary_features": {
+    "height": 80,
+    "object_count": 1,
+    "width": 160
+  },
+  "tick_index": 5
+}

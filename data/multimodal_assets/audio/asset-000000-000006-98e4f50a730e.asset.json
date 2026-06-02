@@ -1,0 +1,31 @@
+{
+  "asset_id": "asset-000000-000006-98e4f50a730e",
+  "asset_type": "audio_focus_window_wav",
+  "fidelity_level": "high",
+  "focus_distance": 0.0,
+  "modality": "audio",
+  "payload_ref": {
+    "byte_length": 6444,
+    "encoding": "wav",
+    "path": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\data\\multimodal_assets\\audio\\asset-000000-000006-98e4f50a730e.wav",
+    "sha256": "98e4f50a730ec3d2aa432fb45abe3cc48f8e72757b876f506c0c7e2cd1ac6e2b",
+    "storage_tier": "disk_hot_cache",
+    "store": "multimodal_asset_store"
+  },
+  "retention_policy": {
+    "kind": "tick_window",
+    "ticks": 512
+  },
+  "schema_id": "multimodal_evidence_asset/v1",
+  "scope": "focus",
+  "summary_features": {
+    "byte_length": 6444,
+    "dominant_hz": 440.0,
+    "onset_strength": 0.017,
+    "preview_duration_ms": 200.0,
+    "rms": 0.1651,
+    "sample_rate": 16000,
+    "spectral_centroid_hz": 440.0
+  },
+  "tick_index": 0
+}

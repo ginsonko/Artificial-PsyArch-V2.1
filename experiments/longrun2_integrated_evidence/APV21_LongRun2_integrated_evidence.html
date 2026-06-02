@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 LongRun-2 综合拟人证据仪表盘</title>
+  <style>
+    body { margin:0; background:#f6f8fb; color:#1f2933; font:15px/1.62 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:1200px; margin:0 auto; padding:24px 18px 44px; }
+    h1 { margin:0 0 6px; font-size:29px; }
+    h2 { margin:0 0 10px; font-size:20px; }
+    h3 { margin:0 0 8px; font-size:17px; }
+    p { margin:0 0 10px; }
+    section,.cap,.metric { background:#fff; border:1px solid #d8e1ea; border-radius:8px; padding:16px; }
+    section { margin:12px 0; }
+    .muted { color:#607080; }
+    .hero { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:16px 0; }
+    .metric b { display:block; font-size:24px; color:#238a8d; }
+    .caps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .status { display:inline-block; border-radius:999px; padding:3px 9px; font-size:12px; color:#fff; margin-bottom:8px; }
+    .ok { background:#238a8d; }
+    .bad { background:#cf6048; }
+    img { width:100%; border:1px solid #d8e1ea; border-radius:8px; background:#fbfcfd; }
+    @media (max-width:900px) { .hero,.caps { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>APV2.1 LongRun-2 综合拟人证据仪表盘</h1>
+  <p class="muted">预测、注意、短期记忆、打断恢复、行动能动性。cognition_feedback = none。</p>
+  <div class="hero">
+    <div class="metric"><b>8 / 8</b><span>验收条件</span></div>
+    <div class="metric"><b>5 / 5</b><span>能力代表项</span></div>
+    <div class="metric"><b>240</b><span>注意 tick</span></div>
+    <div class="metric"><b>none</b><span>只读边界</span></div>
+  </div>
+  <section>
+    <h2>一句话结论</h2>
+    <p>LongRun-2 展示了 APV2.1 当前的综合拟人证据: 它能学习预测、分配注意、回想短期内容、在打断后恢复未完成思路, 并把压力/满意度/奖惩经验转成行动倾向。</p>
+    <p class="muted">这不是同一 runtime 的小时级连续生命体长跑, 也不是最终开放世界通用智能证明。</p>
+  </section>
+  <section>
+    <h2>给小白的 AP 解释</h2>
+    <p>AP 是一个白箱持续认知闭环: 输入进入状态池, 状态池召回相似历史 Bn, 再形成后继预测 Cn/C*。注意、感受、情绪、行动和学习会一起影响下一步。</p>
+    <p>C* virtual energy = 预测强烈度/把握, 不是发生次数。</p>
+  </section>
+  <section>
+    <h2>能力地图</h2>
+    <img src="longrun2_capability_map.svg" alt="LongRun-2 综合拟人证据地图" />
+  </section>
+  <section class="caps">
+    
+        <article class="cap">
+          <div class="status ok">通过</div>
+          <h3>预测误差与注意分配</h3>
+          <p><b>小白解释</b>: AP 在多轮经验后预测误差下降; 在连续场景中, 熟悉稳定背景不抢注意, 异常输入更容易抢占视线。</p>
+          <p><b>哲学解释</b>: 这对应 AP 的快系统预测场和注意竞争: 不是每个输入都必须立刻反应, 而是在状态池能量、认知压和行动反馈中形成趋势。</p>
+          <p><b>证明了什么</b>: 当前短期长期混合证据中, AP 能形成更稳的后继预测, 并表现出拟人的注意/不注意梯度。</p>
+          <p><b>不证明什么</b>: 不是最终开放世界通用智能证明, 也不是同一 runtime 的小时级连续生命体长跑。</p>
+        </article>
+        
+
+        <article class="cap">
+          <div class="status ok">通过</div>
+          <h3>短期记忆与回想</h3>
+          <p><b>小白解释</b>: AP 可以从近几 tick 的显著内容里回想一部分, 也能用线索把较早但相关的内容拉回来, 并且重复回想会有疲劳。</p>
+          <p><b>哲学解释</b>: 短期记忆是近时残留和回想窗口, 与长期 Bn/Cn 记忆互补; 它不是全量历史回放, 也不是数据库缓存替代品。</p>
+          <p><b>证明了什么</b>: 当前实现支持多模态短期窗口、无参数显著回想、线索偏置回想和疲劳抑制。</p>
+          <p><b>不证明什么</b>: 不证明长期人生记忆已成熟, 也不证明任意复杂任务都能靠短期记忆解决。</p>
+        </article>
+        
+
+        <article class="cap">
+          <div class="status ok">通过</div>
+          <h3>打断后的回想与继续</h3>
+          <p><b>小白解释</b>: AP 在想 alpha 思路时被 alarm 打断; 安静下来后, 它能通过短期记忆和未完成偏置恢复 alpha。</p>
+          <p><b>哲学解释</b>: 未完成思路不是硬任务队列, 而是软的、会衰减的工作记忆偏置。新任务结束后, 旧思路更容易重新进入注意。</p>
+          <p><b>证明了什么</b>: 当前 runtime trace 和机制 probe 都显示打断、未完成标记、无参数恢复、情绪/任务感受参与。</p>
+          <p><b>不证明什么</b>: 不证明任何复杂计划都能自动恢复, 也不是固定脚本强制继续。</p>
+        </article>
+        
+
+        <article class="cap">
+          <div class="status ok">通过</div>
+          <h3>压力/疼痛预测到躲避行动倾向</h3>
+          <p><b>小白解释</b>: 看到针头后, AP 不只是识别针头, 还会形成疼/压力/躲避的预测场, 并把躲避行动节点转成更高 drive。</p>
+          <p><b>哲学解释</b>: 行动 SA 是一等公民。历史后继中的 action::avoid 可以作为 C* 预测 payload 进入状态池, 再由通用 planner 转成行动倾向。</p>
+          <p><b>证明了什么</b>: 当前证据显示 action SA 进入 C*, planner 产生 avoid/withdraw 候选, 成功反馈后 avoid drive 进一步提高。</p>
+          <p><b>不证明什么</b>: 本轮是内部行动节点 drive 与反馈闭环证据, 不是真实外部执行。</p>
+        </article>
+        
+
+        <article class="cap">
+          <div class="status ok">通过</div>
+          <h3>草稿满意度与自主提交倾向</h3>
+          <p><b>小白解释</b>: AP 写完草稿后, commit 不是固定按钮, 而是一个行动候选。习惯、任务锚、后继偏置和风险都会改变它的 drive。</p>
+          <p><b>哲学解释</b>: 发送/提交应是行动竞争的一部分: 满意度、习惯、期待结果、惩罚风险共同塑形行动倾向, 而不是外部任务接口硬命令。</p>
+          <p><b>证明了什么</b>: 当前证据显示习惯会提高 commit drive, 强后继会让继续写更有竞争力, 风险会压低或要求审查 commit。</p>
+          <p><b>不证明什么</b>: 本轮 commit 是内部草稿闭合证据, 不是真实发消息或 OS 外部执行。</p>
+        </article>
+        
+  </section>
+  <section>
+    <h2>失败/边界区</h2>
+    <ul><li>本轮所有代表项均通过; 这只代表当前配置下的综合原型证据, 不是最终开放世界通用智能证明。</li></ul>
+    <p class="muted">本轮行动证据是内部行动节点 drive 和安全门/反馈闭环证据, 不是真实外部执行。</p>
+  </section>
+</main>
+<script type="application/json" id="payload">{"schema_id": "longrun2_integrated_evidence/v1", "cognition_feedback": "none", "humanlike_testing": {"tick_seconds": 0.1, "judgement": "representative_trend_evidence_not_single_tick_reflex"}, "scope_boundary": "integrated_evidence_dashboard_not_single_runtime_hour_scale_life_run", "capabilities": [{"capability_id": "prediction_and_attention", "title": "预测误差与注意分配", "plain_explanation": "AP 在多轮经验后预测误差下降; 在连续场景中, 熟悉稳定背景不抢注意, 异常输入更容易抢占视线。", "philosophy": "这对应 AP 的快系统预测场和注意竞争: 不是每个输入都必须立刻反应, 而是在状态池能量、认知压和行动反馈中形成趋势。", "proves": "当前短期长期混合证据中, AP 能形成更稳的后继预测, 并表现出拟人的注意/不注意梯度。", "does_not_prove": "不是最终开放世界通用智能证明, 也不是同一 runtime 的小时级连续生命体长跑。", "passed": true, "metrics": {"conditions": "9/9", "attention_episode_count": 2, "total_ticks": 240, "total_duration_seconds": 24.0, "stable_side_gaze_rate_avg": 0.0, "max_anomaly_side_gaze_rate_avg": 0.6312}, "artifact_paths": {"json": "experiments\\longrun2_integrated_evidence\\longrun1_base\\longrun1_evidence_dashboard_latest.json", "html": "experiments\\longrun2_integrated_evidence\\longrun1_base\\APV21_LongRun1_evidence_dashboard.html", "markdown": "experiments\\longrun2_integrated_evidence\\longrun1_base\\APV21_LongRun1_evidence_dashboard.md", "prediction_chart": "experiments\\longrun2_integrated_evidence\\longrun1_base\\longrun1_prediction_error_by_episode.svg", "attention_chart": "experiments\\longrun2_integrated_evidence\\longrun1_base\\longrun1_attention_by_seed.svg", "summary_png": "experiments\\longrun2_integrated_evidence\\longrun1_base\\APV21_LongRun1_summary.png"}, "failed_conditions": []}, {"capability_id": "short_term_memory", "title": "短期记忆与回想", "plain_explanation": "AP 可以从近几 tick 的显著内容里回想一部分, 也能用线索把较早但相关的内容拉回来, 并且重复回想会有疲劳。", "philosophy": "短期记忆是近时残留和回想窗口, 与长期 Bn/Cn 记忆互补; 它不是全量历史回放, 也不是数据库缓存替代品。", "proves": "当前实现支持多模态短期窗口、无参数显著回想、线索偏置回想和疲劳抑制。", "does_not_prove": "不证明长期人生记忆已成熟, 也不证明任意复杂任务都能靠短期记忆解决。", "passed": true, "metrics": {"first_selected_items": 2, "first_candidate_count": 4, "cued_selected_events": 2, "runtime_window_size": 16}, "artifact_paths": {"json": "experiments\\longrun2_integrated_evidence\\p1j16_short_term_memory\\p1j16_short_term_memory_window_result.json"}, "failed_conditions": []}, {"capability_id": "interruption_recovery", "title": "打断后的回想与继续", "plain_explanation": "AP 在想 alpha 思路时被 alarm 打断; 安静下来后, 它能通过短期记忆和未完成偏置恢复 alpha。", "philosophy": "未完成思路不是硬任务队列, 而是软的、会衰减的工作记忆偏置。新任务结束后, 旧思路更容易重新进入注意。", "proves": "当前 runtime trace 和机制 probe 都显示打断、未完成标记、无参数恢复、情绪/任务感受参与。", "does_not_prove": "不证明任何复杂计划都能自动恢复, 也不是固定脚本强制继续。", "passed": true, "metrics": {"first_runtime_recovery_tick": 5, "design_boundary": "unfinished_is_soft_decaying_working_memory_bias_not_task_queue"}, "artifact_paths": {"json": "experiments\\longrun2_integrated_evidence\\p1j18_interruption_recovery\\p1j18_continuous_interruption_recovery_latest.json"}, "failed_conditions": []}, {"capability_id": "protective_action_tendency", "title": "压力/疼痛预测到躲避行动倾向", "plain_explanation": "看到针头后, AP 不只是识别针头, 还会形成疼/压力/躲避的预测场, 并把躲避行动节点转成更高 drive。", "philosophy": "行动 SA 是一等公民。历史后继中的 action::avoid 可以作为 C* 预测 payload 进入状态池, 再由通用 planner 转成行动倾向。", "proves": "当前证据显示 action SA 进入 C*, planner 产生 avoid/withdraw 候选, 成功反馈后 avoid drive 进一步提高。", "does_not_prove": "本轮是内部行动节点 drive 与反馈闭环证据, 不是真实外部执行。", "passed": true, "metrics": {"pain_virtual": 0.8928, "avoid_virtual": 0.3008, "avoid_drive_before": 0.1159, "avoid_drive_after": 0.3455}, "artifact_paths": {"json": "experiments\\longrun2_integrated_evidence\\needle_action_tendency_closure.json"}, "failed_conditions": []}, {"capability_id": "draft_satisfaction_commit", "title": "草稿满意度与自主提交倾向", "plain_explanation": "AP 写完草稿后, commit 不是固定按钮, 而是一个行动候选。习惯、任务锚、后继偏置和风险都会改变它的 drive。", "philosophy": "发送/提交应是行动竞争的一部分: 满意度、习惯、期待结果、惩罚风险共同塑形行动倾向, 而不是外部任务接口硬命令。", "proves": "当前证据显示习惯会提高 commit drive, 强后继会让继续写更有竞争力, 风险会压低或要求审查 commit。", "does_not_prove": "本轮 commit 是内部草稿闭合证据, 不是真实发消息或 OS 外部执行。", "passed": true, "metrics": {"baseline_commit_drive": 0.8078, "habit_commit_drive": 0.9918, "continuation_insert_drive": 1.7578, "continuation_commit_drive": 0.4215, "risky_commit_drive": 0.0164}, "artifact_paths": {"json": "experiments\\longrun2_integrated_evidence\\runtime_spontaneous_commit_satisfaction.json"}, "failed_conditions": []}], "failure_notes": ["本轮所有代表项均通过; 这只代表当前配置下的综合原型证据, 不是最终开放世界通用智能证明。"], "pass_conditions": {"longrun1_base_passed": true, "short_term_memory_passed": true, "interruption_recovery_passed": true, "protective_action_tendency_passed": true, "draft_satisfaction_commit_passed": true, "read_only_boundary": true, "capability_explanations_present": true, "failure_boundary_present": true}, "passed": true, "summary": {"conditions_passed": 8, "conditions_total": 8, "capability_count": 5, "capabilities_passed": 5, "total_attention_ticks": 240, "read_only": "none"}}</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "asset_id": "asset-000002-000010-89d996cbc6d3",
+  "asset_type": "vision_focus_tile",
+  "fidelity_level": "high",
+  "focus_distance": 0.8757,
+  "modality": "vision",
+  "payload_ref": {
+    "byte_length": 4778,
+    "encoding": "png",
+    "path": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\data\\multimodal_assets\\vision\\asset-000002-000010-89d996cbc6d3.png",
+    "sha256": "89d996cbc6d3086eaf6a0b1021ab7265a88cca5d8ec7dffe2bd6a331ad03f7a3",
+    "storage_tier": "disk_hot_cache",
+    "store": "multimodal_asset_store"
+  },
+  "retention_policy": {
+    "kind": "tick_window",
+    "ticks": 512
+  },
+  "schema_id": "multimodal_evidence_asset/v1",
+  "scope": "focus",
+  "summary_features": {
+    "bbox_norm": [
+      0.5188,
+      0.5062,
+      0.25,
+      0.6625
+    ],
+    "crop_px": [
+      96,
+      16,
+      74,
+      98
+    ],
+    "salience": 0.1243,
+    "slot": 0,
+    "source_frame_asset_id": "asset-000002-000008-10d98a77c3af"
+  },
+  "tick_index": 2
+}

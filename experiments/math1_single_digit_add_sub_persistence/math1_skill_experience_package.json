@@ -1,0 +1,272 @@
+{
+  "schema_id": "math_skill_experience_package/v1",
+  "policy": "persisted_skill_experience_process_only",
+  "digit_blocks": [
+    {
+      "value": 0,
+      "symbol": "0",
+      "zh": "零",
+      "labels": [
+        "digit::0",
+        "quantity::0",
+        "vision::dots::0",
+        "audio_digit::零"
+      ]
+    },
+    {
+      "value": 1,
+      "symbol": "1",
+      "zh": "一",
+      "labels": [
+        "digit::1",
+        "quantity::1",
+        "vision::dots::1",
+        "audio_digit::一"
+      ]
+    },
+    {
+      "value": 2,
+      "symbol": "2",
+      "zh": "二",
+      "labels": [
+        "digit::2",
+        "quantity::2",
+        "vision::dots::2",
+        "audio_digit::二"
+      ]
+    },
+    {
+      "value": 3,
+      "symbol": "3",
+      "zh": "三",
+      "labels": [
+        "digit::3",
+        "quantity::3",
+        "vision::dots::3",
+        "audio_digit::三"
+      ]
+    },
+    {
+      "value": 4,
+      "symbol": "4",
+      "zh": "四",
+      "labels": [
+        "digit::4",
+        "quantity::4",
+        "vision::dots::4",
+        "audio_digit::四"
+      ]
+    },
+    {
+      "value": 5,
+      "symbol": "5",
+      "zh": "五",
+      "labels": [
+        "digit::5",
+        "quantity::5",
+        "vision::dots::5",
+        "audio_digit::五"
+      ]
+    }
+  ],
+  "successor_edges": {
+    "0": 1,
+    "1": 2,
+    "2": 3,
+    "3": 4,
+    "4": 5
+  },
+  "predecessor_edges": {
+    "1": 0,
+    "2": 1,
+    "3": 2,
+    "4": 3,
+    "5": 4
+  },
+  "operation_schemas": {
+    "add": {
+      "schema_label": "operation_schema::add_by_count_forward",
+      "direction": "forward",
+      "meaning": "repeat count_step forward by the right operand"
+    },
+    "subtract": {
+      "schema_label": "operation_schema::subtract_by_count_backward",
+      "direction": "backward",
+      "meaning": "repeat count_step backward by the right operand"
+    }
+  },
+  "action_outcomes": [
+    {
+      "action_id": "action::count_step",
+      "operation": "add",
+      "direction": "forward",
+      "step_count": 1,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_1_plus_1"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "add",
+      "direction": "forward",
+      "step_count": 1,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_2_plus_1"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "add",
+      "direction": "forward",
+      "step_count": 2,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_2_plus_2"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "add",
+      "direction": "forward",
+      "step_count": 1,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_3_plus_1"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "subtract",
+      "direction": "backward",
+      "step_count": 1,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_3_minus_1"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "subtract",
+      "direction": "backward",
+      "step_count": 1,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_4_minus_1"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "subtract",
+      "direction": "backward",
+      "step_count": 2,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_4_minus_2"
+    },
+    {
+      "action_id": "action::count_step",
+      "operation": "subtract",
+      "direction": "backward",
+      "step_count": 2,
+      "feedback": "action_feedback::arithmetic_step_success",
+      "reward": 0.86,
+      "correctness": 0.9,
+      "learned_from": "train_5_minus_2"
+    }
+  ],
+  "training_events": [
+    {
+      "tick_index": 40,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "1 + 1",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 1,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 41,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "2 + 1",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 1,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 42,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "2 + 2",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 2,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 43,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "3 + 1",
+      "operator": "add",
+      "operation_schema": "operation_schema::add_by_count_forward",
+      "count_step_count": 1,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 44,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "3 - 1",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 1,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 45,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "4 - 1",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 1,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 46,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "4 - 2",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 2,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    },
+    {
+      "tick_index": 47,
+      "event_type": "learn_arithmetic_process",
+      "problem_prompt": "5 - 2",
+      "operator": "subtract",
+      "operation_schema": "operation_schema::subtract_by_count_backward",
+      "count_step_count": 2,
+      "notes": [
+        "process trace only; no stored exercise-to-result lookup"
+      ]
+    }
+  ],
+  "forbidden_lookup_fields_absent": true,
+  "teacher_off_policy": "teacher_off_cold_start_uses_zero_teacher_signal"
+}

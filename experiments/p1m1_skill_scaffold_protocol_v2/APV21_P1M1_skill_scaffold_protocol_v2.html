@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 P1-M-1 通用技能脚手架协议 v2</title>
+  <style>
+    :root { --ink:#17212b; --muted:#5d6f82; --line:#d8e2ea; --paper:#f6f8fb; --panel:#ffffff; --green:#176f62; --red:#b54444; --blue:#2f5f91; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:38px 44px; background:#eef5f3; border-bottom:1px solid var(--line); }
+    main { max-width:1280px; margin:0 auto; padding:24px; }
+    h1 { margin:0 0 12px; font-size:36px; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:24px; letter-spacing:0; }
+    h3 { margin:0 0 8px; font-size:19px; letter-spacing:0; }
+    p, li { line-height:1.76; }
+    .lead { max-width:1060px; font-size:18px; color:#34495d; }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .metric b { display:block; font-size:22px; color:var(--green); margin-top:8px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th, td { border:1px solid var(--line); padding:11px; text-align:left; vertical-align:top; }
+    th { background:#edf3f7; }
+    code { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    li b.pass { float:right; color:var(--green); }
+    li b.fail { float:right; color:var(--red); }
+    @media (max-width: 980px) { .metrics,.grid { grid-template-columns:1fr; } h1 { font-size:30px; } table { font-size:14px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 P1-M-1: 通用技能脚手架协议 v2</h1>
+  <p class="lead">P1-M-1 验证通用 Skill Scaffold Protocol v2: 同一教育协议能服务文本草稿、数学数数、视觉搜索三类技能, 并能从强辅助退火到 teacher-off。</p>
+  <div class="metrics">
+    <div class="metric">总体验收<b>PASS</b></div>
+    <div class="metric">技能数量<b>3</b></div>
+    <div class="metric">teacher-off<b>zero signal</b></div>
+    <div class="metric">下一步<b>P1-M-2 or Math-0</b></div>
+  </div>
+</header>
+<main>
+  <section class="panel"><h2>给小白看的解释</h2><p>这一步不是教会 AP 某一道题, 而是做一个通用教师接口。以后老师可以临时教聊天、数学、游戏、桌面操作等技能; AP 接收到的仍然只是可竞争的提示、行动倾向和奖惩反馈。</p><p>如果每个技能都写一个专用控制器, 系统会变成规则集合。P1-M-1 把课程、阶段、积木、退火和 teacher-off 边界抽象成同一协议, 为开放世界短期上岗训练打底。</p><p>AP core 接收的统一包仍然是 <code>education_intervention/v1</code>, 它只包含可竞争的 state_items、action_biases 和 feedback。</p><p><b>协议标签</b>: teacher-off / soft bias / all-SA / parameterized action / external teacher, not AP core.</p></section>
+  <section class="panel"><h2>三个技能共用同一协议</h2><div class="grid"><article class='card'><h3>草稿回读后再提交</h3><p><b>积木</b>: 可见草稿, 回读行动, 局部替换行动, 提交行动</p><p><b>行动参数</b>: {&quot;span&quot;: [0, 6], &quot;reason&quot;: &quot;review visible draft before commit&quot;}</p></article><article class='card'><h3>数学数数基础</h3><p><b>积木</b>: 数字符号, 数量对象, 前后继关系, 带参数数数行动, 写数字行动</p><p><b>行动参数</b>: {&quot;direction&quot;: &quot;forward&quot;, &quot;steps&quot;: 1, &quot;from_quantity&quot;: 2, &quot;reason&quot;: &quot;learn count_step&quot;}, {&quot;source&quot;: &quot;counted_quantity&quot;, &quot;reason&quot;: &quot;write the counted result after counting&quot;}</p></article><article class='card'><h3>视觉搜索与视焦点移动</h3><p><b>积木</b>: 目标颜色, 视线移动参数, 扫视视野, 检查目标</p><p><b>行动参数</b>: {&quot;dx&quot;: 0.42, &quot;dy&quot;: -0.18, &quot;target_hint&quot;: &quot;salient_patch&quot;, &quot;reason&quot;: &quot;move gaze with learned parameters&quot;}, {&quot;pattern&quot;: &quot;local_then_wide&quot;, &quot;reason&quot;: &quot;gather evidence before deciding&quot;}</p></article></div></section>
+  <section class="panel"><h2>阶段退火证据</h2><table><thead><tr><th>技能</th><th>强辅助 state/action/feedback</th><th>只奖惩 state/action/feedback</th><th>teacher-off state/action/feedback</th><th>强度退火</th></tr></thead><tbody>
+        <tr>
+          <td>草稿回读后再提交</td>
+          <td>1/1/True</td>
+          <td>0/0/True</td>
+          <td>0/0/False</td>
+          <td>0.88 -> 0.3283</td>
+        </tr>
+        
+        <tr>
+          <td>数学数数基础</td>
+          <td>2/2/True</td>
+          <td>0/0/True</td>
+          <td>0/0/False</td>
+          <td>0.88 -> 0.3283</td>
+        </tr>
+        
+        <tr>
+          <td>视觉搜索与视焦点移动</td>
+          <td>1/2/True</td>
+          <td>0/0/True</td>
+          <td>0/0/False</td>
+          <td>0.88 -> 0.3283</td>
+        </tr>
+        </tbody></table></section>
+  <section class="panel"><h2>哲学护栏</h2><ul><li>通用为主: 领域内容只写在 skill spec 数据里, controller 不写数学/视觉/草稿特例分支。</li><li>软偏置: 教师只输出 state_items/action_biases/feedback, AP core 仍通过 planner、状态池、奖惩学习自行竞争。</li><li>teacher-off: 关闭阶段必须输出零 state_items、零 action_biases、零 feedback。</li><li>全 SA 一等公民: 教师提示、数量、视觉线索、行动参数、反馈都可作为带来源的状态材料。</li><li>不硬编码答案: teacher-off 不携带答案参数; 强辅助阶段也只演示积木与行动过程。</li></ul></section>
+  <section class="panel"><h2>自检</h2><ul><li><code>design_cold_save_exists</code><b class="pass">PASS</b></li><li><code>self_review_cold_save_exists</code><b class="pass">PASS</b></li><li><code>three_domains_share_one_protocol</code><b class="pass">PASS</b></li><li><code>strong_scaffold_emits_all_three_signals</code><b class="pass">PASS</b></li><li><code>feedback_only_has_no_hints</code><b class="pass">PASS</b></li><li><code>teacher_off_has_zero_teacher_signal</code><b class="pass">PASS</b></li><li><code>mastery_anneals_effective_strength</code><b class="pass">PASS</b></li><li><code>parameterized_actions_preserved</code><b class="pass">PASS</b></li><li><code>philosophy_terms_present</code><b class="pass">PASS</b></li><li><code>no_secret_or_bad_encoding</code><b class="pass">PASS</b></li></ul></section>
+</main>
+</body>
+</html>

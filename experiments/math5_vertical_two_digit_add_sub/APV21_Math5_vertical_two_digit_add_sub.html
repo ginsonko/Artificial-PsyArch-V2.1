@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 Math-5 两位数竖式</title>
+  <style>
+    :root { --ink:#17212b; --line:#d9e2ec; --paper:#f5f7fa; --panel:#fff; --green:#176f62; --red:#b54444; --blue:#2f5f91; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:38px 44px; background:#eef5f3; border-bottom:1px solid var(--line); }
+    main { max-width:1340px; margin:0 auto; padding:24px; }
+    h1 { margin:0 0 12px; font-size:36px; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:24px; letter-spacing:0; }
+    h3 { margin:0 0 8px; font-size:19px; letter-spacing:0; }
+    p, li { line-height:1.74; }
+    .lead { max-width:1080px; font-size:18px; color:#34495d; }
+    .metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .metric b { display:block; font-size:22px; color:var(--green); margin-top:8px; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+    pre { background:#edf2f7; border-radius:8px; padding:12px; overflow:auto; font-size:18px; line-height:1.35; }
+    code { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    li b.pass { float:right; color:var(--green); }
+    li b.fail { float:right; color:var(--red); }
+    @media (max-width: 980px) { .metrics,.grid { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 Math-5: 两位数加减竖式</h1>
+  <p class="lead">Math-5 验证 APV2.1 可以把两位数加减竖式表达为列对齐、焦点移动、进位/借位、草稿回读、行动反馈链和奖惩修订的累计经验。</p>
+  <div class="metrics">
+    <div class="metric">总体验收<b>PASS</b></div>
+    <div class="metric">最终正确<b>12/12</b></div>
+    <div class="metric">进位/借位<b>3/3</b></div>
+    <div class="metric">奖惩<b>12/6</b></div>
+  </div>
+</header>
+<main>
+  <section class="panel"><h2>给小白看的解释</h2><p>这一步像孩子开始正式写两位数竖式: 先把个位和个位对齐, 十位和十位对齐, 从个位开始算, 有进位/借位就把痕迹带到十位, 最后回读自己写的草稿。</p><p>经验包保存的是动作过程、行动反馈、进位/借位痕迹和奖惩修订, 不是保存每道题的答案。</p><p>组合行动不是硬脚本。它先表现为行动反馈连续触发下一步行动的隐式习惯, 再可被抽取成可审计的 action_chain 软经验。</p></section>
+  <section class="panel"><h2>累计经验包</h2><p><b>策略</b>: <code>cumulative_skill_experience_vertical_column_action_chain_only</code></p><p><b>路径</b>: <code>H:\AP原型实验第二期\APV2.1版本原型测试\experiments\math5_vertical_two_digit_add_sub\math5_skill_experience_package_v5.json</code></p><pre>{
+  &quot;practice_count&quot;: 12,
+  &quot;first_correct_count&quot;: 6,
+  &quot;first_correct_rate&quot;: 0.5,
+  &quot;final_correct_count&quot;: 12,
+  &quot;final_correct_rate&quot;: 1.0,
+  &quot;feedback_count&quot;: 18,
+  &quot;reward_count&quot;: 12,
+  &quot;punishment_count&quot;: 6,
+  &quot;revision_count&quot;: 6,
+  &quot;vertical_layout_event_count&quot;: 1,
+  &quot;column_alignment_event_count&quot;: 1,
+  &quot;math_focus_movement_event_count&quot;: 2,
+  &quot;action_chain_abstraction_event_count&quot;: 2,
+  &quot;inherited_event_count&quot;: 188,
+  &quot;new_event_count&quot;: 43,
+  &quot;cumulative_event_count&quot;: 231
+}</pre></section>
+  <section class="panel"><h2>连续 tick 证据</h2><div class="grid">
+            <article class='card'>
+              <h3>23 + 14</h3>
+              <pre>  23
++ 14
+----
+  37</pre>
+              <p>first=37; final=37; corrected=False</p>
+              <p>carry=False; borrow=False; slip=none</p>
+              <ol><li><code>tick 900</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 901</code> recall_vertical_process_schema</li><li><code>tick 902</code> derive_cognitive_feelings</li><li><code>tick 903</code> align_columns</li><li><code>tick 904</code> action_feedback_enter_state_field</li><li><code>tick 905</code> successor_bias_recall_next_action</li><li><code>tick 906</code> draw_horizontal_line</li><li><code>tick 907</code> action_feedback_enter_state_field</li><li><code>tick 908</code> successor_bias_recall_next_action</li><li><code>tick 909</code> move_math_focus</li><li><code>tick 910</code> action_feedback_enter_state_field</li><li><code>tick 911</code> successor_bias_recall_next_action</li><li><code>tick 912</code> recompute_ones_column</li><li><code>tick 913</code> execute_parameterized_count_step</li><li><code>tick 914</code> execute_parameterized_count_step</li><li><code>tick 915</code> execute_parameterized_count_step</li><li><code>tick 916</code> execute_parameterized_count_step</li><li><code>tick 917</code> write_column_digit</li><li><code>tick 918</code> action_feedback_enter_state_field</li><li><code>tick 919</code> successor_bias_recall_next_action</li><li><code>tick 920</code> move_math_focus</li><li><code>tick 921</code> action_feedback_enter_state_field</li><li><code>tick 922</code> successor_bias_recall_next_action</li><li><code>tick 923</code> recompute_tens_column</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>42 + 35</h3>
+              <pre>  42
++ 35
+----
+  77</pre>
+              <p>first=87; final=77; corrected=True</p>
+              <p>carry=False; borrow=False; slip=tens_digit_slip</p>
+              <ol><li><code>tick 970</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 971</code> recall_vertical_process_schema</li><li><code>tick 972</code> derive_cognitive_feelings</li><li><code>tick 973</code> align_columns</li><li><code>tick 974</code> action_feedback_enter_state_field</li><li><code>tick 975</code> successor_bias_recall_next_action</li><li><code>tick 976</code> draw_horizontal_line</li><li><code>tick 977</code> action_feedback_enter_state_field</li><li><code>tick 978</code> successor_bias_recall_next_action</li><li><code>tick 979</code> move_math_focus</li><li><code>tick 980</code> action_feedback_enter_state_field</li><li><code>tick 981</code> successor_bias_recall_next_action</li><li><code>tick 982</code> recompute_ones_column</li><li><code>tick 983</code> execute_parameterized_count_step</li><li><code>tick 984</code> execute_parameterized_count_step</li><li><code>tick 985</code> execute_parameterized_count_step</li><li><code>tick 986</code> execute_parameterized_count_step</li><li><code>tick 987</code> execute_parameterized_count_step</li><li><code>tick 988</code> write_column_digit</li><li><code>tick 989</code> action_feedback_enter_state_field</li><li><code>tick 990</code> successor_bias_recall_next_action</li><li><code>tick 991</code> move_math_focus</li><li><code>tick 992</code> action_feedback_enter_state_field</li><li><code>tick 993</code> successor_bias_recall_next_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>31 + 26</h3>
+              <pre>  31
++ 26
+----
+  57</pre>
+              <p>first=57; final=57; corrected=False</p>
+              <p>carry=False; borrow=False; slip=none</p>
+              <ol><li><code>tick 1040</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 1041</code> recall_vertical_process_schema</li><li><code>tick 1042</code> derive_cognitive_feelings</li><li><code>tick 1043</code> align_columns</li><li><code>tick 1044</code> action_feedback_enter_state_field</li><li><code>tick 1045</code> successor_bias_recall_next_action</li><li><code>tick 1046</code> draw_horizontal_line</li><li><code>tick 1047</code> action_feedback_enter_state_field</li><li><code>tick 1048</code> successor_bias_recall_next_action</li><li><code>tick 1049</code> move_math_focus</li><li><code>tick 1050</code> action_feedback_enter_state_field</li><li><code>tick 1051</code> successor_bias_recall_next_action</li><li><code>tick 1052</code> recompute_ones_column</li><li><code>tick 1053</code> execute_parameterized_count_step</li><li><code>tick 1054</code> execute_parameterized_count_step</li><li><code>tick 1055</code> execute_parameterized_count_step</li><li><code>tick 1056</code> execute_parameterized_count_step</li><li><code>tick 1057</code> execute_parameterized_count_step</li><li><code>tick 1058</code> execute_parameterized_count_step</li><li><code>tick 1059</code> write_column_digit</li><li><code>tick 1060</code> action_feedback_enter_state_field</li><li><code>tick 1061</code> successor_bias_recall_next_action</li><li><code>tick 1062</code> move_math_focus</li><li><code>tick 1063</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>28 + 17</h3>
+              <pre>  28
++ 17
+----
+  45</pre>
+              <p>first=35; final=45; corrected=True</p>
+              <p>carry=True; borrow=False; slip=missing_carry_to_tens</p>
+              <ol><li><code>tick 1110</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 1111</code> recall_vertical_process_schema</li><li><code>tick 1112</code> derive_cognitive_feelings</li><li><code>tick 1113</code> align_columns</li><li><code>tick 1114</code> action_feedback_enter_state_field</li><li><code>tick 1115</code> successor_bias_recall_next_action</li><li><code>tick 1116</code> draw_horizontal_line</li><li><code>tick 1117</code> action_feedback_enter_state_field</li><li><code>tick 1118</code> successor_bias_recall_next_action</li><li><code>tick 1119</code> move_math_focus</li><li><code>tick 1120</code> action_feedback_enter_state_field</li><li><code>tick 1121</code> successor_bias_recall_next_action</li><li><code>tick 1122</code> recompute_ones_column</li><li><code>tick 1123</code> execute_parameterized_count_step</li><li><code>tick 1124</code> carry_one</li><li><code>tick 1125</code> execute_parameterized_count_step</li><li><code>tick 1126</code> execute_parameterized_count_step</li><li><code>tick 1127</code> execute_parameterized_count_step</li><li><code>tick 1128</code> execute_parameterized_count_step</li><li><code>tick 1129</code> execute_parameterized_count_step</li><li><code>tick 1130</code> execute_parameterized_count_step</li><li><code>tick 1131</code> write_carry_marker</li><li><code>tick 1132</code> action_feedback_enter_state_field</li><li><code>tick 1133</code> successor_bias_recall_next_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>46 + 38</h3>
+              <pre>  46
++ 38
+----
+  84</pre>
+              <p>first=84; final=84; corrected=False</p>
+              <p>carry=True; borrow=False; slip=none</p>
+              <ol><li><code>tick 1180</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 1181</code> recall_vertical_process_schema</li><li><code>tick 1182</code> derive_cognitive_feelings</li><li><code>tick 1183</code> align_columns</li><li><code>tick 1184</code> action_feedback_enter_state_field</li><li><code>tick 1185</code> successor_bias_recall_next_action</li><li><code>tick 1186</code> draw_horizontal_line</li><li><code>tick 1187</code> action_feedback_enter_state_field</li><li><code>tick 1188</code> successor_bias_recall_next_action</li><li><code>tick 1189</code> move_math_focus</li><li><code>tick 1190</code> action_feedback_enter_state_field</li><li><code>tick 1191</code> successor_bias_recall_next_action</li><li><code>tick 1192</code> recompute_ones_column</li><li><code>tick 1193</code> execute_parameterized_count_step</li><li><code>tick 1194</code> execute_parameterized_count_step</li><li><code>tick 1195</code> execute_parameterized_count_step</li><li><code>tick 1196</code> carry_one</li><li><code>tick 1197</code> execute_parameterized_count_step</li><li><code>tick 1198</code> execute_parameterized_count_step</li><li><code>tick 1199</code> execute_parameterized_count_step</li><li><code>tick 1200</code> execute_parameterized_count_step</li><li><code>tick 1201</code> execute_parameterized_count_step</li><li><code>tick 1202</code> write_carry_marker</li><li><code>tick 1203</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>59 + 24</h3>
+              <pre>  59
++ 24
+----
+  83</pre>
+              <p>first=82; final=83; corrected=True</p>
+              <p>carry=True; borrow=False; slip=ones_digit_slip</p>
+              <ol><li><code>tick 1250</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 1251</code> recall_vertical_process_schema</li><li><code>tick 1252</code> derive_cognitive_feelings</li><li><code>tick 1253</code> align_columns</li><li><code>tick 1254</code> action_feedback_enter_state_field</li><li><code>tick 1255</code> successor_bias_recall_next_action</li><li><code>tick 1256</code> draw_horizontal_line</li><li><code>tick 1257</code> action_feedback_enter_state_field</li><li><code>tick 1258</code> successor_bias_recall_next_action</li><li><code>tick 1259</code> move_math_focus</li><li><code>tick 1260</code> action_feedback_enter_state_field</li><li><code>tick 1261</code> successor_bias_recall_next_action</li><li><code>tick 1262</code> recompute_ones_column</li><li><code>tick 1263</code> carry_one</li><li><code>tick 1264</code> execute_parameterized_count_step</li><li><code>tick 1265</code> execute_parameterized_count_step</li><li><code>tick 1266</code> execute_parameterized_count_step</li><li><code>tick 1267</code> execute_parameterized_count_step</li><li><code>tick 1268</code> write_carry_marker</li><li><code>tick 1269</code> action_feedback_enter_state_field</li><li><code>tick 1270</code> successor_bias_recall_next_action</li><li><code>tick 1271</code> write_column_digit</li><li><code>tick 1272</code> action_feedback_enter_state_field</li><li><code>tick 1273</code> successor_bias_recall_next_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>57 - 23</h3>
+              <pre>  57
+- 23
+----
+  34</pre>
+              <p>first=34; final=34; corrected=False</p>
+              <p>carry=False; borrow=False; slip=none</p>
+              <ol><li><code>tick 1320</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 1321</code> recall_vertical_process_schema</li><li><code>tick 1322</code> derive_cognitive_feelings</li><li><code>tick 1323</code> align_columns</li><li><code>tick 1324</code> action_feedback_enter_state_field</li><li><code>tick 1325</code> successor_bias_recall_next_action</li><li><code>tick 1326</code> draw_horizontal_line</li><li><code>tick 1327</code> action_feedback_enter_state_field</li><li><code>tick 1328</code> successor_bias_recall_next_action</li><li><code>tick 1329</code> move_math_focus</li><li><code>tick 1330</code> action_feedback_enter_state_field</li><li><code>tick 1331</code> successor_bias_recall_next_action</li><li><code>tick 1332</code> recompute_ones_column</li><li><code>tick 1333</code> execute_parameterized_count_step</li><li><code>tick 1334</code> execute_parameterized_count_step</li><li><code>tick 1335</code> execute_parameterized_count_step</li><li><code>tick 1336</code> write_column_digit</li><li><code>tick 1337</code> action_feedback_enter_state_field</li><li><code>tick 1338</code> successor_bias_recall_next_action</li><li><code>tick 1339</code> move_math_focus</li><li><code>tick 1340</code> action_feedback_enter_state_field</li><li><code>tick 1341</code> successor_bias_recall_next_action</li><li><code>tick 1342</code> recompute_tens_column</li><li><code>tick 1343</code> execute_parameterized_count_step</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>86 - 42</h3>
+              <pre>  86
+- 42
+----
+  44</pre>
+              <p>first=54; final=44; corrected=True</p>
+              <p>carry=False; borrow=False; slip=tens_digit_slip</p>
+              <ol><li><code>tick 1390</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 1391</code> recall_vertical_process_schema</li><li><code>tick 1392</code> derive_cognitive_feelings</li><li><code>tick 1393</code> align_columns</li><li><code>tick 1394</code> action_feedback_enter_state_field</li><li><code>tick 1395</code> successor_bias_recall_next_action</li><li><code>tick 1396</code> draw_horizontal_line</li><li><code>tick 1397</code> action_feedback_enter_state_field</li><li><code>tick 1398</code> successor_bias_recall_next_action</li><li><code>tick 1399</code> move_math_focus</li><li><code>tick 1400</code> action_feedback_enter_state_field</li><li><code>tick 1401</code> successor_bias_recall_next_action</li><li><code>tick 1402</code> recompute_ones_column</li><li><code>tick 1403</code> execute_parameterized_count_step</li><li><code>tick 1404</code> execute_parameterized_count_step</li><li><code>tick 1405</code> write_column_digit</li><li><code>tick 1406</code> action_feedback_enter_state_field</li><li><code>tick 1407</code> successor_bias_recall_next_action</li><li><code>tick 1408</code> move_math_focus</li><li><code>tick 1409</code> action_feedback_enter_state_field</li><li><code>tick 1410</code> successor_bias_recall_next_action</li><li><code>tick 1411</code> recompute_tens_column</li><li><code>tick 1412</code> execute_parameterized_count_step</li><li><code>tick 1413</code> execute_parameterized_count_step</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>74 - 21</h3>
+              <pre>  74
+- 21
+----
+  53</pre>
+              <p>first=53; final=53; corrected=False</p>
+              <p>carry=False; borrow=False; slip=none</p>
+              <ol><li><code>tick 1460</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 1461</code> recall_vertical_process_schema</li><li><code>tick 1462</code> derive_cognitive_feelings</li><li><code>tick 1463</code> align_columns</li><li><code>tick 1464</code> action_feedback_enter_state_field</li><li><code>tick 1465</code> successor_bias_recall_next_action</li><li><code>tick 1466</code> draw_horizontal_line</li><li><code>tick 1467</code> action_feedback_enter_state_field</li><li><code>tick 1468</code> successor_bias_recall_next_action</li><li><code>tick 1469</code> move_math_focus</li><li><code>tick 1470</code> action_feedback_enter_state_field</li><li><code>tick 1471</code> successor_bias_recall_next_action</li><li><code>tick 1472</code> recompute_ones_column</li><li><code>tick 1473</code> execute_parameterized_count_step</li><li><code>tick 1474</code> write_column_digit</li><li><code>tick 1475</code> action_feedback_enter_state_field</li><li><code>tick 1476</code> successor_bias_recall_next_action</li><li><code>tick 1477</code> move_math_focus</li><li><code>tick 1478</code> action_feedback_enter_state_field</li><li><code>tick 1479</code> successor_bias_recall_next_action</li><li><code>tick 1480</code> recompute_tens_column</li><li><code>tick 1481</code> execute_parameterized_count_step</li><li><code>tick 1482</code> execute_parameterized_count_step</li><li><code>tick 1483</code> write_column_digit</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>53 - 28</h3>
+              <pre>  53
+- 28
+----
+  25</pre>
+              <p>first=35; final=25; corrected=True</p>
+              <p>carry=False; borrow=True; slip=missing_borrow_to_tens</p>
+              <ol><li><code>tick 1530</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 1531</code> recall_vertical_process_schema</li><li><code>tick 1532</code> derive_cognitive_feelings</li><li><code>tick 1533</code> align_columns</li><li><code>tick 1534</code> action_feedback_enter_state_field</li><li><code>tick 1535</code> successor_bias_recall_next_action</li><li><code>tick 1536</code> draw_horizontal_line</li><li><code>tick 1537</code> action_feedback_enter_state_field</li><li><code>tick 1538</code> successor_bias_recall_next_action</li><li><code>tick 1539</code> move_math_focus</li><li><code>tick 1540</code> action_feedback_enter_state_field</li><li><code>tick 1541</code> successor_bias_recall_next_action</li><li><code>tick 1542</code> recompute_ones_column</li><li><code>tick 1543</code> borrow_one</li><li><code>tick 1544</code> execute_parameterized_count_step</li><li><code>tick 1545</code> execute_parameterized_count_step</li><li><code>tick 1546</code> execute_parameterized_count_step</li><li><code>tick 1547</code> execute_parameterized_count_step</li><li><code>tick 1548</code> execute_parameterized_count_step</li><li><code>tick 1549</code> execute_parameterized_count_step</li><li><code>tick 1550</code> execute_parameterized_count_step</li><li><code>tick 1551</code> execute_parameterized_count_step</li><li><code>tick 1552</code> write_borrow_regroup</li><li><code>tick 1553</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>71 - 46</h3>
+              <pre>  71
+- 46
+----
+  25</pre>
+              <p>first=25; final=25; corrected=False</p>
+              <p>carry=False; borrow=True; slip=none</p>
+              <ol><li><code>tick 1600</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 1601</code> recall_vertical_process_schema</li><li><code>tick 1602</code> derive_cognitive_feelings</li><li><code>tick 1603</code> align_columns</li><li><code>tick 1604</code> action_feedback_enter_state_field</li><li><code>tick 1605</code> successor_bias_recall_next_action</li><li><code>tick 1606</code> draw_horizontal_line</li><li><code>tick 1607</code> action_feedback_enter_state_field</li><li><code>tick 1608</code> successor_bias_recall_next_action</li><li><code>tick 1609</code> move_math_focus</li><li><code>tick 1610</code> action_feedback_enter_state_field</li><li><code>tick 1611</code> successor_bias_recall_next_action</li><li><code>tick 1612</code> recompute_ones_column</li><li><code>tick 1613</code> borrow_one</li><li><code>tick 1614</code> execute_parameterized_count_step</li><li><code>tick 1615</code> execute_parameterized_count_step</li><li><code>tick 1616</code> execute_parameterized_count_step</li><li><code>tick 1617</code> execute_parameterized_count_step</li><li><code>tick 1618</code> execute_parameterized_count_step</li><li><code>tick 1619</code> execute_parameterized_count_step</li><li><code>tick 1620</code> write_borrow_regroup</li><li><code>tick 1621</code> action_feedback_enter_state_field</li><li><code>tick 1622</code> successor_bias_recall_next_action</li><li><code>tick 1623</code> write_column_digit</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>64 - 39</h3>
+              <pre>  64
+- 39
+----
+  25</pre>
+              <p>first=24; final=25; corrected=True</p>
+              <p>carry=False; borrow=True; slip=ones_digit_slip</p>
+              <ol><li><code>tick 1670</code> perceive_vertical_arithmetic_prompt</li><li><code>tick 1671</code> recall_vertical_process_schema</li><li><code>tick 1672</code> derive_cognitive_feelings</li><li><code>tick 1673</code> align_columns</li><li><code>tick 1674</code> action_feedback_enter_state_field</li><li><code>tick 1675</code> successor_bias_recall_next_action</li><li><code>tick 1676</code> draw_horizontal_line</li><li><code>tick 1677</code> action_feedback_enter_state_field</li><li><code>tick 1678</code> successor_bias_recall_next_action</li><li><code>tick 1679</code> move_math_focus</li><li><code>tick 1680</code> action_feedback_enter_state_field</li><li><code>tick 1681</code> successor_bias_recall_next_action</li><li><code>tick 1682</code> recompute_ones_column</li><li><code>tick 1683</code> borrow_one</li><li><code>tick 1684</code> execute_parameterized_count_step</li><li><code>tick 1685</code> execute_parameterized_count_step</li><li><code>tick 1686</code> execute_parameterized_count_step</li><li><code>tick 1687</code> execute_parameterized_count_step</li><li><code>tick 1688</code> execute_parameterized_count_step</li><li><code>tick 1689</code> execute_parameterized_count_step</li><li><code>tick 1690</code> execute_parameterized_count_step</li><li><code>tick 1691</code> execute_parameterized_count_step</li><li><code>tick 1692</code> execute_parameterized_count_step</li><li><code>tick 1693</code> write_borrow_regroup</li></ol>
+            </article>
+            </div></section>
+  <section class="panel"><h2>哲学护栏</h2><ul><li>通用为主: 竖式是列对齐、焦点移动、计数、进位、借位、草稿回读的过程链, 不是题库答案规则。</li><li>all-SA: 布局、列、行动、行动反馈、carry/borrow、认知感受、奖惩都可以进入状态场。</li><li>soft bias: action_chain 是由成功反馈链抽取的软后继偏置, 不是硬调度器。</li><li>teacher-off: 练习题阶段零 state_items、零 action_biases、零 feedback; 反馈只在行动后出现。</li><li>parameterized action: align/draw/focus/count/carry/borrow/write/reread/replace/compose 全部保留参数。</li><li>persistence boundary: v5 累计包保存过程与后果, 不保存题库答案。</li></ul></section>
+  <section class="panel"><h2>自检</h2><ul><li><code>design_cold_save_exists</code><b class="pass">PASS</b></li><li><code>self_review_cold_save_exists</code><b class="pass">PASS</b></li><li><code>final_report_cold_save_exists</code><b class="pass">PASS</b></li><li><code>loaded_math4_package</code><b class="pass">PASS</b></li><li><code>cumulative_package_persisted</code><b class="pass">PASS</b></li><li><code>experience_events_accumulated</code><b class="pass">PASS</b></li><li><code>retains_zero_to_nine_digits</code><b class="pass">PASS</b></li><li><code>retains_carry_borrow_place_value</code><b class="pass">PASS</b></li><li><code>vertical_material_added</code><b class="pass">PASS</b></li><li><code>practice_case_count</code><b class="pass">PASS</b></li><li><code>carry_and_borrow_case_count</code><b class="pass">PASS</b></li><li><code>teacher_off_prompt_signals_empty</code><b class="pass">PASS</b></li><li><code>all_final_results_correct</code><b class="pass">PASS</b></li><li><code>all_cases_have_vertical_trace</code><b class="pass">PASS</b></li><li><code>action_feedback_chain_visible</code><b class="pass">PASS</b></li><li><code>carry_cases_have_carry_one</code><b class="pass">PASS</b></li><li><code>borrow_cases_have_borrow_one</code><b class="pass">PASS</b></li><li><code>reward_and_punishment_recorded</code><b class="pass">PASS</b></li><li><code>revision_events_recorded</code><b class="pass">PASS</b></li><li><code>slip_cases_start_wrong_then_correct</code><b class="pass">PASS</b></li><li><code>wrong_cases_have_punishment</code><b class="pass">PASS</b></li><li><code>revised_cases_have_reward</code><b class="pass">PASS</b></li><li><code>revised_cases_have_reread_recompute_replace</code><b class="pass">PASS</b></li><li><code>uses_cognitive_feeling_factory</code><b class="pass">PASS</b></li><li><code>no_lookup_or_teacher_answer_terms_in_package</code><b class="pass">PASS</b></li><li><code>philosophy_terms_present</code><b class="pass">PASS</b></li><li><code>no_secret_or_bad_encoding</code><b class="pass">PASS</b></li></ul></section>
+</main>
+</body>
+</html>

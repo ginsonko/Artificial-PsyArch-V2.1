@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 Math-12 三位数乘两位数竖式</title>
+  <style>
+    :root { --ink:#17202a; --line:#d9e2ec; --paper:#f6f7fb; --panel:#fff; --green:#176b56; --red:#a94442; --blue:#315f7c; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:38px 44px; background:#f0f4ec; border-bottom:1px solid var(--line); }
+    main { max-width:1440px; margin:0 auto; padding:24px; }
+    h1 { margin:0 0 12px; font-size:36px; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:24px; letter-spacing:0; }
+    h3 { margin:0 0 8px; font-size:18px; letter-spacing:0; }
+    p, li, td, th { line-height:1.72; }
+    .lead { max-width:1120px; font-size:18px; color:#3d4d5c; }
+    .metrics { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; min-height:96px; }
+    .metric b { display:block; font-size:22px; color:var(--green); margin-top:8px; word-break:break-word; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th,td { border-bottom:1px solid var(--line); text-align:left; padding:10px; }
+    pre { background:#edf2f7; border-radius:8px; padding:12px; overflow:auto; font-size:17px; line-height:1.35; }
+    code { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    li b.pass { float:right; color:var(--green); margin-left:12px; }
+    li b.fail { float:right; color:var(--red); margin-left:12px; }
+    @media (max-width: 1080px) { .metrics,.grid { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 Math-12: 三位数乘两位数竖式</h1>
+  <p class="lead">Math-12 验证 APV2.1 能否把两位数乘法竖式链自然扩展到三位数乘两位数, 并在 teacher-off 随机题流中回读、修订和稳定。</p>
+  <div class="metrics">
+    <div class="metric">总体验收<b>PASS</b></div>
+    <div class="metric">随机题流<b>40 题 / 5 轮</b></div>
+    <div class="metric">最终正确<b>40/40</b></div>
+    <div class="metric">first-correct<b>0.3 -> 0.8</b></div>
+    <div class="metric">revision<b>6 -> 1</b></div>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <h2>给小白看的解释</h2>
+    <p>这一步像孩子已经会两位数乘法竖式后, 开始面对三位数乘两位数。它仍然先用个位乘一遍三位数, 再用十位乘一遍三位数并左移一位, 最后把两行部分积相加。</p>
+    <p>teacher-off 阶段只给题目本身, 不给答案、部分积、下一步动作或三位数专用规则。v12 保存的是动作过程、反馈、修订和曲线, 不是题目答案表。</p>
+    <p>如果曲线通过, 说明原来的列处理和部分积链能在列数增加时继续工作, 已出现多位乘法扩展雏形。</p>
+    <p>它还不证明任意多位乘法、除法竖式、应用题语言理解或完整小学数学已经完成。</p>
+  </section>
+  <section class="panel">
+    <h2>扩展保持曲线</h2>
+    <table><thead><tr><th>Round</th><th>题数</th><th>首次正确率</th><th>最终正确率</th><th>修订数</th><th>高压力题</th><th>平均列事件</th><th>稳定度</th></tr></thead><tbody><tr><td>1</td><td>8</td><td>0.25</td><td>1.0</td><td>6</td><td>3</td><td>11.88</td><td>0.26</td></tr><tr><td>2</td><td>8</td><td>0.375</td><td>1.0</td><td>5</td><td>3</td><td>11.75</td><td>0.39</td></tr><tr><td>3</td><td>8</td><td>0.5</td><td>1.0</td><td>4</td><td>3</td><td>11.5</td><td>0.52</td></tr><tr><td>4</td><td>8</td><td>0.75</td><td>1.0</td><td>2</td><td>3</td><td>12.25</td><td>0.65</td></tr><tr><td>5</td><td>8</td><td>0.875</td><td>1.0</td><td>1</td><td>3</td><td>11.88</td><td>0.78</td></tr></tbody></table>
+  </section>
+  <section class="panel">
+    <h2>典型三位乘两位竖式过程</h2>
+    <div class="grid">
+            <article class='card'>
+              <h3>R1: 237 x 82</h3>
+              <pre>   237
+x   82
+------
+   474
+ 18960
+------
+ 19434</pre>
+              <p>partials=474 + 18960; first=19354; final=19434; corrected=True</p>
+              <p>category=three_by_two_carry_heavy; pressure=7; columns=12; reason=partial_row_carry_slip</p>
+              <ol><li><code>tick 2400</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 2401</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 2402</code> derive_cognitive_feelings</li><li><code>tick 2403</code> align_vertical_multiplication_layout</li><li><code>tick 2404</code> action_feedback_enter_state_field</li><li><code>tick 2405</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2406</code> write_first_partial_row</li><li><code>tick 2407</code> move_math_focus</li><li><code>tick 2408</code> recall_multiplication_fact_for_column</li><li><code>tick 2409</code> write_partial_product_digit</li><li><code>tick 2410</code> propagate_multiplication_carry</li><li><code>tick 2411</code> action_feedback_enter_state_field</li><li><code>tick 2412</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2413</code> move_math_focus</li><li><code>tick 2414</code> recall_multiplication_fact_for_column</li><li><code>tick 2415</code> write_partial_product_digit</li><li><code>tick 2416</code> action_feedback_enter_state_field</li><li><code>tick 2417</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2418</code> move_math_focus</li><li><code>tick 2419</code> recall_multiplication_fact_for_column</li><li><code>tick 2420</code> write_partial_product_digit</li><li><code>tick 2421</code> action_feedback_enter_state_field</li><li><code>tick 2422</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2423</code> write_second_partial_row</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 212 x 24</h3>
+              <pre>  212
+x  24
+-----
+  848
+ 4240
+-----
+ 5088</pre>
+              <p>partials=848 + 4240; first=5088; final=5088; corrected=False</p>
+              <p>category=three_by_two_plain; pressure=1; columns=10; reason=none</p>
+              <ol><li><code>tick 2530</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 2531</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 2532</code> derive_cognitive_feelings</li><li><code>tick 2533</code> align_vertical_multiplication_layout</li><li><code>tick 2534</code> action_feedback_enter_state_field</li><li><code>tick 2535</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2536</code> write_first_partial_row</li><li><code>tick 2537</code> move_math_focus</li><li><code>tick 2538</code> recall_multiplication_fact_for_column</li><li><code>tick 2539</code> write_partial_product_digit</li><li><code>tick 2540</code> action_feedback_enter_state_field</li><li><code>tick 2541</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2542</code> move_math_focus</li><li><code>tick 2543</code> recall_multiplication_fact_for_column</li><li><code>tick 2544</code> write_partial_product_digit</li><li><code>tick 2545</code> action_feedback_enter_state_field</li><li><code>tick 2546</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2547</code> move_math_focus</li><li><code>tick 2548</code> recall_multiplication_fact_for_column</li><li><code>tick 2549</code> write_partial_product_digit</li><li><code>tick 2550</code> action_feedback_enter_state_field</li><li><code>tick 2551</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2552</code> write_second_partial_row</li><li><code>tick 2553</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 656 x 88</h3>
+              <pre>   656
+x   88
+------
+  5248
+ 52480
+------
+ 57728</pre>
+              <p>partials=5248 + 52480; first=57648; final=57728; corrected=True</p>
+              <p>category=three_by_two_carry_heavy; pressure=8; columns=13; reason=partial_row_carry_slip</p>
+              <ol><li><code>tick 2660</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 2661</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 2662</code> derive_cognitive_feelings</li><li><code>tick 2663</code> align_vertical_multiplication_layout</li><li><code>tick 2664</code> action_feedback_enter_state_field</li><li><code>tick 2665</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2666</code> write_first_partial_row</li><li><code>tick 2667</code> move_math_focus</li><li><code>tick 2668</code> recall_multiplication_fact_for_column</li><li><code>tick 2669</code> write_partial_product_digit</li><li><code>tick 2670</code> propagate_multiplication_carry</li><li><code>tick 2671</code> action_feedback_enter_state_field</li><li><code>tick 2672</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2673</code> move_math_focus</li><li><code>tick 2674</code> recall_multiplication_fact_for_column</li><li><code>tick 2675</code> write_partial_product_digit</li><li><code>tick 2676</code> propagate_multiplication_carry</li><li><code>tick 2677</code> action_feedback_enter_state_field</li><li><code>tick 2678</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2679</code> move_math_focus</li><li><code>tick 2680</code> recall_multiplication_fact_for_column</li><li><code>tick 2681</code> write_partial_product_digit</li><li><code>tick 2682</code> propagate_multiplication_carry</li><li><code>tick 2683</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 417 x 23</h3>
+              <pre>  417
+x  23
+-----
+ 1251
+ 8340
+-----
+ 9591</pre>
+              <p>partials=1251 + 8340; first=2085; final=9591; corrected=True</p>
+              <p>category=three_by_two_plain; pressure=3; columns=11; reason=missing_second_row_place_shift</p>
+              <ol><li><code>tick 2790</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 2791</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 2792</code> derive_cognitive_feelings</li><li><code>tick 2793</code> align_vertical_multiplication_layout</li><li><code>tick 2794</code> action_feedback_enter_state_field</li><li><code>tick 2795</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2796</code> write_first_partial_row</li><li><code>tick 2797</code> move_math_focus</li><li><code>tick 2798</code> recall_multiplication_fact_for_column</li><li><code>tick 2799</code> write_partial_product_digit</li><li><code>tick 2800</code> propagate_multiplication_carry</li><li><code>tick 2801</code> action_feedback_enter_state_field</li><li><code>tick 2802</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2803</code> move_math_focus</li><li><code>tick 2804</code> recall_multiplication_fact_for_column</li><li><code>tick 2805</code> write_partial_product_digit</li><li><code>tick 2806</code> action_feedback_enter_state_field</li><li><code>tick 2807</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2808</code> move_math_focus</li><li><code>tick 2809</code> recall_multiplication_fact_for_column</li><li><code>tick 2810</code> write_partial_product_digit</li><li><code>tick 2811</code> propagate_multiplication_carry</li><li><code>tick 2812</code> action_feedback_enter_state_field</li><li><code>tick 2813</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 142 x 43</h3>
+              <pre>  142
+x  43
+-----
+  426
+ 5680
+-----
+ 6106</pre>
+              <p>partials=426 + 5680; first=6106; final=6106; corrected=False</p>
+              <p>category=three_by_two_mixed_carry; pressure=4; columns=10; reason=none</p>
+              <ol><li><code>tick 2920</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 2921</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 2922</code> derive_cognitive_feelings</li><li><code>tick 2923</code> align_vertical_multiplication_layout</li><li><code>tick 2924</code> action_feedback_enter_state_field</li><li><code>tick 2925</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2926</code> write_first_partial_row</li><li><code>tick 2927</code> move_math_focus</li><li><code>tick 2928</code> recall_multiplication_fact_for_column</li><li><code>tick 2929</code> write_partial_product_digit</li><li><code>tick 2930</code> action_feedback_enter_state_field</li><li><code>tick 2931</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2932</code> move_math_focus</li><li><code>tick 2933</code> recall_multiplication_fact_for_column</li><li><code>tick 2934</code> write_partial_product_digit</li><li><code>tick 2935</code> propagate_multiplication_carry</li><li><code>tick 2936</code> action_feedback_enter_state_field</li><li><code>tick 2937</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2938</code> move_math_focus</li><li><code>tick 2939</code> recall_multiplication_fact_for_column</li><li><code>tick 2940</code> write_partial_product_digit</li><li><code>tick 2941</code> action_feedback_enter_state_field</li><li><code>tick 2942</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 2943</code> write_second_partial_row</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 341 x 36</h3>
+              <pre>   341
+x   36
+------
+  2046
+ 10230
+------
+ 12276</pre>
+              <p>partials=2046 + 10230; first=3069; final=12276; corrected=True</p>
+              <p>category=three_by_two_mixed_carry; pressure=5; columns=13; reason=missing_second_row_place_shift</p>
+              <ol><li><code>tick 3050</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 3051</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3052</code> derive_cognitive_feelings</li><li><code>tick 3053</code> align_vertical_multiplication_layout</li><li><code>tick 3054</code> action_feedback_enter_state_field</li><li><code>tick 3055</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3056</code> write_first_partial_row</li><li><code>tick 3057</code> move_math_focus</li><li><code>tick 3058</code> recall_multiplication_fact_for_column</li><li><code>tick 3059</code> write_partial_product_digit</li><li><code>tick 3060</code> action_feedback_enter_state_field</li><li><code>tick 3061</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3062</code> move_math_focus</li><li><code>tick 3063</code> recall_multiplication_fact_for_column</li><li><code>tick 3064</code> write_partial_product_digit</li><li><code>tick 3065</code> propagate_multiplication_carry</li><li><code>tick 3066</code> action_feedback_enter_state_field</li><li><code>tick 3067</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3068</code> move_math_focus</li><li><code>tick 3069</code> recall_multiplication_fact_for_column</li><li><code>tick 3070</code> write_partial_product_digit</li><li><code>tick 3071</code> propagate_multiplication_carry</li><li><code>tick 3072</code> action_feedback_enter_state_field</li><li><code>tick 3073</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 861 x 72</h3>
+              <pre>   861
+x   72
+------
+  1722
+ 60270
+------
+ 61992</pre>
+              <p>partials=1722 + 60270; first=61982; final=61992; corrected=True</p>
+              <p>category=three_by_two_mixed_carry; pressure=5; columns=13; reason=partial_sum_carry_slip</p>
+              <ol><li><code>tick 3180</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 3181</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3182</code> derive_cognitive_feelings</li><li><code>tick 3183</code> align_vertical_multiplication_layout</li><li><code>tick 3184</code> action_feedback_enter_state_field</li><li><code>tick 3185</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3186</code> write_first_partial_row</li><li><code>tick 3187</code> move_math_focus</li><li><code>tick 3188</code> recall_multiplication_fact_for_column</li><li><code>tick 3189</code> write_partial_product_digit</li><li><code>tick 3190</code> action_feedback_enter_state_field</li><li><code>tick 3191</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3192</code> move_math_focus</li><li><code>tick 3193</code> recall_multiplication_fact_for_column</li><li><code>tick 3194</code> write_partial_product_digit</li><li><code>tick 3195</code> propagate_multiplication_carry</li><li><code>tick 3196</code> action_feedback_enter_state_field</li><li><code>tick 3197</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3198</code> move_math_focus</li><li><code>tick 3199</code> recall_multiplication_fact_for_column</li><li><code>tick 3200</code> write_partial_product_digit</li><li><code>tick 3201</code> propagate_multiplication_carry</li><li><code>tick 3202</code> action_feedback_enter_state_field</li><li><code>tick 3203</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 329 x 47</h3>
+              <pre>   329
+x   47
+------
+  2303
+ 13160
+------
+ 15463</pre>
+              <p>partials=2303 + 13160; first=15453; final=15463; corrected=True</p>
+              <p>category=three_by_two_carry_heavy; pressure=7; columns=13; reason=partial_sum_carry_slip</p>
+              <ol><li><code>tick 3310</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 3311</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3312</code> derive_cognitive_feelings</li><li><code>tick 3313</code> align_vertical_multiplication_layout</li><li><code>tick 3314</code> action_feedback_enter_state_field</li><li><code>tick 3315</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3316</code> write_first_partial_row</li><li><code>tick 3317</code> move_math_focus</li><li><code>tick 3318</code> recall_multiplication_fact_for_column</li><li><code>tick 3319</code> write_partial_product_digit</li><li><code>tick 3320</code> propagate_multiplication_carry</li><li><code>tick 3321</code> action_feedback_enter_state_field</li><li><code>tick 3322</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3323</code> move_math_focus</li><li><code>tick 3324</code> recall_multiplication_fact_for_column</li><li><code>tick 3325</code> write_partial_product_digit</li><li><code>tick 3326</code> propagate_multiplication_carry</li><li><code>tick 3327</code> action_feedback_enter_state_field</li><li><code>tick 3328</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3329</code> move_math_focus</li><li><code>tick 3330</code> recall_multiplication_fact_for_column</li><li><code>tick 3331</code> write_partial_product_digit</li><li><code>tick 3332</code> propagate_multiplication_carry</li><li><code>tick 3333</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 331 x 29</h3>
+              <pre>  331
+x  29
+-----
+ 2979
+ 6620
+-----
+ 9599</pre>
+              <p>partials=2979 + 6620; first=9599; final=9599; corrected=False</p>
+              <p>category=three_by_two_plain; pressure=3; columns=11; reason=none</p>
+              <ol><li><code>tick 3440</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 3441</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3442</code> derive_cognitive_feelings</li><li><code>tick 3443</code> align_vertical_multiplication_layout</li><li><code>tick 3444</code> action_feedback_enter_state_field</li><li><code>tick 3445</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3446</code> write_first_partial_row</li><li><code>tick 3447</code> move_math_focus</li><li><code>tick 3448</code> recall_multiplication_fact_for_column</li><li><code>tick 3449</code> write_partial_product_digit</li><li><code>tick 3450</code> action_feedback_enter_state_field</li><li><code>tick 3451</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3452</code> move_math_focus</li><li><code>tick 3453</code> recall_multiplication_fact_for_column</li><li><code>tick 3454</code> write_partial_product_digit</li><li><code>tick 3455</code> propagate_multiplication_carry</li><li><code>tick 3456</code> action_feedback_enter_state_field</li><li><code>tick 3457</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3458</code> move_math_focus</li><li><code>tick 3459</code> recall_multiplication_fact_for_column</li><li><code>tick 3460</code> write_partial_product_digit</li><li><code>tick 3461</code> propagate_multiplication_carry</li><li><code>tick 3462</code> action_feedback_enter_state_field</li><li><code>tick 3463</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 166 x 23</h3>
+              <pre>  166
+x  23
+-----
+  498
+ 3320
+-----
+ 3818</pre>
+              <p>partials=498 + 3320; first=830; final=3818; corrected=True</p>
+              <p>category=three_by_two_mixed_carry; pressure=5; columns=10; reason=missing_second_row_place_shift</p>
+              <ol><li><code>tick 3570</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 3571</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3572</code> derive_cognitive_feelings</li><li><code>tick 3573</code> align_vertical_multiplication_layout</li><li><code>tick 3574</code> action_feedback_enter_state_field</li><li><code>tick 3575</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3576</code> write_first_partial_row</li><li><code>tick 3577</code> move_math_focus</li><li><code>tick 3578</code> recall_multiplication_fact_for_column</li><li><code>tick 3579</code> write_partial_product_digit</li><li><code>tick 3580</code> propagate_multiplication_carry</li><li><code>tick 3581</code> action_feedback_enter_state_field</li><li><code>tick 3582</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3583</code> move_math_focus</li><li><code>tick 3584</code> recall_multiplication_fact_for_column</li><li><code>tick 3585</code> write_partial_product_digit</li><li><code>tick 3586</code> propagate_multiplication_carry</li><li><code>tick 3587</code> action_feedback_enter_state_field</li><li><code>tick 3588</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3589</code> move_math_focus</li><li><code>tick 3590</code> recall_multiplication_fact_for_column</li><li><code>tick 3591</code> write_partial_product_digit</li><li><code>tick 3592</code> action_feedback_enter_state_field</li><li><code>tick 3593</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 125 x 74</h3>
+              <pre>  125
+x  74
+-----
+  500
+ 8750
+-----
+ 9250</pre>
+              <p>partials=500 + 8750; first=9240; final=9250; corrected=True</p>
+              <p>category=three_by_two_mixed_carry; pressure=5; columns=10; reason=partial_sum_carry_slip</p>
+              <ol><li><code>tick 3700</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 3701</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3702</code> derive_cognitive_feelings</li><li><code>tick 3703</code> align_vertical_multiplication_layout</li><li><code>tick 3704</code> action_feedback_enter_state_field</li><li><code>tick 3705</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3706</code> write_first_partial_row</li><li><code>tick 3707</code> move_math_focus</li><li><code>tick 3708</code> recall_multiplication_fact_for_column</li><li><code>tick 3709</code> write_partial_product_digit</li><li><code>tick 3710</code> propagate_multiplication_carry</li><li><code>tick 3711</code> action_feedback_enter_state_field</li><li><code>tick 3712</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3713</code> move_math_focus</li><li><code>tick 3714</code> recall_multiplication_fact_for_column</li><li><code>tick 3715</code> write_partial_product_digit</li><li><code>tick 3716</code> propagate_multiplication_carry</li><li><code>tick 3717</code> action_feedback_enter_state_field</li><li><code>tick 3718</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3719</code> move_math_focus</li><li><code>tick 3720</code> recall_multiplication_fact_for_column</li><li><code>tick 3721</code> write_partial_product_digit</li><li><code>tick 3722</code> action_feedback_enter_state_field</li><li><code>tick 3723</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 538 x 57</h3>
+              <pre>   538
+x   57
+------
+  3766
+ 26900
+------
+ 30666</pre>
+              <p>partials=3766 + 26900; first=30656; final=30666; corrected=True</p>
+              <p>category=three_by_two_carry_heavy; pressure=9; columns=13; reason=partial_sum_carry_slip</p>
+              <ol><li><code>tick 3830</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 3831</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3832</code> derive_cognitive_feelings</li><li><code>tick 3833</code> align_vertical_multiplication_layout</li><li><code>tick 3834</code> action_feedback_enter_state_field</li><li><code>tick 3835</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3836</code> write_first_partial_row</li><li><code>tick 3837</code> move_math_focus</li><li><code>tick 3838</code> recall_multiplication_fact_for_column</li><li><code>tick 3839</code> write_partial_product_digit</li><li><code>tick 3840</code> propagate_multiplication_carry</li><li><code>tick 3841</code> action_feedback_enter_state_field</li><li><code>tick 3842</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3843</code> move_math_focus</li><li><code>tick 3844</code> recall_multiplication_fact_for_column</li><li><code>tick 3845</code> write_partial_product_digit</li><li><code>tick 3846</code> propagate_multiplication_carry</li><li><code>tick 3847</code> action_feedback_enter_state_field</li><li><code>tick 3848</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3849</code> move_math_focus</li><li><code>tick 3850</code> recall_multiplication_fact_for_column</li><li><code>tick 3851</code> write_partial_product_digit</li><li><code>tick 3852</code> propagate_multiplication_carry</li><li><code>tick 3853</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 784 x 95</h3>
+              <pre>   784
+x   95
+------
+  3920
+ 70560
+------
+ 74480</pre>
+              <p>partials=3920 + 70560; first=74390; final=74480; corrected=True</p>
+              <p>category=three_by_two_carry_heavy; pressure=9; columns=13; reason=partial_row_carry_slip</p>
+              <ol><li><code>tick 3960</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 3961</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 3962</code> derive_cognitive_feelings</li><li><code>tick 3963</code> align_vertical_multiplication_layout</li><li><code>tick 3964</code> action_feedback_enter_state_field</li><li><code>tick 3965</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3966</code> write_first_partial_row</li><li><code>tick 3967</code> move_math_focus</li><li><code>tick 3968</code> recall_multiplication_fact_for_column</li><li><code>tick 3969</code> write_partial_product_digit</li><li><code>tick 3970</code> propagate_multiplication_carry</li><li><code>tick 3971</code> action_feedback_enter_state_field</li><li><code>tick 3972</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3973</code> move_math_focus</li><li><code>tick 3974</code> recall_multiplication_fact_for_column</li><li><code>tick 3975</code> write_partial_product_digit</li><li><code>tick 3976</code> propagate_multiplication_carry</li><li><code>tick 3977</code> action_feedback_enter_state_field</li><li><code>tick 3978</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 3979</code> move_math_focus</li><li><code>tick 3980</code> recall_multiplication_fact_for_column</li><li><code>tick 3981</code> write_partial_product_digit</li><li><code>tick 3982</code> propagate_multiplication_carry</li><li><code>tick 3983</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 429 x 23</h3>
+              <pre>  429
+x  23
+-----
+ 1287
+ 8580
+-----
+ 9867</pre>
+              <p>partials=1287 + 8580; first=9867; final=9867; corrected=False</p>
+              <p>category=three_by_two_mixed_carry; pressure=4; columns=11; reason=none</p>
+              <ol><li><code>tick 4090</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 4091</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4092</code> derive_cognitive_feelings</li><li><code>tick 4093</code> align_vertical_multiplication_layout</li><li><code>tick 4094</code> action_feedback_enter_state_field</li><li><code>tick 4095</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4096</code> write_first_partial_row</li><li><code>tick 4097</code> move_math_focus</li><li><code>tick 4098</code> recall_multiplication_fact_for_column</li><li><code>tick 4099</code> write_partial_product_digit</li><li><code>tick 4100</code> propagate_multiplication_carry</li><li><code>tick 4101</code> action_feedback_enter_state_field</li><li><code>tick 4102</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4103</code> move_math_focus</li><li><code>tick 4104</code> recall_multiplication_fact_for_column</li><li><code>tick 4105</code> write_partial_product_digit</li><li><code>tick 4106</code> action_feedback_enter_state_field</li><li><code>tick 4107</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4108</code> move_math_focus</li><li><code>tick 4109</code> recall_multiplication_fact_for_column</li><li><code>tick 4110</code> write_partial_product_digit</li><li><code>tick 4111</code> propagate_multiplication_carry</li><li><code>tick 4112</code> action_feedback_enter_state_field</li><li><code>tick 4113</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 742 x 82</h3>
+              <pre>   742
+x   82
+------
+  1484
+ 59360
+------
+ 60844</pre>
+              <p>partials=1484 + 59360; first=60764; final=60844; corrected=True</p>
+              <p>category=three_by_two_carry_heavy; pressure=7; columns=13; reason=partial_row_carry_slip</p>
+              <ol><li><code>tick 4220</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 4221</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4222</code> derive_cognitive_feelings</li><li><code>tick 4223</code> align_vertical_multiplication_layout</li><li><code>tick 4224</code> action_feedback_enter_state_field</li><li><code>tick 4225</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4226</code> write_first_partial_row</li><li><code>tick 4227</code> move_math_focus</li><li><code>tick 4228</code> recall_multiplication_fact_for_column</li><li><code>tick 4229</code> write_partial_product_digit</li><li><code>tick 4230</code> action_feedback_enter_state_field</li><li><code>tick 4231</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4232</code> move_math_focus</li><li><code>tick 4233</code> recall_multiplication_fact_for_column</li><li><code>tick 4234</code> write_partial_product_digit</li><li><code>tick 4235</code> action_feedback_enter_state_field</li><li><code>tick 4236</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4237</code> move_math_focus</li><li><code>tick 4238</code> recall_multiplication_fact_for_column</li><li><code>tick 4239</code> write_partial_product_digit</li><li><code>tick 4240</code> propagate_multiplication_carry</li><li><code>tick 4241</code> action_feedback_enter_state_field</li><li><code>tick 4242</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4243</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 711 x 42</h3>
+              <pre>   711
+x   42
+------
+  1422
+ 28440
+------
+ 29862</pre>
+              <p>partials=1422 + 28440; first=29862; final=29862; corrected=False</p>
+              <p>category=three_by_two_plain; pressure=3; columns=13; reason=none</p>
+              <ol><li><code>tick 4350</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 4351</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4352</code> derive_cognitive_feelings</li><li><code>tick 4353</code> align_vertical_multiplication_layout</li><li><code>tick 4354</code> action_feedback_enter_state_field</li><li><code>tick 4355</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4356</code> write_first_partial_row</li><li><code>tick 4357</code> move_math_focus</li><li><code>tick 4358</code> recall_multiplication_fact_for_column</li><li><code>tick 4359</code> write_partial_product_digit</li><li><code>tick 4360</code> action_feedback_enter_state_field</li><li><code>tick 4361</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4362</code> move_math_focus</li><li><code>tick 4363</code> recall_multiplication_fact_for_column</li><li><code>tick 4364</code> write_partial_product_digit</li><li><code>tick 4365</code> action_feedback_enter_state_field</li><li><code>tick 4366</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4367</code> move_math_focus</li><li><code>tick 4368</code> recall_multiplication_fact_for_column</li><li><code>tick 4369</code> write_partial_product_digit</li><li><code>tick 4370</code> propagate_multiplication_carry</li><li><code>tick 4371</code> action_feedback_enter_state_field</li><li><code>tick 4372</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4373</code> move_math_focus</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 935 x 63</h3>
+              <pre>   935
+x   63
+------
+  2805
+ 56100
+------
+ 58905</pre>
+              <p>partials=2805 + 56100; first=58845; final=58905; corrected=True</p>
+              <p>category=three_by_two_carry_heavy; pressure=7; columns=13; reason=partial_row_carry_slip</p>
+              <ol><li><code>tick 4480</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 4481</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4482</code> derive_cognitive_feelings</li><li><code>tick 4483</code> align_vertical_multiplication_layout</li><li><code>tick 4484</code> action_feedback_enter_state_field</li><li><code>tick 4485</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4486</code> write_first_partial_row</li><li><code>tick 4487</code> move_math_focus</li><li><code>tick 4488</code> recall_multiplication_fact_for_column</li><li><code>tick 4489</code> write_partial_product_digit</li><li><code>tick 4490</code> propagate_multiplication_carry</li><li><code>tick 4491</code> action_feedback_enter_state_field</li><li><code>tick 4492</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4493</code> move_math_focus</li><li><code>tick 4494</code> recall_multiplication_fact_for_column</li><li><code>tick 4495</code> write_partial_product_digit</li><li><code>tick 4496</code> propagate_multiplication_carry</li><li><code>tick 4497</code> action_feedback_enter_state_field</li><li><code>tick 4498</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4499</code> move_math_focus</li><li><code>tick 4500</code> recall_multiplication_fact_for_column</li><li><code>tick 4501</code> write_partial_product_digit</li><li><code>tick 4502</code> propagate_multiplication_carry</li><li><code>tick 4503</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 652 x 49</h3>
+              <pre>   652
+x   49
+------
+  5868
+ 26080
+------
+ 31948</pre>
+              <p>partials=5868 + 26080; first=31938; final=31948; corrected=True</p>
+              <p>category=three_by_two_carry_heavy; pressure=8; columns=13; reason=partial_sum_carry_slip</p>
+              <ol><li><code>tick 4610</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 4611</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4612</code> derive_cognitive_feelings</li><li><code>tick 4613</code> align_vertical_multiplication_layout</li><li><code>tick 4614</code> action_feedback_enter_state_field</li><li><code>tick 4615</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4616</code> write_first_partial_row</li><li><code>tick 4617</code> move_math_focus</li><li><code>tick 4618</code> recall_multiplication_fact_for_column</li><li><code>tick 4619</code> write_partial_product_digit</li><li><code>tick 4620</code> propagate_multiplication_carry</li><li><code>tick 4621</code> action_feedback_enter_state_field</li><li><code>tick 4622</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4623</code> move_math_focus</li><li><code>tick 4624</code> recall_multiplication_fact_for_column</li><li><code>tick 4625</code> write_partial_product_digit</li><li><code>tick 4626</code> propagate_multiplication_carry</li><li><code>tick 4627</code> action_feedback_enter_state_field</li><li><code>tick 4628</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4629</code> move_math_focus</li><li><code>tick 4630</code> recall_multiplication_fact_for_column</li><li><code>tick 4631</code> write_partial_product_digit</li><li><code>tick 4632</code> propagate_multiplication_carry</li><li><code>tick 4633</code> action_feedback_enter_state_field</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 138 x 65</h3>
+              <pre>  138
+x  65
+-----
+  690
+ 8280
+-----
+ 8970</pre>
+              <p>partials=690 + 8280; first=8970; final=8970; corrected=False</p>
+              <p>category=three_by_two_mixed_carry; pressure=5; columns=10; reason=none</p>
+              <ol><li><code>tick 4740</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 4741</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4742</code> derive_cognitive_feelings</li><li><code>tick 4743</code> align_vertical_multiplication_layout</li><li><code>tick 4744</code> action_feedback_enter_state_field</li><li><code>tick 4745</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4746</code> write_first_partial_row</li><li><code>tick 4747</code> move_math_focus</li><li><code>tick 4748</code> recall_multiplication_fact_for_column</li><li><code>tick 4749</code> write_partial_product_digit</li><li><code>tick 4750</code> propagate_multiplication_carry</li><li><code>tick 4751</code> action_feedback_enter_state_field</li><li><code>tick 4752</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4753</code> move_math_focus</li><li><code>tick 4754</code> recall_multiplication_fact_for_column</li><li><code>tick 4755</code> write_partial_product_digit</li><li><code>tick 4756</code> propagate_multiplication_carry</li><li><code>tick 4757</code> action_feedback_enter_state_field</li><li><code>tick 4758</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4759</code> move_math_focus</li><li><code>tick 4760</code> recall_multiplication_fact_for_column</li><li><code>tick 4761</code> write_partial_product_digit</li><li><code>tick 4762</code> action_feedback_enter_state_field</li><li><code>tick 4763</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 128 x 64</h3>
+              <pre>  128
+x  64
+-----
+  512
+ 7680
+-----
+ 8192</pre>
+              <p>partials=512 + 7680; first=1280; final=8192; corrected=True</p>
+              <p>category=three_by_two_mixed_carry; pressure=5; columns=10; reason=missing_second_row_place_shift</p>
+              <ol><li><code>tick 4870</code> perceive_three_by_two_multiplication_prompt</li><li><code>tick 4871</code> recall_vertical_multiplication_composition_chain</li><li><code>tick 4872</code> derive_cognitive_feelings</li><li><code>tick 4873</code> align_vertical_multiplication_layout</li><li><code>tick 4874</code> action_feedback_enter_state_field</li><li><code>tick 4875</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4876</code> write_first_partial_row</li><li><code>tick 4877</code> move_math_focus</li><li><code>tick 4878</code> recall_multiplication_fact_for_column</li><li><code>tick 4879</code> write_partial_product_digit</li><li><code>tick 4880</code> propagate_multiplication_carry</li><li><code>tick 4881</code> action_feedback_enter_state_field</li><li><code>tick 4882</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4883</code> move_math_focus</li><li><code>tick 4884</code> recall_multiplication_fact_for_column</li><li><code>tick 4885</code> write_partial_product_digit</li><li><code>tick 4886</code> propagate_multiplication_carry</li><li><code>tick 4887</code> action_feedback_enter_state_field</li><li><code>tick 4888</code> successor_bias_recall_next_vertical_multiplication_action</li><li><code>tick 4889</code> move_math_focus</li><li><code>tick 4890</code> recall_multiplication_fact_for_column</li><li><code>tick 4891</code> write_partial_product_digit</li><li><code>tick 4892</code> action_feedback_enter_state_field</li><li><code>tick 4893</code> successor_bias_recall_next_vertical_multiplication_action</li></ol>
+            </article>
+            </div>
+  </section>
+  <section class="panel">
+    <h2>累计经验包</h2>
+    <p><b>策略</b>: <code>cumulative_skill_experience_three_by_two_vertical_multiplication_extension_only</code></p>
+    <p><b>路径</b>: <code>H:\AP原型实验第二期\APV2.1版本原型测试\experiments\math12_three_by_two_vertical_multiplication\math12_skill_experience_package_v12.json</code></p>
+    <pre>{
+  &quot;practice_count&quot;: 40,
+  &quot;first_correct_count&quot;: 22,
+  &quot;first_correct_rate&quot;: 0.55,
+  &quot;final_correct_count&quot;: 40,
+  &quot;final_correct_rate&quot;: 1.0,
+  &quot;partial_row_event_count&quot;: 80,
+  &quot;place_shift_event_count&quot;: 40,
+  &quot;partial_sum_event_count&quot;: 40,
+  &quot;local_recompute_count&quot;: 18,
+  &quot;revision_count&quot;: 18,
+  &quot;feedback_count&quot;: 58,
+  &quot;reward_count&quot;: 40,
+  &quot;punishment_count&quot;: 18,
+  &quot;process_stability_event_count&quot;: 40,
+  &quot;extension_round_summary_count&quot;: 5,
+  &quot;inherited_event_count&quot;: 324,
+  &quot;new_event_count&quot;: 339,
+  &quot;cumulative_event_count&quot;: 663
+}</pre>
+  </section>
+  <section class="panel"><h2>哲学护栏</h2><ul><li>通用为主: Math-12 只把同一套部分积、位值平移、部分积相加、回读修订链扩展到三位数乘两位数, 不新增三位数乘法答案器。</li><li>all-SA: 三位被乘数、两位乘数、列焦点、位值、carry、部分积、行动反馈、认知感受和奖惩都作为状态场材料。</li><li>soft bias: 三位数扩展稳定度只是经验形成的软偏置证据, 不是强制调度或硬答案表。</li><li>teacher-off: 当前题 prompt 阶段零 state_items、零 action_biases、零 feedback; 奖惩只在行动后进入状态池。</li><li>parameterized action: 复用 partial_row、shift_place、add_partial_rows、recompute、replace, 只让参数的列数和位值自然增加。</li><li>extension boundary: v12 保存三位乘两位的过程、反馈、修订和曲线, 不保存 prompt 阶段可查表的题目答案表。</li></ul></section>
+  <section class="panel"><h2>自检</h2><ul><li><code>design_cold_save_exists</code><b class="pass">PASS</b></li><li><code>self_review_cold_save_exists</code><b class="pass">PASS</b></li><li><code>landing_report_cold_save_exists</code><b class="pass">PASS</b></li><li><code>loaded_math11_package</code><b class="pass">PASS</b></li><li><code>source_is_math11_v11</code><b class="pass">PASS</b></li><li><code>cumulative_package_persisted</code><b class="pass">PASS</b></li><li><code>experience_events_accumulated</code><b class="pass">PASS</b></li><li><code>round_count_and_case_count</code><b class="pass">PASS</b></li><li><code>three_by_two_prompt_shape</code><b class="pass">PASS</b></li><li><code>carry_heavy_or_high_pressure_count</code><b class="pass">PASS</b></li><li><code>all_prompts_new_vs_math11</code><b class="pass">PASS</b></li><li><code>teacher_off_prompt_signals_empty</code><b class="pass">PASS</b></li><li><code>all_final_results_correct</code><b class="pass">PASS</b></li><li><code>revision_events_recorded</code><b class="pass">PASS</b></li><li><code>local_recompute_events_recorded</code><b class="pass">PASS</b></li><li><code>partial_rows_recorded</code><b class="pass">PASS</b></li><li><code>place_shift_recorded</code><b class="pass">PASS</b></li><li><code>partial_sum_recorded</code><b class="pass">PASS</b></li><li><code>multi_column_rows_visible</code><b class="pass">PASS</b></li><li><code>partial_sum_multi_column_visible</code><b class="pass">PASS</b></li><li><code>reward_and_punishment_recorded</code><b class="pass">PASS</b></li><li><code>process_stability_recorded</code><b class="pass">PASS</b></li><li><code>second_half_first_correct_improves</code><b class="pass">PASS</b></li><li><code>last_round_first_correct_improves</code><b class="pass">PASS</b></li><li><code>last_round_revision_decreases</code><b class="pass">PASS</b></li><li><code>all_rounds_final_correct</code><b class="pass">PASS</b></li><li><code>all_cases_have_vertical_trace</code><b class="pass">PASS</b></li><li><code>all_cases_have_feedback_successor_chain</code><b class="pass">PASS</b></li><li><code>revised_cases_have_recompute_replace</code><b class="pass">PASS</b></li><li><code>uses_cognitive_feeling_factory</code><b class="pass">PASS</b></li><li><code>package_has_no_forbidden_terms</code><b class="pass">PASS</b></li><li><code>philosophy_terms_present</code><b class="pass">PASS</b></li><li><code>no_secret_or_bad_encoding</code><b class="pass">PASS</b></li></ul></section>
+</main>
+</body>
+</html>

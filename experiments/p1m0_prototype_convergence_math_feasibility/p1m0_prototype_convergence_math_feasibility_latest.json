@@ -1,0 +1,241 @@
+{
+  "artifact_id": "p1m0_prototype_convergence_math_feasibility",
+  "source_docs": {
+    "expectation_book": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\AP图景预期书.txt",
+    "design_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\docs\\ColdSave_P1-M-0原型收敛与小学数学学习可行性设计_20260602.md",
+    "self_review_doc": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\docs\\ColdSave_P1-M-0原型收敛与小学数学学习可行性自审_20260602.md"
+  },
+  "purpose": "P1-L-20 后的原型短期收敛路线评估, 并回答小学数学学习能力是否适合当前 AP 设计。",
+  "philosophy_guardrails": [
+    "all-SA: 数字、数量、行动、认知感受、奖惩反馈都应是一等状态场材料。",
+    "soft bias: 教学、奖惩、驱动力和退火只能形成偏置, 不能成为开放世界固定脚本。",
+    "teacher-off: 关闭教师后不得注入 action_bias/state_items/feedback, 答案不能作为行动参数。",
+    "no hardcoded answers: 数学实验不能把题目到答案写成 if-else 或查表答案器。",
+    "parameterized actions: 数数、写数字、回读、重算、替换都应保留行动参数和反馈 trace。"
+  ],
+  "current_completed_evidence": [
+    {
+      "area": "多模态输入与重建",
+      "done": "文本、视觉、听觉都已有 SA 化入口; P1-J 已覆盖叠加重建、视焦点、焦点高分辨、短期视觉/听觉残响和中文内心音频雏形。",
+      "limit": "真实摄像头、麦克风、桌面输入还不是稳定主线; 音频长时可懂度仍不足。"
+    },
+    {
+      "area": "状态池与预测能量",
+      "done": "双能量、认知压、C* 预算继承、预测疲劳、召回/注意疲劳已有测试; C* 能量语义已固定为预测强烈度而非次数。",
+      "limit": "状态池 query view、attention view、feeling projection、prediction trace 还需模块化审计。"
+    },
+    {
+      "area": "记忆与持久化",
+      "done": "MemoryStore 已有 posting/bigram/sequence/hash vector/ANN/numeric/relation/transition/online embedding 多路组合; PostgreSQL state_field_items 命名对齐已落地。",
+      "limit": "真 PG/pgvector 大规模长跑、ANN vs exact、贡献拆解和 miss 诊断还缺规模曲线。"
+    },
+    {
+      "area": "注意、不注意与短期记忆",
+      "done": "熟悉稳定输入不抢注意、异常/运动/违和抢占、被打断后无参回想继续、无聊/充实、未完成思路都已有受控证据。",
+      "limit": "真实多模态环境下的长时不注意/抢占还没做; 注意资源调参还偏实验参数。"
+    },
+    {
+      "area": "教育退火与 teacher-off",
+      "done": "P1-L-1..20 已形成外部教育系统、积木泛化、草稿修订、teacher-off 保持、多任务打断、克制补证据和小白 replay 证据链。",
+      "limit": "Skill Scaffold Protocol 仍需要 v2 化, 掌握度估计、退火曲线、反例教学和关闭后复测要统一。"
+    },
+    {
+      "area": "行动器与草稿闭环",
+      "done": "文本行动器已有写、删、替换、回读、commit、提交后清空、同参疲劳; 行动节点和反馈作为 all-SA 进入 state_field。",
+      "limit": "真实 OS/鼠标/键盘行动器、外部发送、安全沙箱和复杂多步技能还未进入主线。"
+    }
+  ],
+  "short_term_backlog": [
+    {
+      "id": "P1-M-1",
+      "title": "Skill Scaffold Protocol v2",
+      "priority": 1,
+      "status": "now",
+      "why": "数学、视觉搜索、数数、桌宠技能都需要统一教育退火协议, 否则会变成每个技能一套特例。",
+      "scope": "技能目标、积木、强/弱辅助、只奖惩、teacher-off、冷启动复测、掌握度估计、反例教学、透明 trace。",
+      "estimated_nodes": "2-3"
+    },
+    {
+      "id": "P1-M-2",
+      "title": "认知感受通道工厂",
+      "priority": 2,
+      "status": "now",
+      "why": "证据缺口、数量把握、听觉清晰度、计算压力、步骤闭合感都应按统一规则变成可认知 SA。",
+      "scope": "数值通道 -> feeling SA; 锚点、阈值、疲劳、trace; 不作为硬规则裁判。",
+      "estimated_nodes": "2-3"
+    },
+    {
+      "id": "P1-M-3",
+      "title": "状态池/注意力审计标准化",
+      "priority": 3,
+      "status": "now",
+      "why": "不大改核心也要先把 query view、attention view、feeling projection、prediction trace 统一暴露。",
+      "scope": "审计 schema、预算继承、C* 总预算、注意焦点、认知感受贡献。",
+      "estimated_nodes": "2-3"
+    },
+    {
+      "id": "P1-M-4",
+      "title": "MemoryStore 召回审计",
+      "priority": 4,
+      "status": "soon",
+      "why": "在真实百万级前, 先用小规模可控数据做 ANN vs exact、各索引贡献和 miss 诊断。",
+      "scope": "posting/numeric/relation/sequence/ANN 贡献拆解; 失败案例白箱解释。",
+      "estimated_nodes": "2-3"
+    },
+    {
+      "id": "P1-M-5",
+      "title": "文本草稿与 sensor 收敛",
+      "priority": 5,
+      "status": "soon",
+      "why": "文本 sensor 仍有 PHASE1_MINIMAL 债务, 但它是数学题、桌宠回复和长文编辑的共同底座。",
+      "scope": "字符/短语层级 trace、当前文本框 vs 残响、重复提交疲劳、草稿闭合报告。",
+      "estimated_nodes": "2-3"
+    },
+    {
+      "id": "P1-M-6",
+      "title": "小学数学学习线",
+      "priority": 6,
+      "status": "now",
+      "why": "这是验证 AP 是否能通过积木教学形成算法化技能的好靶子, 但必须从最小课程开始。",
+      "scope": "数字/数量/顺序、单位数加减、进位借位、随机题 teacher-off、错例修正、简单应用题。",
+      "estimated_nodes": "5-8"
+    }
+  ],
+  "deferred_after_convergence": [
+    {
+      "item": "小时/天级综合长跑",
+      "reason": "需要在短期原型能力稳定后再跑, 否则失败原因会混杂在基础债务里。"
+    },
+    {
+      "item": "真实桌宠/软沙箱控制",
+      "reason": "需要先有教育协议 v2、草稿/数学/视觉搜索等受控技能证据, 再接入安全沙箱。"
+    },
+    {
+      "item": "真 PG 百万级/千万级压力",
+      "reason": "先做小规模 exact/ANN/贡献审计, 再扩大规模更稳。"
+    },
+    {
+      "item": "长期情绪稳态代偿",
+      "reason": "需要更长 episode 和自适应调参消费端, 不应和短期技能学习混测。"
+    }
+  ],
+  "math_feasibility": {
+    "verdict": "逻辑上可行, 但不能直接跳到开放随机小学题稳定正确; 应从受控课程逐级验证。",
+    "current_support": [
+      "P1-L 已证明积木教学和 teacher-off 泛化雏形。",
+      "文本行动器已支持写入、回读、修订和 commit。",
+      "短期记忆和不确定补证据已经可用于多 tick 思考。",
+      "行动后果奖惩学习可以塑形哪些步骤在什么状态下更好。"
+    ],
+    "missing_support": [
+      "通用计数行动和数量 grounding。",
+      "数量把握感、计算压力、步骤闭合感的标准化 feeling SA。",
+      "位值、进位、借位的可学习关系和可视化草稿。",
+      "teacher-off 随机题审计, 确保答案不作为隐藏参数。"
+    ],
+    "needed_building_blocks": [
+      "数字符号 <-> 数量对象 <-> 中文读音绑定。",
+      "successor/predecessor 数字顺序关系。",
+      "count_forward/count_backward 带参行动。",
+      "write_digit/write_answer/reread/recompute/replace/commit 文本行动链。",
+      "reward/punishment 对正确步骤和错误步骤的行动后果塑形。"
+    ],
+    "expected_early_scope": "先做 0-9 数量、单位数无进位加减、少量两位进位借位; 不直接做完整小学数学。"
+  },
+  "math_curriculum": [
+    {
+      "id": "Math-0",
+      "title": "数字、数量、顺序积木",
+      "teach": "同时输入数字字符、可视化数量、中文读音、前后继关系; 教师只做演示和奖惩。",
+      "teacher_off_probe": "随机给 0-9 的数量或数字, 要能写对应数字/读出数量/给出前后一个数。",
+      "risk": "如果没有数量 grounding, 后续加减会退化成文本模式匹配。"
+    },
+    {
+      "id": "Math-1",
+      "title": "单位数无进位加减",
+      "teach": "用向后数/向前数行动演示 2+3、7-2 等, 让 count_step(action, params) 和草稿写入都进状态池。",
+      "teacher_off_probe": "随机同类题, 答案不能作为参数; AP 需要多 tick 数数、回读、提交。",
+      "risk": "需要通用带参计数行动, 不能写成每题 if-else。"
+    },
+    {
+      "id": "Math-2",
+      "title": "进位和借位",
+      "teach": "引入十格/珠子/位值草稿, 教会满十换一、借一当十。",
+      "teacher_off_probe": "随机两位数加减中的小集合, 检查是否出现步骤闭合和重算。",
+      "risk": "工作记忆压力会明显上升, 需要计算压力/步骤闭合感。"
+    },
+    {
+      "id": "Math-3",
+      "title": "随机同类题 teacher-off",
+      "teach": "教师只在训练阶段给反馈, 关闭后只给题目。",
+      "teacher_off_probe": "多 seed 随机题, 统计 exact/near/wrong、重算次数、不确定时是否回看。",
+      "risk": "必须检测 teacher-off 无 action_bias/state_items/feedback。"
+    },
+    {
+      "id": "Math-4",
+      "title": "错例、回读、重算、修正",
+      "teach": "演示手滑答案、漏位、进位忘记加, 教会发现违和后重算/替换。",
+      "teacher_off_probe": "故意制造中间草稿错误, 看 AP 能否自己回读和修正。",
+      "risk": "不能靠外部 spellchecker/mathchecker 直接替换答案。"
+    },
+    {
+      "id": "Math-5",
+      "title": "简单应用题",
+      "teach": "把中文题意转为数量关系: 合并、减少、比较。",
+      "teacher_off_probe": "随机短句应用题, 先提取数量关系再计算。",
+      "risk": "语言理解会成为新瓶颈, 需要和文本/多模态课程分开评估。"
+    }
+  ],
+  "experiment_estimate": {
+    "short_answer": "不含长期长跑和真实桌宠/软沙箱, 短期收敛还需要约 16-26 个节点。",
+    "system_hardening_nodes": "10-16",
+    "math_nodes": "5-8",
+    "summary_report_nodes": "1-2",
+    "time_estimate": "按最近迭代节奏, 理想情况下数天可形成受控收敛版; 更稳妥估计是一到两周密集迭代。",
+    "not_counted": [
+      "小时/天级综合长跑。",
+      "真实摄像头/麦克风/桌面软沙箱。",
+      "真 PG 百万级/千万级压力。",
+      "长期情绪稳态和自适应代偿。"
+    ]
+  },
+  "observed_counts": {
+    "p1l_experiment_directories": 21
+  },
+  "recommendation": {
+    "next_step": "P1-M-1 Skill Scaffold Protocol v2",
+    "why": "它是数学、数数、视觉搜索和桌宠技能教学的共同底座; 先统一协议, 后续实验才不会硬编码化。",
+    "after_that": [
+      "P1-M-2 认知感受通道工厂",
+      "Math-0 数字/数量/顺序积木",
+      "Math-1 单位数无进位加减"
+    ]
+  },
+  "summary": {
+    "passed": true,
+    "pass_conditions": {
+      "design_cold_save_exists": true,
+      "self_review_cold_save_exists": true,
+      "source_expectation_doc_exists": true,
+      "completed_evidence_covers_core_modules": true,
+      "backlog_has_priorities": true,
+      "math_curriculum_has_teacher_off_probes": true,
+      "math_verdict_is_bounded": true,
+      "teacher_off_boundary_preserved": true,
+      "no_hardcoded_answers_policy": true,
+      "estimate_answers_count_and_time": true,
+      "deferred_excludes_longrun_and_pet": true
+    },
+    "short_answer": "不含长期长跑和真实桌宠/软沙箱, 短期收敛还需要约 16-26 个节点。",
+    "time_estimate": "按最近迭代节奏, 理想情况下数天可形成受控收敛版; 更稳妥估计是一到两周密集迭代。",
+    "math_verdict": "逻辑上可行, 但不能直接跳到开放随机小学题稳定正确; 应从受控课程逐级验证。",
+    "next_step": "P1-M-1 Skill Scaffold Protocol v2"
+  },
+  "output_paths": {
+    "json": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m0_prototype_convergence_math_feasibility\\p1m0_prototype_convergence_math_feasibility_latest.json",
+    "html": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m0_prototype_convergence_math_feasibility\\APV21_P1M0_prototype_convergence_math_feasibility.html",
+    "markdown": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m0_prototype_convergence_math_feasibility\\APV21_P1M0_prototype_convergence_math_feasibility.md",
+    "summary_png": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m0_prototype_convergence_math_feasibility\\APV21_P1M0_summary.png",
+    "final_report": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1m0_prototype_convergence_math_feasibility\\P1M0_FINAL_REPORT.md"
+  }
+}

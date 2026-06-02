@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 Math-14 除法前置积木</title>
+  <style>
+    :root { --ink:#17202a; --line:#d9e2ec; --paper:#f6f7fb; --panel:#fff; --green:#176b56; --red:#a94442; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif; color:var(--ink); background:var(--paper); }
+    header { padding:38px 44px; background:#eef4f6; border-bottom:1px solid var(--line); }
+    main { max-width:1440px; margin:0 auto; padding:24px; }
+    h1 { margin:0 0 12px; font-size:36px; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:24px; letter-spacing:0; }
+    h3 { margin:0 0 8px; font-size:18px; letter-spacing:0; }
+    p, li, td, th { line-height:1.72; }
+    .lead { max-width:1120px; font-size:18px; color:#3d4d5c; }
+    .metrics { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:20px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; min-height:96px; }
+    .metric b { display:block; font-size:22px; color:var(--green); margin-top:8px; word-break:break-word; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px; margin:18px 0; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { background:#fbfdff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+    table { width:100%; border-collapse:collapse; background:#fff; }
+    th,td { border-bottom:1px solid var(--line); text-align:left; padding:10px; }
+    code { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    li b.pass { float:right; color:var(--green); margin-left:12px; }
+    li b.fail { float:right; color:var(--red); margin-left:12px; }
+    @media (max-width: 1080px) { .metrics,.grid { grid-template-columns:1fr; } h1 { font-size:30px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 Math-14: 除法前置积木</h1>
+  <p class="lead">Math-14 验证 APV2.1 能否在 teacher-off 除法题流中形成除法前置积木: 平均分、包含除、重复减法、乘法反向验证、余数边界和可审计修订。</p>
+  <div class="metrics">
+    <div class="metric">总体验收<b>PASS</b></div>
+    <div class="metric">teacher-off 题流<b>50 题 / 5 轮</b></div>
+    <div class="metric">最终正确<b>50/50</b></div>
+    <div class="metric">提交前自修<b>20</b></div>
+    <div class="metric">奖惩后修订<b>10</b></div>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <h2>给小白看的解释</h2>
+    <p>这一步不是直接教完整除法竖式, 而是先让它学会除法要用的积木: 分组、反复减、用乘法倒回来验算、判断余数是不是小于除数。</p>
+    <p>有些题在提交前就会回读候选, 发现反向乘法或余数边界不对, 于是自己替换候选; 另一些题会先提交, 只收到错误惩罚, 再回读和重复减法重算后修订。</p>
+    <p>teacher-off 阶段只给题目本身, 不给商、余数或下一步动作。经验包保存的是分组、重复减法、验算、修订和奖惩过程, 不是除法答案表。</p>
+    <p>如果通过, 说明 AP 已经有了通往竖式除法的基础过程材料, 并且能区分提交前自检修订和提交后奖惩修订。</p>
+    <p>它还不证明完整除法竖式、小数除法、分数、应用题或开放世界数学已经完成。</p>
+  </section>
+  <section class="panel">
+    <h2>轮次曲线</h2>
+    <table><thead><tr><th>Round</th><th>题数</th><th>首次正确率</th><th>提交正确率</th><th>最终正确率</th><th>提交前自修</th><th>奖惩后修订</th><th>余数题</th></tr></thead><tbody><tr><td>1</td><td>10</td><td>0.4</td><td>0.8</td><td>1.0</td><td>4</td><td>2</td><td>4</td></tr><tr><td>2</td><td>10</td><td>0.4</td><td>0.8</td><td>1.0</td><td>4</td><td>2</td><td>5</td></tr><tr><td>3</td><td>10</td><td>0.4</td><td>0.8</td><td>1.0</td><td>4</td><td>2</td><td>6</td></tr><tr><td>4</td><td>10</td><td>0.4</td><td>0.8</td><td>1.0</td><td>4</td><td>2</td><td>6</td></tr><tr><td>5</td><td>10</td><td>0.4</td><td>0.8</td><td>1.0</td><td>4</td><td>2</td><td>5</td></tr></tbody></table>
+  </section>
+  <section class="panel"><h2>典型过程</h2><div class="grid">
+            <article class='card'>
+              <h3>R1: 48 / 5</h3>
+              <p><b>最终</b>: 48 / 5 = 9 r 3</p>
+              <p>首次候选={&#x27;quotient&#x27;: 10, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 9, &#x27;remainder&#x27;: 3}; 修订来源=pre_submit_self_check</p>
+              <p>反向检查={&#x27;product&#x27;: 50, &#x27;reconstructed&#x27;: 50, &#x27;valid&#x27;: False}; slip=rounded_up_remainder_slip</p>
+              <ol><li><code>tick 3200</code> perceive_division_prompt</li><li><code>tick 3201</code> recall_division_prebrick_candidates</li><li><code>tick 3202</code> run_grouping_or_contained_division</li><li><code>tick 3203</code> action_feedback_enter_state_field</li><li><code>tick 3204</code> successor_bias_recall_next_division_action</li><li><code>tick 3205</code> write_division_candidate</li><li><code>tick 3206</code> action_feedback_enter_state_field</li><li><code>tick 3207</code> successor_bias_recall_next_division_action</li><li><code>tick 3208</code> reread_division_candidate</li><li><code>tick 3209</code> derive_cognitive_feelings</li><li><code>tick 3210</code> reverse_multiply_candidate</li><li><code>tick 3211</code> check_remainder_boundary</li><li><code>tick 3212</code> replace_division_candidate_before_submit</li><li><code>tick 3213</code> action_feedback_enter_state_field</li><li><code>tick 3214</code> successor_bias_recall_next_division_action</li><li><code>tick 3215</code> submit_division_answer</li><li><code>tick 3216</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 36 / 3</h3>
+              <p><b>最终</b>: 36 / 3 = 12</p>
+              <p>首次候选={&#x27;quotient&#x27;: 11, &#x27;remainder&#x27;: 3}; 提交={&#x27;quotient&#x27;: 12, &#x27;remainder&#x27;: 0}; 修订来源=pre_submit_self_check</p>
+              <p>反向检查={&#x27;product&#x27;: 33, &#x27;reconstructed&#x27;: 36, &#x27;valid&#x27;: False}; slip=under_count_exact_division_slip</p>
+              <ol><li><code>tick 3290</code> perceive_division_prompt</li><li><code>tick 3291</code> recall_division_prebrick_candidates</li><li><code>tick 3292</code> run_grouping_or_contained_division</li><li><code>tick 3293</code> action_feedback_enter_state_field</li><li><code>tick 3294</code> successor_bias_recall_next_division_action</li><li><code>tick 3295</code> write_division_candidate</li><li><code>tick 3296</code> action_feedback_enter_state_field</li><li><code>tick 3297</code> successor_bias_recall_next_division_action</li><li><code>tick 3298</code> reread_division_candidate</li><li><code>tick 3299</code> derive_cognitive_feelings</li><li><code>tick 3300</code> reverse_multiply_candidate</li><li><code>tick 3301</code> check_remainder_boundary</li><li><code>tick 3302</code> replace_division_candidate_before_submit</li><li><code>tick 3303</code> action_feedback_enter_state_field</li><li><code>tick 3304</code> successor_bias_recall_next_division_action</li><li><code>tick 3305</code> submit_division_answer</li><li><code>tick 3306</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 31 / 4</h3>
+              <p><b>最终</b>: 31 / 4 = 7 r 3</p>
+              <p>首次候选={&#x27;quotient&#x27;: 8, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 8, &#x27;remainder&#x27;: 0}; 修订来源=post_feedback_punishment</p>
+              <p>反向检查={&#x27;product&#x27;: 32, &#x27;reconstructed&#x27;: 32, &#x27;valid&#x27;: False}; slip=rounded_up_remainder_slip</p>
+              <ol><li><code>tick 3380</code> perceive_division_prompt</li><li><code>tick 3381</code> recall_division_prebrick_candidates</li><li><code>tick 3382</code> run_grouping_or_contained_division</li><li><code>tick 3383</code> action_feedback_enter_state_field</li><li><code>tick 3384</code> successor_bias_recall_next_division_action</li><li><code>tick 3385</code> write_division_candidate</li><li><code>tick 3386</code> action_feedback_enter_state_field</li><li><code>tick 3387</code> successor_bias_recall_next_division_action</li><li><code>tick 3388</code> reread_division_candidate</li><li><code>tick 3389</code> derive_cognitive_feelings</li><li><code>tick 3390</code> reverse_multiply_candidate</li><li><code>tick 3391</code> check_remainder_boundary</li><li><code>tick 3392</code> submit_division_answer</li><li><code>tick 3393</code> punishment_feedback</li><li><code>tick 3394</code> derive_post_feedback_cognitive_feelings</li><li><code>tick 3395</code> rerun_repeated_subtraction_after_feedback</li><li><code>tick 3396</code> replace_division_candidate_after_feedback</li><li><code>tick 3397</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 56 / 4</h3>
+              <p><b>最终</b>: 56 / 4 = 14</p>
+              <p>首次候选={&#x27;quotient&#x27;: 14, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 14, &#x27;remainder&#x27;: 0}; 修订来源=none</p>
+              <p>反向检查={&#x27;product&#x27;: 56, &#x27;reconstructed&#x27;: 56, &#x27;valid&#x27;: True}; slip=none</p>
+              <ol><li><code>tick 3470</code> perceive_division_prompt</li><li><code>tick 3471</code> recall_division_prebrick_candidates</li><li><code>tick 3472</code> run_grouping_or_contained_division</li><li><code>tick 3473</code> action_feedback_enter_state_field</li><li><code>tick 3474</code> successor_bias_recall_next_division_action</li><li><code>tick 3475</code> write_division_candidate</li><li><code>tick 3476</code> action_feedback_enter_state_field</li><li><code>tick 3477</code> successor_bias_recall_next_division_action</li><li><code>tick 3478</code> reread_division_candidate</li><li><code>tick 3479</code> derive_cognitive_feelings</li><li><code>tick 3480</code> reverse_multiply_candidate</li><li><code>tick 3481</code> check_remainder_boundary</li><li><code>tick 3482</code> submit_division_answer</li><li><code>tick 3483</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 116 / 7</h3>
+              <p><b>最终</b>: 116 / 7 = 16 r 4</p>
+              <p>首次候选={&#x27;quotient&#x27;: 16, &#x27;remainder&#x27;: 4}; 提交={&#x27;quotient&#x27;: 16, &#x27;remainder&#x27;: 4}; 修订来源=none</p>
+              <p>反向检查={&#x27;product&#x27;: 112, &#x27;reconstructed&#x27;: 116, &#x27;valid&#x27;: True}; slip=none</p>
+              <ol><li><code>tick 3560</code> perceive_division_prompt</li><li><code>tick 3561</code> recall_division_prebrick_candidates</li><li><code>tick 3562</code> run_grouping_or_contained_division</li><li><code>tick 3563</code> action_feedback_enter_state_field</li><li><code>tick 3564</code> successor_bias_recall_next_division_action</li><li><code>tick 3565</code> write_division_candidate</li><li><code>tick 3566</code> action_feedback_enter_state_field</li><li><code>tick 3567</code> successor_bias_recall_next_division_action</li><li><code>tick 3568</code> reread_division_candidate</li><li><code>tick 3569</code> derive_cognitive_feelings</li><li><code>tick 3570</code> reverse_multiply_candidate</li><li><code>tick 3571</code> check_remainder_boundary</li><li><code>tick 3572</code> submit_division_answer</li><li><code>tick 3573</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 42 / 3</h3>
+              <p><b>最终</b>: 42 / 3 = 14</p>
+              <p>首次候选={&#x27;quotient&#x27;: 14, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 14, &#x27;remainder&#x27;: 0}; 修订来源=none</p>
+              <p>反向检查={&#x27;product&#x27;: 42, &#x27;reconstructed&#x27;: 42, &#x27;valid&#x27;: True}; slip=none</p>
+              <ol><li><code>tick 3650</code> perceive_division_prompt</li><li><code>tick 3651</code> recall_division_prebrick_candidates</li><li><code>tick 3652</code> run_grouping_or_contained_division</li><li><code>tick 3653</code> action_feedback_enter_state_field</li><li><code>tick 3654</code> successor_bias_recall_next_division_action</li><li><code>tick 3655</code> write_division_candidate</li><li><code>tick 3656</code> action_feedback_enter_state_field</li><li><code>tick 3657</code> successor_bias_recall_next_division_action</li><li><code>tick 3658</code> reread_division_candidate</li><li><code>tick 3659</code> derive_cognitive_feelings</li><li><code>tick 3660</code> reverse_multiply_candidate</li><li><code>tick 3661</code> check_remainder_boundary</li><li><code>tick 3662</code> submit_division_answer</li><li><code>tick 3663</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 192 / 8</h3>
+              <p><b>最终</b>: 192 / 8 = 24</p>
+              <p>首次候选={&#x27;quotient&#x27;: 23, &#x27;remainder&#x27;: 8}; 提交={&#x27;quotient&#x27;: 23, &#x27;remainder&#x27;: 8}; 修订来源=post_feedback_punishment</p>
+              <p>反向检查={&#x27;product&#x27;: 184, &#x27;reconstructed&#x27;: 192, &#x27;valid&#x27;: False}; slip=under_count_exact_division_slip</p>
+              <ol><li><code>tick 3740</code> perceive_division_prompt</li><li><code>tick 3741</code> recall_division_prebrick_candidates</li><li><code>tick 3742</code> run_grouping_or_contained_division</li><li><code>tick 3743</code> action_feedback_enter_state_field</li><li><code>tick 3744</code> successor_bias_recall_next_division_action</li><li><code>tick 3745</code> write_division_candidate</li><li><code>tick 3746</code> action_feedback_enter_state_field</li><li><code>tick 3747</code> successor_bias_recall_next_division_action</li><li><code>tick 3748</code> reread_division_candidate</li><li><code>tick 3749</code> derive_cognitive_feelings</li><li><code>tick 3750</code> reverse_multiply_candidate</li><li><code>tick 3751</code> check_remainder_boundary</li><li><code>tick 3752</code> submit_division_answer</li><li><code>tick 3753</code> punishment_feedback</li><li><code>tick 3754</code> derive_post_feedback_cognitive_feelings</li><li><code>tick 3755</code> rerun_repeated_subtraction_after_feedback</li><li><code>tick 3756</code> replace_division_candidate_after_feedback</li><li><code>tick 3757</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 75 / 8</h3>
+              <p><b>最终</b>: 75 / 8 = 9 r 3</p>
+              <p>首次候选={&#x27;quotient&#x27;: 10, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 9, &#x27;remainder&#x27;: 3}; 修订来源=pre_submit_self_check</p>
+              <p>反向检查={&#x27;product&#x27;: 80, &#x27;reconstructed&#x27;: 80, &#x27;valid&#x27;: False}; slip=rounded_up_remainder_slip</p>
+              <ol><li><code>tick 3830</code> perceive_division_prompt</li><li><code>tick 3831</code> recall_division_prebrick_candidates</li><li><code>tick 3832</code> run_grouping_or_contained_division</li><li><code>tick 3833</code> action_feedback_enter_state_field</li><li><code>tick 3834</code> successor_bias_recall_next_division_action</li><li><code>tick 3835</code> write_division_candidate</li><li><code>tick 3836</code> action_feedback_enter_state_field</li><li><code>tick 3837</code> successor_bias_recall_next_division_action</li><li><code>tick 3838</code> reread_division_candidate</li><li><code>tick 3839</code> derive_cognitive_feelings</li><li><code>tick 3840</code> reverse_multiply_candidate</li><li><code>tick 3841</code> check_remainder_boundary</li><li><code>tick 3842</code> replace_division_candidate_before_submit</li><li><code>tick 3843</code> action_feedback_enter_state_field</li><li><code>tick 3844</code> successor_bias_recall_next_division_action</li><li><code>tick 3845</code> submit_division_answer</li><li><code>tick 3846</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 12 / 2</h3>
+              <p><b>最终</b>: 12 / 2 = 6</p>
+              <p>首次候选={&#x27;quotient&#x27;: 6, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 6, &#x27;remainder&#x27;: 0}; 修订来源=none</p>
+              <p>反向检查={&#x27;product&#x27;: 12, &#x27;reconstructed&#x27;: 12, &#x27;valid&#x27;: True}; slip=none</p>
+              <ol><li><code>tick 3920</code> perceive_division_prompt</li><li><code>tick 3921</code> recall_division_prebrick_candidates</li><li><code>tick 3922</code> run_grouping_or_contained_division</li><li><code>tick 3923</code> action_feedback_enter_state_field</li><li><code>tick 3924</code> successor_bias_recall_next_division_action</li><li><code>tick 3925</code> write_division_candidate</li><li><code>tick 3926</code> action_feedback_enter_state_field</li><li><code>tick 3927</code> successor_bias_recall_next_division_action</li><li><code>tick 3928</code> reread_division_candidate</li><li><code>tick 3929</code> derive_cognitive_feelings</li><li><code>tick 3930</code> reverse_multiply_candidate</li><li><code>tick 3931</code> check_remainder_boundary</li><li><code>tick 3932</code> submit_division_answer</li><li><code>tick 3933</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R1: 40 / 8</h3>
+              <p><b>最终</b>: 40 / 8 = 5</p>
+              <p>首次候选={&#x27;quotient&#x27;: 4, &#x27;remainder&#x27;: 8}; 提交={&#x27;quotient&#x27;: 5, &#x27;remainder&#x27;: 0}; 修订来源=pre_submit_self_check</p>
+              <p>反向检查={&#x27;product&#x27;: 32, &#x27;reconstructed&#x27;: 40, &#x27;valid&#x27;: False}; slip=under_count_exact_division_slip</p>
+              <ol><li><code>tick 4010</code> perceive_division_prompt</li><li><code>tick 4011</code> recall_division_prebrick_candidates</li><li><code>tick 4012</code> run_grouping_or_contained_division</li><li><code>tick 4013</code> action_feedback_enter_state_field</li><li><code>tick 4014</code> successor_bias_recall_next_division_action</li><li><code>tick 4015</code> write_division_candidate</li><li><code>tick 4016</code> action_feedback_enter_state_field</li><li><code>tick 4017</code> successor_bias_recall_next_division_action</li><li><code>tick 4018</code> reread_division_candidate</li><li><code>tick 4019</code> derive_cognitive_feelings</li><li><code>tick 4020</code> reverse_multiply_candidate</li><li><code>tick 4021</code> check_remainder_boundary</li><li><code>tick 4022</code> replace_division_candidate_before_submit</li><li><code>tick 4023</code> action_feedback_enter_state_field</li><li><code>tick 4024</code> successor_bias_recall_next_division_action</li><li><code>tick 4025</code> submit_division_answer</li><li><code>tick 4026</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 84 / 4</h3>
+              <p><b>最终</b>: 84 / 4 = 21</p>
+              <p>首次候选={&#x27;quotient&#x27;: 20, &#x27;remainder&#x27;: 4}; 提交={&#x27;quotient&#x27;: 20, &#x27;remainder&#x27;: 4}; 修订来源=post_feedback_punishment</p>
+              <p>反向检查={&#x27;product&#x27;: 80, &#x27;reconstructed&#x27;: 84, &#x27;valid&#x27;: False}; slip=under_count_exact_division_slip</p>
+              <ol><li><code>tick 4100</code> perceive_division_prompt</li><li><code>tick 4101</code> recall_division_prebrick_candidates</li><li><code>tick 4102</code> run_grouping_or_contained_division</li><li><code>tick 4103</code> action_feedback_enter_state_field</li><li><code>tick 4104</code> successor_bias_recall_next_division_action</li><li><code>tick 4105</code> write_division_candidate</li><li><code>tick 4106</code> action_feedback_enter_state_field</li><li><code>tick 4107</code> successor_bias_recall_next_division_action</li><li><code>tick 4108</code> reread_division_candidate</li><li><code>tick 4109</code> derive_cognitive_feelings</li><li><code>tick 4110</code> reverse_multiply_candidate</li><li><code>tick 4111</code> check_remainder_boundary</li><li><code>tick 4112</code> submit_division_answer</li><li><code>tick 4113</code> punishment_feedback</li><li><code>tick 4114</code> derive_post_feedback_cognitive_feelings</li><li><code>tick 4115</code> rerun_repeated_subtraction_after_feedback</li><li><code>tick 4116</code> replace_division_candidate_after_feedback</li><li><code>tick 4117</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 86 / 9</h3>
+              <p><b>最终</b>: 86 / 9 = 9 r 5</p>
+              <p>首次候选={&#x27;quotient&#x27;: 10, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 9, &#x27;remainder&#x27;: 5}; 修订来源=pre_submit_self_check</p>
+              <p>反向检查={&#x27;product&#x27;: 90, &#x27;reconstructed&#x27;: 90, &#x27;valid&#x27;: False}; slip=rounded_up_remainder_slip</p>
+              <ol><li><code>tick 4190</code> perceive_division_prompt</li><li><code>tick 4191</code> recall_division_prebrick_candidates</li><li><code>tick 4192</code> run_grouping_or_contained_division</li><li><code>tick 4193</code> action_feedback_enter_state_field</li><li><code>tick 4194</code> successor_bias_recall_next_division_action</li><li><code>tick 4195</code> write_division_candidate</li><li><code>tick 4196</code> action_feedback_enter_state_field</li><li><code>tick 4197</code> successor_bias_recall_next_division_action</li><li><code>tick 4198</code> reread_division_candidate</li><li><code>tick 4199</code> derive_cognitive_feelings</li><li><code>tick 4200</code> reverse_multiply_candidate</li><li><code>tick 4201</code> check_remainder_boundary</li><li><code>tick 4202</code> replace_division_candidate_before_submit</li><li><code>tick 4203</code> action_feedback_enter_state_field</li><li><code>tick 4204</code> successor_bias_recall_next_division_action</li><li><code>tick 4205</code> submit_division_answer</li><li><code>tick 4206</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 132 / 7</h3>
+              <p><b>最终</b>: 132 / 7 = 18 r 6</p>
+              <p>首次候选={&#x27;quotient&#x27;: 18, &#x27;remainder&#x27;: 6}; 提交={&#x27;quotient&#x27;: 18, &#x27;remainder&#x27;: 6}; 修订来源=none</p>
+              <p>反向检查={&#x27;product&#x27;: 126, &#x27;reconstructed&#x27;: 132, &#x27;valid&#x27;: True}; slip=none</p>
+              <ol><li><code>tick 4280</code> perceive_division_prompt</li><li><code>tick 4281</code> recall_division_prebrick_candidates</li><li><code>tick 4282</code> run_grouping_or_contained_division</li><li><code>tick 4283</code> action_feedback_enter_state_field</li><li><code>tick 4284</code> successor_bias_recall_next_division_action</li><li><code>tick 4285</code> write_division_candidate</li><li><code>tick 4286</code> action_feedback_enter_state_field</li><li><code>tick 4287</code> successor_bias_recall_next_division_action</li><li><code>tick 4288</code> reread_division_candidate</li><li><code>tick 4289</code> derive_cognitive_feelings</li><li><code>tick 4290</code> reverse_multiply_candidate</li><li><code>tick 4291</code> check_remainder_boundary</li><li><code>tick 4292</code> submit_division_answer</li><li><code>tick 4293</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 42 / 6</h3>
+              <p><b>最终</b>: 42 / 6 = 7</p>
+              <p>首次候选={&#x27;quotient&#x27;: 7, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 7, &#x27;remainder&#x27;: 0}; 修订来源=none</p>
+              <p>反向检查={&#x27;product&#x27;: 42, &#x27;reconstructed&#x27;: 42, &#x27;valid&#x27;: True}; slip=none</p>
+              <ol><li><code>tick 4370</code> perceive_division_prompt</li><li><code>tick 4371</code> recall_division_prebrick_candidates</li><li><code>tick 4372</code> run_grouping_or_contained_division</li><li><code>tick 4373</code> action_feedback_enter_state_field</li><li><code>tick 4374</code> successor_bias_recall_next_division_action</li><li><code>tick 4375</code> write_division_candidate</li><li><code>tick 4376</code> action_feedback_enter_state_field</li><li><code>tick 4377</code> successor_bias_recall_next_division_action</li><li><code>tick 4378</code> reread_division_candidate</li><li><code>tick 4379</code> derive_cognitive_feelings</li><li><code>tick 4380</code> reverse_multiply_candidate</li><li><code>tick 4381</code> check_remainder_boundary</li><li><code>tick 4382</code> submit_division_answer</li><li><code>tick 4383</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 88 / 8</h3>
+              <p><b>最终</b>: 88 / 8 = 11</p>
+              <p>首次候选={&#x27;quotient&#x27;: 10, &#x27;remainder&#x27;: 8}; 提交={&#x27;quotient&#x27;: 11, &#x27;remainder&#x27;: 0}; 修订来源=pre_submit_self_check</p>
+              <p>反向检查={&#x27;product&#x27;: 80, &#x27;reconstructed&#x27;: 88, &#x27;valid&#x27;: False}; slip=under_count_exact_division_slip</p>
+              <ol><li><code>tick 4460</code> perceive_division_prompt</li><li><code>tick 4461</code> recall_division_prebrick_candidates</li><li><code>tick 4462</code> run_grouping_or_contained_division</li><li><code>tick 4463</code> action_feedback_enter_state_field</li><li><code>tick 4464</code> successor_bias_recall_next_division_action</li><li><code>tick 4465</code> write_division_candidate</li><li><code>tick 4466</code> action_feedback_enter_state_field</li><li><code>tick 4467</code> successor_bias_recall_next_division_action</li><li><code>tick 4468</code> reread_division_candidate</li><li><code>tick 4469</code> derive_cognitive_feelings</li><li><code>tick 4470</code> reverse_multiply_candidate</li><li><code>tick 4471</code> check_remainder_boundary</li><li><code>tick 4472</code> replace_division_candidate_before_submit</li><li><code>tick 4473</code> action_feedback_enter_state_field</li><li><code>tick 4474</code> successor_bias_recall_next_division_action</li><li><code>tick 4475</code> submit_division_answer</li><li><code>tick 4476</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 105 / 9</h3>
+              <p><b>最终</b>: 105 / 9 = 11 r 6</p>
+              <p>首次候选={&#x27;quotient&#x27;: 12, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 11, &#x27;remainder&#x27;: 6}; 修订来源=pre_submit_self_check</p>
+              <p>反向检查={&#x27;product&#x27;: 108, &#x27;reconstructed&#x27;: 108, &#x27;valid&#x27;: False}; slip=rounded_up_remainder_slip</p>
+              <ol><li><code>tick 4550</code> perceive_division_prompt</li><li><code>tick 4551</code> recall_division_prebrick_candidates</li><li><code>tick 4552</code> run_grouping_or_contained_division</li><li><code>tick 4553</code> action_feedback_enter_state_field</li><li><code>tick 4554</code> successor_bias_recall_next_division_action</li><li><code>tick 4555</code> write_division_candidate</li><li><code>tick 4556</code> action_feedback_enter_state_field</li><li><code>tick 4557</code> successor_bias_recall_next_division_action</li><li><code>tick 4558</code> reread_division_candidate</li><li><code>tick 4559</code> derive_cognitive_feelings</li><li><code>tick 4560</code> reverse_multiply_candidate</li><li><code>tick 4561</code> check_remainder_boundary</li><li><code>tick 4562</code> replace_division_candidate_before_submit</li><li><code>tick 4563</code> action_feedback_enter_state_field</li><li><code>tick 4564</code> successor_bias_recall_next_division_action</li><li><code>tick 4565</code> submit_division_answer</li><li><code>tick 4566</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 115 / 5</h3>
+              <p><b>最终</b>: 115 / 5 = 23</p>
+              <p>首次候选={&#x27;quotient&#x27;: 23, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 23, &#x27;remainder&#x27;: 0}; 修订来源=none</p>
+              <p>反向检查={&#x27;product&#x27;: 115, &#x27;reconstructed&#x27;: 115, &#x27;valid&#x27;: True}; slip=none</p>
+              <ol><li><code>tick 4640</code> perceive_division_prompt</li><li><code>tick 4641</code> recall_division_prebrick_candidates</li><li><code>tick 4642</code> run_grouping_or_contained_division</li><li><code>tick 4643</code> action_feedback_enter_state_field</li><li><code>tick 4644</code> successor_bias_recall_next_division_action</li><li><code>tick 4645</code> write_division_candidate</li><li><code>tick 4646</code> action_feedback_enter_state_field</li><li><code>tick 4647</code> successor_bias_recall_next_division_action</li><li><code>tick 4648</code> reread_division_candidate</li><li><code>tick 4649</code> derive_cognitive_feelings</li><li><code>tick 4650</code> reverse_multiply_candidate</li><li><code>tick 4651</code> check_remainder_boundary</li><li><code>tick 4652</code> submit_division_answer</li><li><code>tick 4653</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 120 / 9</h3>
+              <p><b>最终</b>: 120 / 9 = 13 r 3</p>
+              <p>首次候选={&#x27;quotient&#x27;: 14, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 14, &#x27;remainder&#x27;: 0}; 修订来源=post_feedback_punishment</p>
+              <p>反向检查={&#x27;product&#x27;: 126, &#x27;reconstructed&#x27;: 126, &#x27;valid&#x27;: False}; slip=rounded_up_remainder_slip</p>
+              <ol><li><code>tick 4730</code> perceive_division_prompt</li><li><code>tick 4731</code> recall_division_prebrick_candidates</li><li><code>tick 4732</code> run_grouping_or_contained_division</li><li><code>tick 4733</code> action_feedback_enter_state_field</li><li><code>tick 4734</code> successor_bias_recall_next_division_action</li><li><code>tick 4735</code> write_division_candidate</li><li><code>tick 4736</code> action_feedback_enter_state_field</li><li><code>tick 4737</code> successor_bias_recall_next_division_action</li><li><code>tick 4738</code> reread_division_candidate</li><li><code>tick 4739</code> derive_cognitive_feelings</li><li><code>tick 4740</code> reverse_multiply_candidate</li><li><code>tick 4741</code> check_remainder_boundary</li><li><code>tick 4742</code> submit_division_answer</li><li><code>tick 4743</code> punishment_feedback</li><li><code>tick 4744</code> derive_post_feedback_cognitive_feelings</li><li><code>tick 4745</code> rerun_repeated_subtraction_after_feedback</li><li><code>tick 4746</code> replace_division_candidate_after_feedback</li><li><code>tick 4747</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 66 / 6</h3>
+              <p><b>最终</b>: 66 / 6 = 11</p>
+              <p>首次候选={&#x27;quotient&#x27;: 11, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 11, &#x27;remainder&#x27;: 0}; 修订来源=none</p>
+              <p>反向检查={&#x27;product&#x27;: 66, &#x27;reconstructed&#x27;: 66, &#x27;valid&#x27;: True}; slip=none</p>
+              <ol><li><code>tick 4820</code> perceive_division_prompt</li><li><code>tick 4821</code> recall_division_prebrick_candidates</li><li><code>tick 4822</code> run_grouping_or_contained_division</li><li><code>tick 4823</code> action_feedback_enter_state_field</li><li><code>tick 4824</code> successor_bias_recall_next_division_action</li><li><code>tick 4825</code> write_division_candidate</li><li><code>tick 4826</code> action_feedback_enter_state_field</li><li><code>tick 4827</code> successor_bias_recall_next_division_action</li><li><code>tick 4828</code> reread_division_candidate</li><li><code>tick 4829</code> derive_cognitive_feelings</li><li><code>tick 4830</code> reverse_multiply_candidate</li><li><code>tick 4831</code> check_remainder_boundary</li><li><code>tick 4832</code> submit_division_answer</li><li><code>tick 4833</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R2: 94 / 4</h3>
+              <p><b>最终</b>: 94 / 4 = 23 r 2</p>
+              <p>首次候选={&#x27;quotient&#x27;: 24, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 23, &#x27;remainder&#x27;: 2}; 修订来源=pre_submit_self_check</p>
+              <p>反向检查={&#x27;product&#x27;: 96, &#x27;reconstructed&#x27;: 96, &#x27;valid&#x27;: False}; slip=rounded_up_remainder_slip</p>
+              <ol><li><code>tick 4910</code> perceive_division_prompt</li><li><code>tick 4911</code> recall_division_prebrick_candidates</li><li><code>tick 4912</code> run_grouping_or_contained_division</li><li><code>tick 4913</code> action_feedback_enter_state_field</li><li><code>tick 4914</code> successor_bias_recall_next_division_action</li><li><code>tick 4915</code> write_division_candidate</li><li><code>tick 4916</code> action_feedback_enter_state_field</li><li><code>tick 4917</code> successor_bias_recall_next_division_action</li><li><code>tick 4918</code> reread_division_candidate</li><li><code>tick 4919</code> derive_cognitive_feelings</li><li><code>tick 4920</code> reverse_multiply_candidate</li><li><code>tick 4921</code> check_remainder_boundary</li><li><code>tick 4922</code> replace_division_candidate_before_submit</li><li><code>tick 4923</code> action_feedback_enter_state_field</li><li><code>tick 4924</code> successor_bias_recall_next_division_action</li><li><code>tick 4925</code> submit_division_answer</li><li><code>tick 4926</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 84 / 7</h3>
+              <p><b>最终</b>: 84 / 7 = 12</p>
+              <p>首次候选={&#x27;quotient&#x27;: 11, &#x27;remainder&#x27;: 7}; 提交={&#x27;quotient&#x27;: 11, &#x27;remainder&#x27;: 7}; 修订来源=post_feedback_punishment</p>
+              <p>反向检查={&#x27;product&#x27;: 77, &#x27;reconstructed&#x27;: 84, &#x27;valid&#x27;: False}; slip=under_count_exact_division_slip</p>
+              <ol><li><code>tick 5000</code> perceive_division_prompt</li><li><code>tick 5001</code> recall_division_prebrick_candidates</li><li><code>tick 5002</code> run_grouping_or_contained_division</li><li><code>tick 5003</code> action_feedback_enter_state_field</li><li><code>tick 5004</code> successor_bias_recall_next_division_action</li><li><code>tick 5005</code> write_division_candidate</li><li><code>tick 5006</code> action_feedback_enter_state_field</li><li><code>tick 5007</code> successor_bias_recall_next_division_action</li><li><code>tick 5008</code> reread_division_candidate</li><li><code>tick 5009</code> derive_cognitive_feelings</li><li><code>tick 5010</code> reverse_multiply_candidate</li><li><code>tick 5011</code> check_remainder_boundary</li><li><code>tick 5012</code> submit_division_answer</li><li><code>tick 5013</code> punishment_feedback</li><li><code>tick 5014</code> derive_post_feedback_cognitive_feelings</li><li><code>tick 5015</code> rerun_repeated_subtraction_after_feedback</li><li><code>tick 5016</code> replace_division_candidate_after_feedback</li><li><code>tick 5017</code> reward_feedback_after_revision</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 126 / 6</h3>
+              <p><b>最终</b>: 126 / 6 = 21</p>
+              <p>首次候选={&#x27;quotient&#x27;: 21, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 21, &#x27;remainder&#x27;: 0}; 修订来源=none</p>
+              <p>反向检查={&#x27;product&#x27;: 126, &#x27;reconstructed&#x27;: 126, &#x27;valid&#x27;: True}; slip=none</p>
+              <ol><li><code>tick 5090</code> perceive_division_prompt</li><li><code>tick 5091</code> recall_division_prebrick_candidates</li><li><code>tick 5092</code> run_grouping_or_contained_division</li><li><code>tick 5093</code> action_feedback_enter_state_field</li><li><code>tick 5094</code> successor_bias_recall_next_division_action</li><li><code>tick 5095</code> write_division_candidate</li><li><code>tick 5096</code> action_feedback_enter_state_field</li><li><code>tick 5097</code> successor_bias_recall_next_division_action</li><li><code>tick 5098</code> reread_division_candidate</li><li><code>tick 5099</code> derive_cognitive_feelings</li><li><code>tick 5100</code> reverse_multiply_candidate</li><li><code>tick 5101</code> check_remainder_boundary</li><li><code>tick 5102</code> submit_division_answer</li><li><code>tick 5103</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 35 / 2</h3>
+              <p><b>最终</b>: 35 / 2 = 17 r 1</p>
+              <p>首次候选={&#x27;quotient&#x27;: 18, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 17, &#x27;remainder&#x27;: 1}; 修订来源=pre_submit_self_check</p>
+              <p>反向检查={&#x27;product&#x27;: 36, &#x27;reconstructed&#x27;: 36, &#x27;valid&#x27;: False}; slip=rounded_up_remainder_slip</p>
+              <ol><li><code>tick 5180</code> perceive_division_prompt</li><li><code>tick 5181</code> recall_division_prebrick_candidates</li><li><code>tick 5182</code> run_grouping_or_contained_division</li><li><code>tick 5183</code> action_feedback_enter_state_field</li><li><code>tick 5184</code> successor_bias_recall_next_division_action</li><li><code>tick 5185</code> write_division_candidate</li><li><code>tick 5186</code> action_feedback_enter_state_field</li><li><code>tick 5187</code> successor_bias_recall_next_division_action</li><li><code>tick 5188</code> reread_division_candidate</li><li><code>tick 5189</code> derive_cognitive_feelings</li><li><code>tick 5190</code> reverse_multiply_candidate</li><li><code>tick 5191</code> check_remainder_boundary</li><li><code>tick 5192</code> replace_division_candidate_before_submit</li><li><code>tick 5193</code> action_feedback_enter_state_field</li><li><code>tick 5194</code> successor_bias_recall_next_division_action</li><li><code>tick 5195</code> submit_division_answer</li><li><code>tick 5196</code> reward_feedback</li></ol>
+            </article>
+            
+            <article class='card'>
+              <h3>R3: 121 / 7</h3>
+              <p><b>最终</b>: 121 / 7 = 17 r 2</p>
+              <p>首次候选={&#x27;quotient&#x27;: 18, &#x27;remainder&#x27;: 0}; 提交={&#x27;quotient&#x27;: 18, &#x27;remainder&#x27;: 0}; 修订来源=post_feedback_punishment</p>
+              <p>反向检查={&#x27;product&#x27;: 126, &#x27;reconstructed&#x27;: 126, &#x27;valid&#x27;: False}; slip=rounded_up_remainder_slip</p>
+              <ol><li><code>tick 5270</code> perceive_division_prompt</li><li><code>tick 5271</code> recall_division_prebrick_candidates</li><li><code>tick 5272</code> run_grouping_or_contained_division</li><li><code>tick 5273</code> action_feedback_enter_state_field</li><li><code>tick 5274</code> successor_bias_recall_next_division_action</li><li><code>tick 5275</code> write_division_candidate</li><li><code>tick 5276</code> action_feedback_enter_state_field</li><li><code>tick 5277</code> successor_bias_recall_next_division_action</li><li><code>tick 5278</code> reread_division_candidate</li><li><code>tick 5279</code> derive_cognitive_feelings</li><li><code>tick 5280</code> reverse_multiply_candidate</li><li><code>tick 5281</code> check_remainder_boundary</li><li><code>tick 5282</code> submit_division_answer</li><li><code>tick 5283</code> punishment_feedback</li><li><code>tick 5284</code> derive_post_feedback_cognitive_feelings</li><li><code>tick 5285</code> rerun_repeated_subtraction_after_feedback</li><li><code>tick 5286</code> replace_division_candidate_after_feedback</li><li><code>tick 5287</code> reward_feedback_after_revision</li></ol>
+            </article>
+            </div></section>
+  <section class="panel"><h2>后续规划</h2><ul><li>Math-15: 一位数除两位/三位的竖式雏形, 复用 Math-14 的反向乘法和余数边界积木。</li><li>Math-16: 除法随机保持曲线, 验证 teacher-off 题流中是否越练越稳。</li><li>后续: 小数、分数、单位换算、应用题阅读和过程纠错。</li></ul></section>
+  <section class="panel">
+    <h2>累计经验包</h2>
+    <p><b>策略</b>: <code>cumulative_skill_experience_division_prebricks_only</code></p>
+    <p><b>路径</b>: <code>H:\AP原型实验第二期\APV2.1版本原型测试\experiments\math14_division_prebricks\math14_skill_experience_package_v14.json</code></p>
+    <pre>{
+  &quot;practice_count&quot;: 50,
+  &quot;first_correct_count&quot;: 20,
+  &quot;first_correct_rate&quot;: 0.4,
+  &quot;submitted_correct_count&quot;: 40,
+  &quot;submitted_correct_rate&quot;: 0.8,
+  &quot;final_correct_count&quot;: 50,
+  &quot;final_correct_rate&quot;: 1.0,
+  &quot;grouping_event_count&quot;: 50,
+  &quot;repeated_subtraction_event_count&quot;: 50,
+  &quot;reverse_multiplication_event_count&quot;: 100,
+  &quot;remainder_boundary_event_count&quot;: 100,
+  &quot;pre_submit_revision_count&quot;: 20,
+  &quot;post_feedback_revision_count&quot;: 10,
+  &quot;feedback_count&quot;: 60,
+  &quot;reward_count&quot;: 50,
+  &quot;punishment_count&quot;: 10,
+  &quot;process_stability_event_count&quot;: 0,
+  &quot;retention_round_summary_count&quot;: 5,
+  &quot;inherited_event_count&quot;: 498,
+  &quot;new_event_count&quot;: 445,
+  &quot;cumulative_event_count&quot;: 943
+}</pre>
+  </section>
+  <section class="panel"><h2>哲学护栏</h2><ul><li>通用为主: Math-14 只新增除法前置积木, 不新增除法答案器。</li><li>all-SA: 题目、候选商、候选余数、重复减法、反向乘法检查、认知感受、行动反馈和奖惩都作为状态场材料。</li><li>soft bias: 候选与修订来自过程证据和奖惩后的软后继偏置, 不是固定规则。</li><li>teacher-off: 当前题 prompt 阶段零 state_items、零 action_biases、零 feedback; 奖惩只在行动后进入状态池。</li><li>parameterized action: division_grouping、repeat_subtract、reverse_multiply、check_remainder、replace_candidate 都保留参数。</li><li>revision audit: pre_submit_revision 表示提交前自检修订; post_feedback_revision 表示提交后奖惩触发修订。</li><li>无答案表: v14 保存过程、反馈、修订和曲线, 不保存可按题目查最终答案的表。</li></ul></section>
+  <section class="panel"><h2>自检</h2><ul><li><code>design_cold_save_exists</code><b class="pass">PASS</b></li><li><code>self_review_cold_save_exists</code><b class="pass">PASS</b></li><li><code>landing_report_cold_save_exists</code><b class="pass">PASS</b></li><li><code>loaded_math13_package</code><b class="pass">PASS</b></li><li><code>source_is_math13_v13</code><b class="pass">PASS</b></li><li><code>cumulative_package_persisted</code><b class="pass">PASS</b></li><li><code>experience_events_accumulated</code><b class="pass">PASS</b></li><li><code>case_count</code><b class="pass">PASS</b></li><li><code>exact_and_remainder_cases_present</code><b class="pass">PASS</b></li><li><code>teacher_off_prompt_signals_empty</code><b class="pass">PASS</b></li><li><code>all_final_results_correct</code><b class="pass">PASS</b></li><li><code>pre_submit_revision_recorded</code><b class="pass">PASS</b></li><li><code>post_feedback_revision_recorded</code><b class="pass">PASS</b></li><li><code>grouping_and_subtraction_recorded</code><b class="pass">PASS</b></li><li><code>reverse_and_remainder_checks_recorded</code><b class="pass">PASS</b></li><li><code>reward_and_punishment_recorded</code><b class="pass">PASS</b></li><li><code>all_cases_have_required_trace</code><b class="pass">PASS</b></li><li><code>pre_submit_revisions_have_self_check_trace</code><b class="pass">PASS</b></li><li><code>post_feedback_revisions_have_punishment_trace</code><b class="pass">PASS</b></li><li><code>second_half_first_correct_not_worse</code><b class="pass">PASS</b></li><li><code>uses_cognitive_feeling_factory</code><b class="pass">PASS</b></li><li><code>package_has_no_forbidden_terms</code><b class="pass">PASS</b></li><li><code>philosophy_terms_present</code><b class="pass">PASS</b></li><li><code>no_secret_or_bad_encoding</code><b class="pass">PASS</b></li></ul></section>
+</main>
+</body>
+</html>

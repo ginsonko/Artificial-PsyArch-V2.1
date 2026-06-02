@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 LongRun-4 持久化冷/热加载一致性仪表盘</title>
+  <style>
+    body { margin:0; background:#f6f8fb; color:#1f2933; font:15px/1.62 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:1200px; margin:0 auto; padding:24px 18px 44px; }
+    h1 { margin:0 0 6px; font-size:29px; }
+    h2 { margin:0 0 10px; font-size:20px; }
+    p { margin:0 0 10px; }
+    section,.metric { background:#fff; border:1px solid #d8e1ea; border-radius:8px; padding:16px; }
+    section { margin:12px 0; }
+    .muted { color:#607080; }
+    .hero { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:16px 0; }
+    .metric b { display:block; font-size:24px; color:#238a8d; }
+    img { width:100%; border:1px solid #d8e1ea; border-radius:8px; background:#fbfcfd; }
+    code { background:#eef2f7; border-radius:4px; padding:1px 4px; }
+    @media (max-width:900px) { .hero { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>APV2.1 LongRun-4 持久化冷/热加载一致性仪表盘</h1>
+  <p class="muted">evidence bundle / Recording persistence / warm-load replay / PostgreSQL status。cognition_feedback = none。</p>
+  <div class="hero">
+    <div class="metric"><b>12 / 12</b><span>验收条件</span></div>
+    <div class="metric"><b>3</b><span>warm loaded</span></div>
+    <div class="metric"><b>3</b><span>writes</span></div>
+    <div class="metric"><b>skipped_not_configured</b><span>real_postgres_status</span></div>
+  </div>
+  <section>
+    <h2>一句话结论</h2>
+    <p>LongRun-4 证明长跑证据可以保存为 evidence bundle, 且持久化契约写入后, 新 runtime 可以只 warm-load 有界热窗口并复现 cue/context -> outcome。</p>
+    <p class="muted">这不是小时级/天级真实连续生命体长跑, 也不是强制真实 PostgreSQL 已部署完成。</p>
+  </section>
+  <section>
+    <h2>小白解释</h2>
+    <p>这次检查的是 AP 的“记忆本”: 保存经验后, 新开的 AP 不需要把全部历史搬进脑子, 只翻最近和相关的一小段, 就能想起后面会发生什么。</p>
+  </section>
+  <section>
+    <h2>哲学解释</h2>
+    <p>权威历史在持久化层, runtime 只加载有界热窗口。C* virtual energy = 预测强烈度/把握, 不是发生次数。action/feeling/feedback 仍作为 state_field_items 一等保存。</p>
+  </section>
+  <section>
+    <h2>分层图</h2>
+    <img src="longrun4_persistence_layers.svg" alt="LongRun-4 持久化分层图" />
+  </section>
+  <section>
+    <h2>关键复现</h2>
+    <p><b>recording_contract_passed</b>: True</p>
+    <p><b>warm policy</b>: <code>bounded_hot_window_loaded_from_authoritative_persistence;no_full_history_load</code></p>
+    <p><b>Bn</b>: persist cue context</p>
+    <p><b>Cn predicted</b>: text::persist_outcome, text::persist_outcome</p>
+  </section>
+  <section>
+    <h2>失败/边界区</h2>
+    <ul><li>本轮持久化契约与证据包一致性均通过; 真实 PostgreSQL 若未配置则记录为环境边界, 不等同于 AP 认知失败。</li></ul>
+  </section>
+</main>
+<script type="application/json" id="payload">{"schema_id": "longrun4_persistence_replay_dashboard/v1", "cognition_feedback": "none", "humanlike_testing": {"tick_seconds": 0.1, "judgement": "persistence_restart_consistency_not_single_tick_reflex"}, "evidence_bundle": {"schema_id": "longrun4_evidence_bundle_audit/v1", "source_schema_id": "longrun3_long_episode_dashboard/v1", "source_passed": true, "files": {"json": {"path": "experiments\\longrun4_persistence_replay_dashboard\\longrun3_bundle\\longrun3_long_episode_dashboard_latest.json", "exists": true, "size": 54572, "sha256_16": "82cc07d49a0a5d5c"}, "html": {"path": "experiments\\longrun4_persistence_replay_dashboard\\longrun3_bundle\\APV21_LongRun3_long_episode_dashboard.html", "exists": true, "size": 36472, "sha256_16": "0c720d049facf973"}, "markdown": {"path": "experiments\\longrun4_persistence_replay_dashboard\\longrun3_bundle\\APV21_LongRun3_long_episode_dashboard.md", "exists": true, "size": 3287, "sha256_16": "ffdf972430ac7b2f"}, "timeline": {"path": "experiments\\longrun4_persistence_replay_dashboard\\longrun3_bundle\\longrun3_attention_timeline.svg", "exists": true, "size": 2288, "sha256_16": "3e85c2cf6d2f1ca8"}, "summary_png": {"path": "experiments\\longrun4_persistence_replay_dashboard\\longrun3_bundle\\APV21_LongRun3_summary.png", "exists": true, "size": 58849, "sha256_16": "6b2eb6d80a8d4085"}}, "metrics": {"conditions_passed": 10, "conditions_total": 10, "episode_count": 2, "total_ticks": 480, "total_duration_seconds": 48.0, "avg_attention_capture_gain": 0.625}, "public_text_checks": {"has_beginner_explanation": true, "has_philosophy_explanation": true, "has_failure_boundary": true, "has_cognition_feedback_none": true}}, "recording_probe": {"schema_id": "longrun4_recording_persistence_contract/v1", "recording_contract_passed": true, "write_count": 3, "warm_load": {"schema_id": "apv21_warm_load/v1", "loaded": 3, "skipped": 0, "indexed": 0, "pending_index_jobs": 0, "process_indexes": true, "replay_learning": false, "policy": "bounded_hot_window_loaded_from_authoritative_persistence;no_full_history_load"}, "bn_top": {"memory_id": "mem-1", "source_text": "persist cue context", "score": 7.7593, "candidate_sources": ["posting:label", "posting:display", "vector_rerank_posting_only"]}, "predicted_labels": ["text::persist_outcome", "text::persist_outcome"], "state_field_labels": ["action::avoid", "action_feedback::avoid_success", "feeling::pressure", "text::needle", "text::persist_context", "text::persist_cue", "text::persist_outcome"], "persistence_summary": {"backend": "recording", "enabled": true, "write_count": 3, "error_count": 0, "last_memory_id": "mem-3", "write_count_seen_by_memory_store": 0, "error_count_seen_by_memory_store": 0, "last_error_seen_by_memory_store": "", "required": false, "policy": {"authoritative_layer": "PostgreSQL/pgvector when adapter is attached", "runtime_layer": "bounded in-memory posting/ANN/numeric/relation/transition indexes", "load_all_history_into_memory": false}}, "audit": {"overlap_ratio_at_k": 1.0, "missing_exact_high_score_count": 0}}, "postgres": {"schema_id": "longrun4_real_postgres_status/v1", "real_postgres_status": "skipped_not_configured", "script_importable": true, "health": {"schema_id": "apv21_postgres_environment_health/v1", "ok": false, "ready_for_real_smoke": false, "checks": {"dsn_configured": false, "psycopg_available": false, "psql_available": false, "pg_isready_available": false, "docker_available": true, "docker_daemon_available": false, "connection_ok": false, "schema_ok": false, "extension_vector_ok": false, "extension_pg_trgm_ok": false}, "blockers": ["APV21_PG_DSN is not set", "psycopg is not installed"], "hints": ["Set APV21_PG_DSN=postgresql://user:password@host:5432/dbname", "Install psycopg in the active Python environment before real PostgreSQL smoke tests", "Docker client exists but daemon is not running; start Docker only if you plan to host PostgreSQL locally", "psql is optional for Python smoke tests but useful for manual PostgreSQL diagnosis"], "details": {"docker_daemon": "error during connect: this error may indicate that the docker daemon is not running: Get \"http://%2F%2F.%2Fpipe%2Fdocker_engine/v1.24/version\": open //./pipe/docker_engine: The system cannot find the file specified.", "run_id": "", "run_label": ""}}, "smoke": {"skipped": true, "reason": "real_postgres_not_ready"}, "boundary": "未配置真实 PostgreSQL 时不判定 AP 认知失败; Recording adapter 负责验证持久化契约。"}, "pass_conditions": {"longrun3_bundle_readable": true, "bundle_files_exist": true, "bundle_files_have_size": true, "bundle_public_text_has_explanations": true, "recording_contract_passed": true, "warm_load_no_full_history": true, "bn_recall_replayed": true, "cn_successor_replayed": true, "state_field_preserves_all_sa": true, "replay_learning_default_false": true, "postgres_status_reported": true, "report_boundary_present": true}, "passed": true, "failure_notes": ["本轮持久化契约与证据包一致性均通过; 真实 PostgreSQL 若未配置则记录为环境边界, 不等同于 AP 认知失败。"], "summary": {"conditions_passed": 12, "conditions_total": 12}}</script>
+</body>
+</html>

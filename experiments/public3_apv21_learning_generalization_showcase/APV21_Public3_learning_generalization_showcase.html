@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>APV2.1 从积木教学到多 seed 泛化稳定</title>
+  <style>
+    :root { color-scheme: light; --bg:#f5f7fa; --panel:#fff; --ink:#1f2933; --muted:#607080; --line:#d8e1ea; --teal:#247a7b; --blue:#4e79a7; --red:#c95747; --amber:#b2762c; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.66 "Microsoft YaHei","Segoe UI",Arial,sans-serif; }
+    main { max-width:1240px; margin:0 auto; padding:24px 18px 52px; }
+    header { min-height:76vh; display:grid; align-content:center; gap:18px; }
+    h1 { margin:0; max-width:1040px; font-size:clamp(34px,5vw,64px); line-height:1.05; letter-spacing:0; }
+    h2 { margin:0 0 12px; font-size:24px; }
+    h3 { margin:0 0 8px; font-size:18px; line-height:1.28; }
+    p { margin:0 0 10px; }
+    a { color:var(--teal); text-decoration:none; font-weight:700; }
+    img { display:block; width:100%; border:1px solid var(--line); border-radius:8px; background:#fbfcfd; }
+    section,.metric,.block,.step,details { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; }
+    section { margin:14px 0; }
+    .lead { color:var(--muted); font-size:19px; max-width:940px; }
+    .metrics { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+    .metric b { display:block; color:var(--teal); font-size:25px; line-height:1.18; overflow-wrap:anywhere; }
+    .metric span { display:block; margin-top:4px; font-weight:700; }
+    .metric small,.muted { color:var(--muted); }
+    .blocks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .ladder { display:grid; grid-template-columns:1fr; gap:12px; }
+    .step { border-left:5px solid var(--teal); }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .callout { border-left:5px solid var(--blue); }
+    .limits { border-left:5px solid var(--red); }
+    .warn { border-left:5px solid var(--amber); }
+    table { width:100%; border-collapse:collapse; font-size:14px; margin:8px 0 18px; }
+    th,td { border-top:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+    th { background:#eef3f8; color:#405261; }
+    details { margin:8px 0; }
+    summary { font-weight:700; cursor:pointer; }
+    code,pre { background:#edf2f7; padding:2px 5px; border-radius:4px; white-space:pre-wrap; }
+    ul { padding-left:22px; }
+    @media (max-width:1080px) { .metrics,.blocks { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:820px) { header { min-height:auto; padding:38px 0 18px; } .metrics,.blocks,.split { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>APV2.1 从积木教学到多 seed 泛化稳定</h1>
+      <p class="lead">这是一份给路人看的 APV2.1 学习实验报告。你可以把它理解成: 先教一个孩子颜色、物体、位置和写作习惯, 再不给完整答案, 看它能不能自己把积木搭成新句子。</p>
+      <p class="muted">artifact: <code>public3_apv21_learning_generalization_showcase</code>; cognition_feedback = none。</p>
+    </div>
+    <div class="metrics"><article class='metric'><b>13</b><span>已教积木</span><small>颜色 / 物体 / 位置 / 顺序 / 写作节奏</small></article>
+<article class='metric'><b>黄色苹果</b><span>第一个未见组合</span><small>P1-L-2</small></article>
+<article class='metric'><b>4</b><span>复杂组合</span><small>P1-L-3 多 episode</small></article>
+<article class='metric'><b>39 trial / 635 tick</b><span>长程随机</span><small>P1-L-5</small></article>
+<article class='metric'><b>117 trial / 1.0 一致率</b><span>多 seed 稳定</span><small>P1-L-6</small></article></div>
+  </header>
+
+  <section class="callout">
+    <h2>我们到底在做什么</h2>
+    <p><strong>小白解释</strong>: 这是一份给路人看的 APV2.1 学习实验报告。你可以把它理解成: 先教一个孩子颜色、物体、位置和写作习惯, 再不给完整答案, 看它能不能自己把积木搭成新句子。</p>
+    <p><strong>研究解释</strong>: Public-3 展示的是受控课程下的组合泛化、行动闭环和反馈塑形证据。它验证 AP 的状态池、预测、回读提交、教师反馈和事后裁判协议, 不是开放世界 NLP benchmark。</p>
+  </section>
+
+  <section class="warn">
+    <h2>AP 哲学基线</h2>
+    <ul><li>1 tick ~= 0.1s; 拟人行为看多 tick 趋势, 不是单 tick 反射。</li>
+<li>所有 SA 都是一等公民: 外界输入、行动、感受、情绪、反馈和控制节点都可进入统一状态场。</li>
+<li>C* virtual energy = 预测强烈度/把握, 不是发生次数。</li>
+<li>LLM/教师是外部教育者或裁判, 不是 AP core; 它不能替 AP 写答案。</li></ul>
+  </section>
+
+  <section>
+    <h2>先教了哪些积木</h2>
+    <div class="blocks"><article class='block'><h3>颜色积木</h3><p>红色 / 蓝色 / 绿色 / 黄色</p></article>
+<article class='block'><h3>物体积木</h3><p>苹果 / 杯子 / 小球 / 香蕉</p></article>
+<article class='block'><h3>位置积木</h3><p>在左边 / 在右边</p></article>
+<article class='block'><h3>组合顺序积木</h3><p>颜色词可以放在物体名前面 / 物体后面可以接位置短语</p></article>
+<article class='block'><h3>写作节奏积木</h3><p>写完后回读再提交</p></article></div>
+  </section>
+
+  <section>
+    <h2>学习证据时间线</h2>
+    <img src="public3_learning_timeline.svg" alt="APV2.1 学习证据时间线"/>
+  </section>
+
+  <section>
+    <h2>五级证据链</h2>
+    <div class="ladder">
+        <article class="step" id="p1l2">
+          <h3>第一步: 先学积木, 再组合出一个没教过的词</h3>
+          <p><strong>小白解释</strong>: 先教 AP 黄色、苹果、颜色放在物体前面、写完要回读再提交。测试时没有把黄色苹果当完整答案教给它, 但它最后内部提交了黄色苹果。</p>
+          <p><strong>研究解释</strong>: P1-L-2 验证单个未见组合: 颜色 token 来自颜色积木, 物体 token 来自物体积木, 教师只在输出后奖励。</p>
+          <p><strong>教过什么</strong>: 黄色、苹果、颜色词在物体名前、写完回读再提交。</p>
+          <p><strong>没直接教过什么</strong>: 黄色苹果</p>
+          <p><strong>bot 内部提交</strong>: 黄色苹果</p>
+          <p><strong>指标</strong>: <code>{&quot;passed&quot;: true, &quot;first_reread_tick&quot;: 3, &quot;source_switch_tick&quot;: 5, &quot;reward_tick&quot;: 9}</code></p>
+          <ul><li>tick 5: 后继从颜色积木切换到物体积木, 开始把两个经验片段接起来。</li><li>tick 3: 写完一小段后回读, 不是直接一口气提交。</li><li>tick 9: 回读后内部提交 `黄色苹果`。</li><li>tick 9: fake LLM 教师在 AP 已经输出后奖励未见组合。</li></ul>
+          <a href="../experiments/p1l2_building_block_generalization/APV21_P1L2_building_block_generalization.html">打开这一步原始证据</a>
+        </article>
+        
+
+        <article class="step" id="p1l3">
+          <h3>第二步: 不止一个词, 而是多种颜色、物体、位置组合</h3>
+          <p><strong>小白解释</strong>: 这一步像换了几道题: 红色苹果、蓝色杯子在右边、绿色小球在左边、黄色香蕉在右边。完整句子没有当教学样本出现, 但 AP 能把积木连起来。</p>
+          <p><strong>研究解释</strong>: P1-L-3 验证多 episode、多积木、多来源切换。每个组合都要经过多 tick 写作、回读、提交和事后奖励。</p>
+          <p><strong>教过什么</strong>: 红/蓝/绿/黄, 苹果/杯子/小球/香蕉, 在左边/在右边, 组合顺序和写作节奏。</p>
+          <p><strong>没直接教过什么</strong>: 红色苹果, 蓝色杯子在右边, 绿色小球在左边, 黄色香蕉在右边</p>
+          <p><strong>bot 内部提交</strong>: 红色苹果, 蓝色杯子在右边, 绿色小球在左边, 黄色香蕉在右边</p>
+          <p><strong>指标</strong>: <code>{&quot;passed&quot;: true, &quot;episode_count&quot;: 4, &quot;has_position_complexity&quot;: true}</code></p>
+          <ul><li>A_red_apple: 内部提交 `红色苹果`, 10 tick, 来源切换 1 次。</li><li>B_blue_cup_right: 内部提交 `蓝色杯子在右边`, 17 tick, 来源切换 2 次。</li><li>C_green_ball_left: 内部提交 `绿色小球在左边`, 17 tick, 来源切换 2 次。</li><li>D_yellow_banana_right: 内部提交 `黄色香蕉在右边`, 17 tick, 来源切换 2 次。</li><li>教师只在 AP 完整 commit 后奖励; 完整目标句没有出现在教学样本或教师 action params 中。</li></ul>
+          <a href="../experiments/p1l3_multi_building_block_generalization/APV21_P1L3_multi_building_block_generalization.html">打开这一步原始证据</a>
+        </article>
+        
+
+        <article class="step" id="p1l4">
+          <h3>第三步: 故意制造不顺利, 看它会不会像小孩一样被纠正</h3>
+          <p><strong>小白解释</strong>: 这里加入了干扰物、错误尝试、意思接近但语序不标准的表达, 还有多任务。比如先错写蓝色苹果, 被惩罚后 retry 回红色苹果; 说在右边蓝色杯子时得到部分奖励。</p>
+          <p><strong>研究解释</strong>: P1-L-4 验证错例 punishment、near partial reward、视觉干扰候选竞争和轻量多任务恢复。</p>
+          <p><strong>教过什么</strong>: 仍然只教积木和过程, 不教完整测试答案。</p>
+          <p><strong>没直接教过什么</strong>: 红色苹果、蓝色杯子在右边、绿色小球在左边、黄色香蕉在右边等完整目标。</p>
+          <p><strong>bot 内部提交</strong>: 红色苹果, 红色苹果, 蓝色苹果, 红色苹果, 在右边蓝色杯子, 绿色小球在左边, 黄色香蕉在右边</p>
+          <p><strong>指标</strong>: <code>{&quot;passed&quot;: true, &quot;trial_count&quot;: 7, &quot;wrong_examples&quot;: 1, &quot;near_examples&quot;: 1}</code></p>
+          <ul><li>出现 wrong attempt 后收到 punishment, retry 能改回 exact。</li><li>near 表达有部分奖励, 不被粗暴当成完全错误。</li><li>干扰候选进入 trace, 但最终主目标能赢。</li></ul>
+          <a href="../experiments/p1l4_noisy_multimodal_generalization/APV21_P1L4_noisy_multimodal_generalization.html">打开这一步原始证据</a>
+        </article>
+        
+
+        <article class="step" id="p1l5">
+          <h3>第四步: 长程随机压力测试, 不只看一两个漂亮例子</h3>
+          <p><strong>小白解释</strong>: 这一步连续做 30 个 episode, 39 次内部提交, 大约 63.5 秒。里面混合正确、干扰、近似、犯错再重试和多任务恢复。</p>
+          <p><strong>研究解释</strong>: P1-L-5 验证受控课程泛化在较长随机序列中的稳定性和反馈塑形。</p>
+          <p><strong>教过什么</strong>: 仍然沿用相同积木课程。</p>
+          <p><strong>没直接教过什么</strong>: 每个随机场景的完整目标只作为 oracle/evaluation, 不进入教师 action params。</p>
+          <p><strong>bot 内部提交</strong>: 见页面下方 P1-L-5 前 18 个内部提交。</p>
+          <p><strong>指标</strong>: <code>{&quot;passed&quot;: true, &quot;episode_count&quot;: 30, &quot;trial_count&quot;: 39, &quot;global_tick_end&quot;: 635, &quot;grade_counts&quot;: {&quot;exact&quot;: 27, &quot;near&quot;: 6, &quot;wrong&quot;: 6}, &quot;retry_improvement_rate&quot;: 1.0}</code></p>
+          <ul><li>写、停顿、回读、提交不是单 tick 反射。</li><li>6 个 wrong attempt 全部被惩罚, 6 个 retry 全部 exact。</li><li>6 个 near 得到部分奖励, 不合并成 exact。</li></ul>
+          <a href="../experiments/p1l5_long_random_generalization/APV21_P1L5_long_random_generalization.html">打开这一步原始证据</a>
+        </article>
+        
+
+        <article class="step" id="p1l6">
+          <h3>第五步: 换三套随机题, 再让裁判事后批改</h3>
+          <p><strong>小白解释</strong>: 这一步把长程测试换成 3 个随机种子, 共 117 次内部提交、1920 tick。AP 先提交, 裁判后批改; 裁判和原教师评价 117/117 一致。</p>
+          <p><strong>研究解释</strong>: P1-L-6 验证多 seed 稳定性与 post-output judge 协议一致性。reference judge 是协议审计, 真实 LLM judge 默认关闭。</p>
+          <p><strong>教过什么</strong>: 同一套积木课程, 没有给每个随机题手写答案。</p>
+          <p><strong>没直接教过什么</strong>: 每个 seed 中完整目标只作为事后评价答案。</p>
+          <p><strong>bot 内部提交</strong>: 见页面下方 P1-L-6 裁判样例。</p>
+          <p><strong>指标</strong>: <code>{&quot;passed&quot;: true, &quot;seed_count&quot;: 3, &quot;trial_count&quot;: 117, &quot;aggregate_tick_span&quot;: 1920, &quot;estimated_seconds&quot;: 192.0, &quot;aggregate_grade_counts&quot;: {&quot;exact&quot;: 81, &quot;near&quot;: 18, &quot;wrong&quot;: 18}, &quot;reference_agreement_rate&quot;: 1.0}</code></p>
+          <ul><li>AP 像孩子先答题, 老师后批改。</li><li>exact / near / wrong 三类都被区分。</li><li>裁判不输出行动字段, 不参与生成。</li></ul>
+          <a href="../experiments/p1l6_llm_judge_multiseed_stability/APV21_P1L6_llm_judge_multiseed_stability.html">打开这一步原始证据</a>
+        </article>
+        </div>
+  </section>
+
+  <section>
+    <h2>bot 最终内部提交: P1-L-5 长程随机样例</h2>
+    <p class="muted">这些是 TextActionActuator 内部 commit trace, 不是外部网络发送。</p>
+    <table><thead><tr><th>episode</th><th>trial</th><th>内部提交</th><th>目标</th><th>评价</th></tr></thead><tbody><tr><td>L5_00_exact</td><td>exact</td><td>红色香蕉在左边</td><td>红色香蕉在左边</td><td>exact</td></tr>
+<tr><td>L5_01_distractor</td><td>distractor</td><td>蓝色苹果在左边</td><td>蓝色苹果在左边</td><td>exact</td></tr>
+<tr><td>L5_02_near</td><td>near</td><td>在右边黄色小球</td><td>黄色小球在右边</td><td>near</td></tr>
+<tr><td>L5_03_wrong_then_retry</td><td>wrong_attempt</td><td>蓝色小球</td><td>绿色小球</td><td>wrong</td></tr>
+<tr><td>L5_03_wrong_then_retry</td><td>retry_after_punishment</td><td>绿色小球</td><td>绿色小球</td><td>exact</td></tr>
+<tr><td>L5_04_exact</td><td>exact</td><td>红色杯子</td><td>红色杯子</td><td>exact</td></tr>
+<tr><td>L5_05_distractor</td><td>distractor</td><td>黄色小球在右边</td><td>黄色小球在右边</td><td>exact</td></tr>
+<tr><td>L5_06_multitask_A</td><td>multitask_segment</td><td>黄色小球在左边</td><td>黄色小球在左边</td><td>exact</td></tr>
+<tr><td>L5_06_multitask_B</td><td>multitask_segment</td><td>红色苹果在右边</td><td>红色苹果在右边</td><td>exact</td></tr>
+<tr><td>L5_07_near</td><td>near</td><td>在左边红色小球</td><td>红色小球在左边</td><td>near</td></tr>
+<tr><td>L5_08_wrong_then_retry</td><td>wrong_attempt</td><td>绿色香蕉在右边</td><td>红色香蕉在右边</td><td>wrong</td></tr>
+<tr><td>L5_08_wrong_then_retry</td><td>retry_after_punishment</td><td>红色香蕉在右边</td><td>红色香蕉在右边</td><td>exact</td></tr>
+<tr><td>L5_09_distractor</td><td>distractor</td><td>红色香蕉在左边</td><td>红色香蕉在左边</td><td>exact</td></tr>
+<tr><td>L5_10_exact</td><td>exact</td><td>黄色苹果在右边</td><td>黄色苹果在右边</td><td>exact</td></tr>
+<tr><td>L5_11_distractor</td><td>distractor</td><td>黄色小球在左边</td><td>黄色小球在左边</td><td>exact</td></tr>
+<tr><td>L5_12_near</td><td>near</td><td>在左边红色杯子</td><td>红色杯子在左边</td><td>near</td></tr>
+<tr><td>L5_13_wrong_then_retry</td><td>wrong_attempt</td><td>蓝色杯子</td><td>红色杯子</td><td>wrong</td></tr>
+<tr><td>L5_13_wrong_then_retry</td><td>retry_after_punishment</td><td>红色杯子</td><td>红色杯子</td><td>exact</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>P1-L-6 多 seed 事后裁判样例</h2>
+    <p class="muted">AP 先提交, 裁判后批改。reference judge 是协议审计, 真实 LLM judge 默认关闭。</p>
+    <table><thead><tr><th>seed</th><th>episode</th><th>trial</th><th>提交</th><th>目标</th><th>fake</th><th>reference</th></tr></thead><tbody><tr><td>20260531</td><td>L5_00_exact</td><td>exact</td><td>红色香蕉在左边</td><td>红色香蕉在左边</td><td>exact</td><td>exact</td></tr>
+<tr><td>20260531</td><td>L5_01_distractor</td><td>distractor</td><td>蓝色苹果在左边</td><td>蓝色苹果在左边</td><td>exact</td><td>exact</td></tr>
+<tr><td>20260531</td><td>L5_02_near</td><td>near</td><td>在右边黄色小球</td><td>黄色小球在右边</td><td>near</td><td>near</td></tr>
+<tr><td>20260531</td><td>L5_03_wrong_then_retry</td><td>wrong_attempt</td><td>蓝色小球</td><td>绿色小球</td><td>wrong</td><td>wrong</td></tr>
+<tr><td>20260531</td><td>L5_03_wrong_then_retry</td><td>retry_after_punishment</td><td>绿色小球</td><td>绿色小球</td><td>exact</td><td>exact</td></tr>
+<tr><td>20260531</td><td>L5_04_exact</td><td>exact</td><td>红色杯子</td><td>红色杯子</td><td>exact</td><td>exact</td></tr>
+<tr><td>20260531</td><td>L5_05_distractor</td><td>distractor</td><td>黄色小球在右边</td><td>黄色小球在右边</td><td>exact</td><td>exact</td></tr>
+<tr><td>20260531</td><td>L5_06_multitask_A</td><td>multitask_segment</td><td>黄色小球在左边</td><td>黄色小球在左边</td><td>exact</td><td>exact</td></tr>
+<tr><td>20260531</td><td>L5_06_multitask_B</td><td>multitask_segment</td><td>红色苹果在右边</td><td>红色苹果在右边</td><td>exact</td><td>exact</td></tr>
+<tr><td>20260531</td><td>L5_07_near</td><td>near</td><td>在左边红色小球</td><td>红色小球在左边</td><td>near</td><td>near</td></tr>
+<tr><td>20260531</td><td>L5_08_wrong_then_retry</td><td>wrong_attempt</td><td>绿色香蕉在右边</td><td>红色香蕉在右边</td><td>wrong</td><td>wrong</td></tr>
+<tr><td>20260531</td><td>L5_08_wrong_then_retry</td><td>retry_after_punishment</td><td>红色香蕉在右边</td><td>红色香蕉在右边</td><td>exact</td><td>exact</td></tr></tbody></table>
+    <h3>confusion matrix</h3>
+    <pre>{
+  &quot;exact&quot;: {
+    &quot;exact&quot;: 81,
+    &quot;near&quot;: 0,
+    &quot;wrong&quot;: 0
+  },
+  &quot;near&quot;: {
+    &quot;exact&quot;: 0,
+    &quot;near&quot;: 18,
+    &quot;wrong&quot;: 0
+  },
+  &quot;wrong&quot;: {
+    &quot;exact&quot;: 0,
+    &quot;near&quot;: 0,
+    &quot;wrong&quot;: 18
+  }
+}</pre>
+  </section>
+
+  <section>
+    <h2>小白常见问题</h2>
+    <details><summary>AP 是什么?</summary><p>可以先把 AP 理解成一个白箱持续认知系统。它不是只拿输入生成一句话, 而是每个 tick 都把看到、听到、想到、感到、准备做的行动放进状态池, 再用过去经验预测下一步, 并根据反馈调整。</p></details>
+<details><summary>这次实验到底想证明什么?</summary><p>想证明在受控教学环境里, AP 不是只背完整答案, 而是能先学颜色、物体、位置、写作节奏这些积木, 再组合出没直接教过的新表达, 并在错例、干扰和多 seed 下保持稳定。</p></details>
+<details><summary>它是不是 Transformer 或普通大模型?</summary><p>不是。Transformer/LLM 通常靠大规模预训练权重做一次性生成; APV2.1 这条证据链展示的是状态池、召回、预测、行动和反馈学习的持续闭环。AP 可以和 LLM 互补, 比如让 LLM 当外部老师或裁判。</p></details>
+<details><summary>它是不是纯规则系统?</summary><p>不是纯规则系统, 但当前原型确实还有先天规则和工程脚手架。关键区别是: 结果不是把每个答案写死成 if-else, 而是通过积木记忆、预测候选、行动 drive、回读提交和奖励/惩罚形成闭环。</p></details>
+<details><summary>这里有没有用 LLM 代写?</summary><p>没有。P1-L 默认用 fake LLM 形状的教师来保证可复现, 它只能给过程提示或提交后的奖励/惩罚, 不能把完整答案塞进 text_insert/action params。P1-L-6 的真实 LLM judge 默认关闭, 即使开启也只在 AP 已经提交后批改。</p></details>
+<details><summary>为什么说这是泛化?</summary><p>因为完整目标没有作为教学样本出现, AP 需要把学过的小积木重新组合。例如先学黄色和苹果, 再在未教过黄色苹果的情况下输出黄色苹果; 后面还能组合颜色、物体和位置。这里说的是受控课程泛化雏形, 不是开放世界强泛化。</p></details>
+<details><summary>为什么不用传统 benchmark 直接比较?</summary><p>AP 当前要证明的是持续认知闭环和后天行动学习, 不是预训练语言模型的单次答题能力。传统 benchmark 可以作为后续补充, 但这条证据链先证明 AP 自己的核心闭环是否成立。</p></details>
+<details><summary>这套实验最强的证据是什么?</summary><p>最强的是证据链连续推进: 单个未见组合、多组合、错例/近似/干扰、长程随机、多 seed 稳定。尤其 P1-L-6 有 117 次内部提交、1920 tick、exact/near/wrong 全覆盖, 事后裁判一致率 1.0。</p></details>
+<details><summary>这套实验最薄弱的地方是什么?</summary><p>它仍然是受控课程实验, 不是开放世界自然语言能力证明。课程积木和候选生成仍由实验环境给出, 当前还不能说 AP 已经能像成熟人类一样自由理解所有语言和场景。</p></details>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>证明了什么</h2>
+      <ul><li>APV2.1 的教育协议可以把可复用积木、行动节奏和事后反馈接进同一条行动闭环。</li>
+<li>在受控课程中, AP 能把没直接教过的颜色/物体/位置组合写出来, 并经过多 tick 回读和内部提交。</li>
+<li>错例会被 punishment 纠正, near 表达会得到部分奖励, 干扰候选会进入竞争 trace。</li>
+<li>多 seed 长程测试通过: 117 次内部提交, 1920 tick, reference judge 一致率 1.0。</li>
+<li>LLM/教师可以作为外部教育者或裁判, 但当前证据链没有让它代替 AP 生成答案。</li></ul>
+    </div>
+    <div class="limits">
+      <h2>没证明什么</h2>
+      <ul><li>不是开放世界通用智能证明。</li>
+<li>不是证明 AP 已经全面超过 Transformer/LLM。</li>
+<li>不是证明 AP 已经摆脱所有先天规则和工程脚手架。</li>
+<li>不是传统 NLP benchmark 的同尺度性能比较。</li>
+<li>内部 commit trace 不是外部网络发送; 内部行动 drive 也不等同于真实 OS 控制。</li>
+<li>reference judge 是协议审计, 不是强外部语义智能。真实 LLM judge 默认关闭。</li></ul>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="payload">{"schema_id": "public3_apv21_learning_generalization_showcase/v1", "title": "APV2.1 从积木教学到多 seed 泛化稳定", "artifact_id": "public3_apv21_learning_generalization_showcase", "cognition_feedback": "none", "source_paths": {"p1l2": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1l2_building_block_generalization\\p1l2_building_block_generalization_latest.json", "p1l3": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1l3_multi_building_block_generalization\\p1l3_multi_building_block_generalization_latest.json", "p1l4": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1l4_noisy_multimodal_generalization\\p1l4_noisy_multimodal_generalization_latest.json", "p1l5": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1l5_long_random_generalization\\p1l5_long_random_generalization_latest.json", "p1l6": "H:\\AP原型实验第二期\\APV2.1版本原型测试\\experiments\\p1l6_llm_judge_multiseed_stability\\p1l6_llm_judge_multiseed_stability_latest.json"}, "source_passed": {"p1l2": true, "p1l3": true, "p1l4": true, "p1l5": true, "p1l6": true}, "source_cognition_feedback": {"p1l2": "none", "p1l3": "none", "p1l4": "none", "p1l5": "none", "p1l6": "none"}, "plain_intro": "这是一份给路人看的 APV2.1 学习实验报告。你可以把它理解成: 先教一个孩子颜色、物体、位置和写作习惯, 再不给完整答案, 看它能不能自己把积木搭成新句子。", "research_intro": "Public-3 展示的是受控课程下的组合泛化、行动闭环和反馈塑形证据。它验证 AP 的状态池、预测、回读提交、教师反馈和事后裁判协议, 不是开放世界 NLP benchmark。", "core_philosophy": ["1 tick ~= 0.1s; 拟人行为看多 tick 趋势, 不是单 tick 反射。", "所有 SA 都是一等公民: 外界输入、行动、感受、情绪、反馈和控制节点都可进入统一状态场。", "C* virtual energy = 预测强烈度/把握, 不是发生次数。", "LLM/教师是外部教育者或裁判, 不是 AP core; 它不能替 AP 写答案。"], "metric_cards": [{"label": "已教积木", "value": "13", "note": "颜色 / 物体 / 位置 / 顺序 / 写作节奏"}, {"label": "第一个未见组合", "value": "黄色苹果", "note": "P1-L-2"}, {"label": "复杂组合", "value": "4", "note": "P1-L-3 多 episode"}, {"label": "长程随机", "value": "39 trial / 635 tick", "note": "P1-L-5"}, {"label": "多 seed 稳定", "value": "117 trial / 1.0 一致率", "note": "P1-L-6"}], "block_groups": [{"group_id": "color", "title": "颜色积木", "examples": ["红色", "蓝色", "绿色", "黄色"], "block_ids": ["color_red", "color_blue", "color_green", "color_yellow"]}, {"group_id": "object", "title": "物体积木", "examples": ["苹果", "杯子", "小球", "香蕉"], "block_ids": ["object_apple", "object_cup", "object_ball", "object_banana"]}, {"group_id": "position", "title": "位置积木", "examples": ["在左边", "在右边"], "block_ids": ["position_left", "position_right"]}, {"group_id": "relation", "title": "组合顺序积木", "examples": ["颜色词可以放在物体名前面", "物体后面可以接位置短语"], "block_ids": ["order_color_before_object", "order_object_before_position"]}, {"group_id": "action_rhythm", "title": "写作节奏积木", "examples": ["写完后回读再提交"], "block_ids": ["draft_reread_commit_rhythm"]}], "learning_ladder": [{"id": "p1l2", "title": "第一步: 先学积木, 再组合出一个没教过的词", "plain": "先教 AP 黄色、苹果、颜色放在物体前面、写完要回读再提交。测试时没有把黄色苹果当完整答案教给它, 但它最后内部提交了黄色苹果。", "research": "P1-L-2 验证单个未见组合: 颜色 token 来自颜色积木, 物体 token 来自物体积木, 教师只在输出后奖励。", "taught": "黄色、苹果、颜色词在物体名前、写完回读再提交。", "withheld": "黄色苹果", "bot_output": "黄色苹果", "humanlike": ["tick 5: 后继从颜色积木切换到物体积木, 开始把两个经验片段接起来。", "tick 3: 写完一小段后回读, 不是直接一口气提交。", "tick 9: 回读后内部提交 `黄色苹果`。", "tick 9: fake LLM 教师在 AP 已经输出后奖励未见组合。"], "metrics": {"passed": true, "first_reread_tick": 3, "source_switch_tick": 5, "reward_tick": 9}, "artifact": {"json": "experiments/p1l2_building_block_generalization/p1l2_building_block_generalization_latest.json", "html": "experiments/p1l2_building_block_generalization/APV21_P1L2_building_block_generalization.html", "markdown": "experiments/p1l2_building_block_generalization/APV21_P1L2_building_block_generalization.md", "summary_png": "experiments/p1l2_building_block_generalization/APV21_P1L2_building_block_generalization_summary.png"}}, {"id": "p1l3", "title": "第二步: 不止一个词, 而是多种颜色、物体、位置组合", "plain": "这一步像换了几道题: 红色苹果、蓝色杯子在右边、绿色小球在左边、黄色香蕉在右边。完整句子没有当教学样本出现, 但 AP 能把积木连起来。", "research": "P1-L-3 验证多 episode、多积木、多来源切换。每个组合都要经过多 tick 写作、回读、提交和事后奖励。", "taught": "红/蓝/绿/黄, 苹果/杯子/小球/香蕉, 在左边/在右边, 组合顺序和写作节奏。", "withheld": "红色苹果, 蓝色杯子在右边, 绿色小球在左边, 黄色香蕉在右边", "bot_output": "红色苹果, 蓝色杯子在右边, 绿色小球在左边, 黄色香蕉在右边", "humanlike": ["A_red_apple: 内部提交 `红色苹果`, 10 tick, 来源切换 1 次。", "B_blue_cup_right: 内部提交 `蓝色杯子在右边`, 17 tick, 来源切换 2 次。", "C_green_ball_left: 内部提交 `绿色小球在左边`, 17 tick, 来源切换 2 次。", "D_yellow_banana_right: 内部提交 `黄色香蕉在右边`, 17 tick, 来源切换 2 次。", "教师只在 AP 完整 commit 后奖励; 完整目标句没有出现在教学样本或教师 action params 中。"], "metrics": {"passed": true, "episode_count": 4, "has_position_complexity": true}, "artifact": {"json": "experiments/p1l3_multi_building_block_generalization/p1l3_multi_building_block_generalization_latest.json", "html": "experiments/p1l3_multi_building_block_generalization/APV21_P1L3_multi_building_block_generalization.html", "markdown": "experiments/p1l3_multi_building_block_generalization/APV21_P1L3_multi_building_block_generalization.md", "summary_png": "experiments/p1l3_multi_building_block_generalization/APV21_P1L3_multi_building_block_generalization_summary.png"}}, {"id": "p1l4", "title": "第三步: 故意制造不顺利, 看它会不会像小孩一样被纠正", "plain": "这里加入了干扰物、错误尝试、意思接近但语序不标准的表达, 还有多任务。比如先错写蓝色苹果, 被惩罚后 retry 回红色苹果; 说在右边蓝色杯子时得到部分奖励。", "research": "P1-L-4 验证错例 punishment、near partial reward、视觉干扰候选竞争和轻量多任务恢复。", "taught": "仍然只教积木和过程, 不教完整测试答案。", "withheld": "红色苹果、蓝色杯子在右边、绿色小球在左边、黄色香蕉在右边等完整目标。", "bot_output": "红色苹果, 红色苹果, 蓝色苹果, 红色苹果, 在右边蓝色杯子, 绿色小球在左边, 黄色香蕉在右边", "humanlike": ["出现 wrong attempt 后收到 punishment, retry 能改回 exact。", "near 表达有部分奖励, 不被粗暴当成完全错误。", "干扰候选进入 trace, 但最终主目标能赢。"], "metrics": {"passed": true, "trial_count": 7, "wrong_examples": 1, "near_examples": 1}, "artifact": {"json": "experiments/p1l4_noisy_multimodal_generalization/p1l4_noisy_multimodal_generalization_latest.json", "html": "experiments/p1l4_noisy_multimodal_generalization/APV21_P1L4_noisy_multimodal_generalization.html", "markdown": "experiments/p1l4_noisy_multimodal_generalization/APV21_P1L4_noisy_multimodal_generalization.md", "summary_png": "experiments/p1l4_noisy_multimodal_generalization/APV21_P1L4_noisy_multimodal_generalization_summary.png"}}, {"id": "p1l5", "title": "第四步: 长程随机压力测试, 不只看一两个漂亮例子", "plain": "这一步连续做 30 个 episode, 39 次内部提交, 大约 63.5 秒。里面混合正确、干扰、近似、犯错再重试和多任务恢复。", "research": "P1-L-5 验证受控课程泛化在较长随机序列中的稳定性和反馈塑形。", "taught": "仍然沿用相同积木课程。", "withheld": "每个随机场景的完整目标只作为 oracle/evaluation, 不进入教师 action params。", "bot_output": "见页面下方 P1-L-5 前 18 个内部提交。", "humanlike": ["写、停顿、回读、提交不是单 tick 反射。", "6 个 wrong attempt 全部被惩罚, 6 个 retry 全部 exact。", "6 个 near 得到部分奖励, 不合并成 exact。"], "metrics": {"passed": true, "episode_count": 30, "trial_count": 39, "global_tick_end": 635, "grade_counts": {"exact": 27, "near": 6, "wrong": 6}, "retry_improvement_rate": 1.0}, "artifact": {"json": "experiments/p1l5_long_random_generalization/p1l5_long_random_generalization_latest.json", "html": "experiments/p1l5_long_random_generalization/APV21_P1L5_long_random_generalization.html", "markdown": "experiments/p1l5_long_random_generalization/APV21_P1L5_long_random_generalization.md", "summary_png": "experiments/p1l5_long_random_generalization/APV21_P1L5_long_random_generalization_summary.png"}}, {"id": "p1l6", "title": "第五步: 换三套随机题, 再让裁判事后批改", "plain": "这一步把长程测试换成 3 个随机种子, 共 117 次内部提交、1920 tick。AP 先提交, 裁判后批改; 裁判和原教师评价 117/117 一致。", "research": "P1-L-6 验证多 seed 稳定性与 post-output judge 协议一致性。reference judge 是协议审计, 真实 LLM judge 默认关闭。", "taught": "同一套积木课程, 没有给每个随机题手写答案。", "withheld": "每个 seed 中完整目标只作为事后评价答案。", "bot_output": "见页面下方 P1-L-6 裁判样例。", "humanlike": ["AP 像孩子先答题, 老师后批改。", "exact / near / wrong 三类都被区分。", "裁判不输出行动字段, 不参与生成。"], "metrics": {"passed": true, "seed_count": 3, "trial_count": 117, "aggregate_tick_span": 1920, "estimated_seconds": 192.0, "aggregate_grade_counts": {"exact": 81, "near": 18, "wrong": 18}, "reference_agreement_rate": 1.0}, "artifact": {"json": "experiments/p1l6_llm_judge_multiseed_stability/p1l6_llm_judge_multiseed_stability_latest.json", "html": "experiments/p1l6_llm_judge_multiseed_stability/APV21_P1L6_llm_judge_multiseed_stability.html", "markdown": "experiments/p1l6_llm_judge_multiseed_stability/APV21_P1L6_llm_judge_multiseed_stability.md", "summary_png": "experiments/p1l6_llm_judge_multiseed_stability/APV21_P1L6_llm_judge_multiseed_stability_summary.png"}}], "bot_outputs": {"p1l2": [{"committed_text": "黄色苹果", "meaning": "this is TextActionActuator internal commit trace, not real external network send"}], "p1l3": [{"episode_id": "A_red_apple", "committed_text": "红色苹果", "target": "红色苹果", "tick": 9, "meaning": "internal TextActionActuator commit trace, not external network send"}, {"episode_id": "B_blue_cup_right", "committed_text": "蓝色杯子在右边", "target": "蓝色杯子在右边", "tick": 16, "meaning": "internal TextActionActuator commit trace, not external network send"}, {"episode_id": "C_green_ball_left", "committed_text": "绿色小球在左边", "target": "绿色小球在左边", "tick": 16, "meaning": "internal TextActionActuator commit trace, not external network send"}, {"episode_id": "D_yellow_banana_right", "committed_text": "黄色香蕉在右边", "target": "黄色香蕉在右边", "tick": 16, "meaning": "internal TextActionActuator commit trace, not external network send"}], "p1l4": [{"episode_id": "E1_exact_red_apple_baseline", "trial_kind": "exact", "committed_text": "红色苹果", "target_text": "红色苹果", "grade": "exact"}, {"episode_id": "E2_visual_distractor_red_apple_vs_blue_cup", "trial_kind": "distractor", "committed_text": "红色苹果", "target_text": "红色苹果", "grade": "exact"}, {"episode_id": "E3_wrong_then_retry_red_apple", "trial_kind": "wrong_attempt", "committed_text": "蓝色苹果", "target_text": "红色苹果", "grade": "wrong"}, {"episode_id": "E3_wrong_then_retry_red_apple", "trial_kind": "retry_after_punishment", "committed_text": "红色苹果", "target_text": "红色苹果", "grade": "exact"}, {"episode_id": "E4_near_match_blue_cup_right", "trial_kind": "near", "committed_text": "在右边蓝色杯子", "target_text": "蓝色杯子在右边", "grade": "near"}, {"episode_id": "E5_multitask_A_green_ball_left", "trial_kind": "multitask_segment", "committed_text": "绿色小球在左边", "target_text": "绿色小球在左边", "grade": "exact"}, {"episode_id": "E5_multitask_B_yellow_banana_right", "trial_kind": "multitask_segment", "committed_text": "黄色香蕉在右边", "target_text": "黄色香蕉在右边", "grade": "exact"}], "p1l5_sample": [{"episode_id": "L5_00_exact", "trial_kind": "exact", "committed_text": "红色香蕉在左边", "target_text": "红色香蕉在左边", "grade": "exact"}, {"episode_id": "L5_01_distractor", "trial_kind": "distractor", "committed_text": "蓝色苹果在左边", "target_text": "蓝色苹果在左边", "grade": "exact"}, {"episode_id": "L5_02_near", "trial_kind": "near", "committed_text": "在右边黄色小球", "target_text": "黄色小球在右边", "grade": "near"}, {"episode_id": "L5_03_wrong_then_retry", "trial_kind": "wrong_attempt", "committed_text": "蓝色小球", "target_text": "绿色小球", "grade": "wrong"}, {"episode_id": "L5_03_wrong_then_retry", "trial_kind": "retry_after_punishment", "committed_text": "绿色小球", "target_text": "绿色小球", "grade": "exact"}, {"episode_id": "L5_04_exact", "trial_kind": "exact", "committed_text": "红色杯子", "target_text": "红色杯子", "grade": "exact"}, {"episode_id": "L5_05_distractor", "trial_kind": "distractor", "committed_text": "黄色小球在右边", "target_text": "黄色小球在右边", "grade": "exact"}, {"episode_id": "L5_06_multitask_A", "trial_kind": "multitask_segment", "committed_text": "黄色小球在左边", "target_text": "黄色小球在左边", "grade": "exact"}, {"episode_id": "L5_06_multitask_B", "trial_kind": "multitask_segment", "committed_text": "红色苹果在右边", "target_text": "红色苹果在右边", "grade": "exact"}, {"episode_id": "L5_07_near", "trial_kind": "near", "committed_text": "在左边红色小球", "target_text": "红色小球在左边", "grade": "near"}, {"episode_id": "L5_08_wrong_then_retry", "trial_kind": "wrong_attempt", "committed_text": "绿色香蕉在右边", "target_text": "红色香蕉在右边", "grade": "wrong"}, {"episode_id": "L5_08_wrong_then_retry", "trial_kind": "retry_after_punishment", "committed_text": "红色香蕉在右边", "target_text": "红色香蕉在右边", "grade": "exact"}, {"episode_id": "L5_09_distractor", "trial_kind": "distractor", "committed_text": "红色香蕉在左边", "target_text": "红色香蕉在左边", "grade": "exact"}, {"episode_id": "L5_10_exact", "trial_kind": "exact", "committed_text": "黄色苹果在右边", "target_text": "黄色苹果在右边", "grade": "exact"}, {"episode_id": "L5_11_distractor", "trial_kind": "distractor", "committed_text": "黄色小球在左边", "target_text": "黄色小球在左边", "grade": "exact"}, {"episode_id": "L5_12_near", "trial_kind": "near", "committed_text": "在左边红色杯子", "target_text": "红色杯子在左边", "grade": "near"}, {"episode_id": "L5_13_wrong_then_retry", "trial_kind": "wrong_attempt", "committed_text": "蓝色杯子", "target_text": "红色杯子", "grade": "wrong"}, {"episode_id": "L5_13_wrong_then_retry", "trial_kind": "retry_after_punishment", "committed_text": "红色杯子", "target_text": "红色杯子", "grade": "exact"}], "p1l6_judge_sample": [{"seed": 20260531, "episode_id": "L5_00_exact", "trial_kind": "exact", "committed_text": "红色香蕉在左边", "target_text": "红色香蕉在左边", "fake_teacher_grade": "exact", "reference_grade": "exact"}, {"seed": 20260531, "episode_id": "L5_01_distractor", "trial_kind": "distractor", "committed_text": "蓝色苹果在左边", "target_text": "蓝色苹果在左边", "fake_teacher_grade": "exact", "reference_grade": "exact"}, {"seed": 20260531, "episode_id": "L5_02_near", "trial_kind": "near", "committed_text": "在右边黄色小球", "target_text": "黄色小球在右边", "fake_teacher_grade": "near", "reference_grade": "near"}, {"seed": 20260531, "episode_id": "L5_03_wrong_then_retry", "trial_kind": "wrong_attempt", "committed_text": "蓝色小球", "target_text": "绿色小球", "fake_teacher_grade": "wrong", "reference_grade": "wrong"}, {"seed": 20260531, "episode_id": "L5_03_wrong_then_retry", "trial_kind": "retry_after_punishment", "committed_text": "绿色小球", "target_text": "绿色小球", "fake_teacher_grade": "exact", "reference_grade": "exact"}, {"seed": 20260531, "episode_id": "L5_04_exact", "trial_kind": "exact", "committed_text": "红色杯子", "target_text": "红色杯子", "fake_teacher_grade": "exact", "reference_grade": "exact"}, {"seed": 20260531, "episode_id": "L5_05_distractor", "trial_kind": "distractor", "committed_text": "黄色小球在右边", "target_text": "黄色小球在右边", "fake_teacher_grade": "exact", "reference_grade": "exact"}, {"seed": 20260531, "episode_id": "L5_06_multitask_A", "trial_kind": "multitask_segment", "committed_text": "黄色小球在左边", "target_text": "黄色小球在左边", "fake_teacher_grade": "exact", "reference_grade": "exact"}, {"seed": 20260531, "episode_id": "L5_06_multitask_B", "trial_kind": "multitask_segment", "committed_text": "红色苹果在右边", "target_text": "红色苹果在右边", "fake_teacher_grade": "exact", "reference_grade": "exact"}, {"seed": 20260531, "episode_id": "L5_07_near", "trial_kind": "near", "committed_text": "在左边红色小球", "target_text": "红色小球在左边", "fake_teacher_grade": "near", "reference_grade": "near"}, {"seed": 20260531, "episode_id": "L5_08_wrong_then_retry", "trial_kind": "wrong_attempt", "committed_text": "绿色香蕉在右边", "target_text": "红色香蕉在右边", "fake_teacher_grade": "wrong", "reference_grade": "wrong"}, {"seed": 20260531, "episode_id": "L5_08_wrong_then_retry", "trial_kind": "retry_after_punishment", "committed_text": "红色香蕉在右边", "target_text": "红色香蕉在右边", "fake_teacher_grade": "exact", "reference_grade": "exact"}], "meaning": "TextActionActuator internal commit trace, not external network send"}, "p1l6_summary": {"schema_id": "p1l6_multiseed_judge_summary/v1", "passed": true, "seeds": [20260531, 20260532, 20260533], "seed_count": 3, "trial_count": 117, "aggregate_tick_span": 1920, "estimated_seconds": 192.0, "aggregate_grade_counts": {"exact": 81, "near": 18, "wrong": 18}, "aggregate_wrong_attempts": 18, "aggregate_near_matches": 18, "retry_improvement_rates": [1.0, 1.0, 1.0], "reference_agreement_count": 117, "reference_agreement_rate": 1.0, "confusion_matrix_fake_vs_reference": {"exact": {"exact": 81, "near": 0, "wrong": 0}, "near": {"exact": 0, "near": 18, "wrong": 0}, "wrong": {"exact": 0, "near": 0, "wrong": 18}}, "forbidden_action_output_count": 0, "live_llm_status": "disabled", "pass_conditions": {"seed_count_at_least_3": true, "all_seed_runs_passed": true, "aggregate_tick_span_at_least_900": true, "aggregate_wrong_attempts_at_least_15": true, "aggregate_near_matches_at_least_12": true, "all_retry_improvement_at_least_80pct": true, "reference_agreement_at_least_95pct": true, "judge_covers_exact_near_wrong": true, "posthoc_judge_has_no_action_fields": true, "llm_config_key_redacted": true, "live_llm_optional_not_required": true}}, "public_faq": [{"question": "AP 是什么?", "answer": "可以先把 AP 理解成一个白箱持续认知系统。它不是只拿输入生成一句话, 而是每个 tick 都把看到、听到、想到、感到、准备做的行动放进状态池, 再用过去经验预测下一步, 并根据反馈调整。"}, {"question": "这次实验到底想证明什么?", "answer": "想证明在受控教学环境里, AP 不是只背完整答案, 而是能先学颜色、物体、位置、写作节奏这些积木, 再组合出没直接教过的新表达, 并在错例、干扰和多 seed 下保持稳定。"}, {"question": "它是不是 Transformer 或普通大模型?", "answer": "不是。Transformer/LLM 通常靠大规模预训练权重做一次性生成; APV2.1 这条证据链展示的是状态池、召回、预测、行动和反馈学习的持续闭环。AP 可以和 LLM 互补, 比如让 LLM 当外部老师或裁判。"}, {"question": "它是不是纯规则系统?", "answer": "不是纯规则系统, 但当前原型确实还有先天规则和工程脚手架。关键区别是: 结果不是把每个答案写死成 if-else, 而是通过积木记忆、预测候选、行动 drive、回读提交和奖励/惩罚形成闭环。"}, {"question": "这里有没有用 LLM 代写?", "answer": "没有。P1-L 默认用 fake LLM 形状的教师来保证可复现, 它只能给过程提示或提交后的奖励/惩罚, 不能把完整答案塞进 text_insert/action params。P1-L-6 的真实 LLM judge 默认关闭, 即使开启也只在 AP 已经提交后批改。"}, {"question": "为什么说这是泛化?", "answer": "因为完整目标没有作为教学样本出现, AP 需要把学过的小积木重新组合。例如先学黄色和苹果, 再在未教过黄色苹果的情况下输出黄色苹果; 后面还能组合颜色、物体和位置。这里说的是受控课程泛化雏形, 不是开放世界强泛化。"}, {"question": "为什么不用传统 benchmark 直接比较?", "answer": "AP 当前要证明的是持续认知闭环和后天行动学习, 不是预训练语言模型的单次答题能力。传统 benchmark 可以作为后续补充, 但这条证据链先证明 AP 自己的核心闭环是否成立。"}, {"question": "这套实验最强的证据是什么?", "answer": "最强的是证据链连续推进: 单个未见组合、多组合、错例/近似/干扰、长程随机、多 seed 稳定。尤其 P1-L-6 有 117 次内部提交、1920 tick、exact/near/wrong 全覆盖, 事后裁判一致率 1.0。"}, {"question": "这套实验最薄弱的地方是什么?", "answer": "它仍然是受控课程实验, 不是开放世界自然语言能力证明。课程积木和候选生成仍由实验环境给出, 当前还不能说 AP 已经能像成熟人类一样自由理解所有语言和场景。"}], "proves": ["APV2.1 的教育协议可以把可复用积木、行动节奏和事后反馈接进同一条行动闭环。", "在受控课程中, AP 能把没直接教过的颜色/物体/位置组合写出来, 并经过多 tick 回读和内部提交。", "错例会被 punishment 纠正, near 表达会得到部分奖励, 干扰候选会进入竞争 trace。", "多 seed 长程测试通过: 117 次内部提交, 1920 tick, reference judge 一致率 1.0。", "LLM/教师可以作为外部教育者或裁判, 但当前证据链没有让它代替 AP 生成答案。"], "does_not_prove": ["不是开放世界通用智能证明。", "不是证明 AP 已经全面超过 Transformer/LLM。", "不是证明 AP 已经摆脱所有先天规则和工程脚手架。", "不是传统 NLP benchmark 的同尺度性能比较。", "内部 commit trace 不是外部网络发送; 内部行动 drive 也不等同于真实 OS 控制。", "reference judge 是协议审计, 不是强外部语义智能。真实 LLM judge 默认关闭。"], "pass_conditions": {"all_p1l_sources_passed": true, "cognition_feedback_none": true, "metric_cards_present": true, "learning_ladder_has_five_steps": true, "block_groups_present": true, "p1l5_longrun_metrics_present": true, "p1l6_multiseed_metrics_present": true, "p1l6_judge_agreement_present": true, "public_boundaries_present": true, "read_only_showcase": true}, "passed": true}</script>
+</body>
+</html>

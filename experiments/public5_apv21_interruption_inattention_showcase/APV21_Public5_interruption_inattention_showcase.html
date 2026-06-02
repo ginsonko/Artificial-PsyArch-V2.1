@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APV2.1 Public-5 打断回想与不注意证据展板</title>
+  <style>
+    :root { --ink:#17212b; --muted:#5d7083; --line:#d7e1ea; --bg:#f5f7fa; --panel:#ffffff; --green:#177269; --blue:#2b6cb0; --red:#a34b38; --amber:#9a6616; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.72 "Microsoft YaHei","Segoe UI",Arial,sans-serif; }
+    header { min-height:88vh; padding:56px; display:grid; align-content:center; background:linear-gradient(rgba(245,247,250,.78),rgba(245,247,250,.92)), url('../p1l13_multitask_inattention_stability/APV21_P1L13_summary.png') center/cover no-repeat; border-bottom:1px solid var(--line); }
+    h1 { margin:0 0 16px; max-width:1040px; font-size:46px; line-height:1.14; letter-spacing:0; }
+    h2 { margin:0 0 14px; font-size:27px; }
+    h3 { margin:0 0 10px; font-size:18px; }
+    p { margin:0 0 12px; color:var(--muted); }
+    .lead { max-width:940px; font-size:20px; color:#33485d; }
+    .tagline { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+    .tagline span { background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 12px; color:#405261; }
+    main { max-width:1280px; margin:0 auto; padding:26px; }
+    section { margin-bottom:18px; }
+    .panel,.card,.mini { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .card { min-height:318px; display:flex; flex-direction:column; }
+    .card a { margin-top:auto; }
+    .kicker { color:var(--blue); font-size:13px; font-weight:700; margin-bottom:8px; }
+    .evidence { color:#263b4d; }
+    .metric { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+    .metric div { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px; }
+    .label { color:var(--muted); font-size:13px; }
+    .value { font-size:24px; font-weight:800; color:var(--green); word-break:break-word; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th,td { border-top:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; }
+    th { background:#eef3f7; color:#405261; }
+    code { background:#edf3f7; padding:2px 5px; border-radius:4px; white-space:normal; word-break:break-word; }
+    a { color:var(--blue); text-decoration:none; font-weight:700; }
+    a:hover { text-decoration:underline; }
+    ul { line-height:1.9; padding-left:22px; }
+    li b.pass { float:right; color:var(--green); }
+    li b.fail { float:right; color:var(--red); }
+    .yes { border-left:4px solid var(--green); }
+    .no { border-left:4px solid var(--red); }
+    .shots { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .shots img { width:100%; border:1px solid var(--line); border-radius:8px; background:#fff; }
+    @media (max-width: 920px) { header { min-height:auto; padding:28px; } h1 { font-size:33px; } .two,.shots { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>APV2.1 Public-5: 打断、回想、不注意与提交闭合</h1>
+  <p class="lead">这一页把 P1-L-12 和 P1-L-13 的证据整理成给朋友也能看懂的版本。核心问题是: AP 能不能像人一样写到一半被打断, 处理眼前事, 然后在没有老师提示的情况下想起刚才没写完, 回读、修错、最后只提交一次?</p>
+  <p class="lead"><strong>它不是只输出一句答案, 而是能展示一个连续过程: 写到一半被打断, 处理眼前事, 想起没写完, 回读修错, 最后只提交一次。</strong></p>
+  <div class="tagline"><span>teacher-off</span><span>不注意稳定</span><span>短期记忆回想</span><span>回读修错</span><span>提交清空</span><span>cognition_feedback = none</span></div>
+</header>
+<main>
+  <section class="panel">
+    <h2>最短结论</h2>
+    <p>P1-L-12/13 已经证明受控场景中的打断恢复、不注意稳定、teacher-off 回读修订和提交清空语义。</p>
+    <div class="metric">
+      <div><div class="label">最终 bot 内部提交</div><div class="value">黄色香蕉在右边</div></div>
+      <div><div class="label">P1-L-12 commit tick</div><div class="value">[45]</div></div>
+      <div><div class="label">P1-L-13 commit tick</div><div class="value">[54]</div></div>
+      <div><div class="label">熟悉背景抢注意</div><div class="value">[]</div></div>
+    </div>
+    <ul><li>P1-L-12 final_commit=黄色香蕉在右边 tick=[45]</li><li>P1-L-13 final_commit=黄色香蕉在右边 tick=[54]</li><li>P1-L-13 familiar_capture=[] interrupt=[6..33]</li><li>P1-L-13 recall=[35..54] premature=[]</li></ul>
+  </section>
+  <section class="panel">
+    <h2>它究竟证明了哪些拟人细节?</h2>
+    <div class="grid"><article class='card'><div class='kicker'>P1-L-12</div><h3>1. 写到一半被打断, 安静后能想回来</h3><p>AP 先写主线草稿, 随后被突发警示输入拉走注意力。突发事件过去后, 它没有靠隐藏任务队列强制继续, 而是通过短期记忆里的未完成痕迹无参回想, 回到原来的草稿。</p><p><strong>哲学含义</strong>: 未完成想法是会衰减、会疲劳、会被状态场竞争影响的软偏置, 不是外部调度器。</p><p class='evidence'>P1-L-12 打断注意 tick [3..25]; 回想 tick [26..45]; 恢复写作 tick [38, 41, 42, 43]。</p><a href='../p1l12_interruption_recall_teacher_off/APV21_P1L12_interruption_recall_teacher_off.html'>打开源实验</a></article><article class='card'><div class='kicker'>P1-L-13</div><h3>2. 熟悉背景看得到, 但不抢注意</h3><p>P1-L-13 在主线任务旁边加入熟悉背景输入。背景仍然进入状态场, 但因为认知压接近零, 没有把注意力抢走; 突发警示出现时, 注意力才明显转向眼前事件。</p><p><strong>哲学含义</strong>: 这符合不注意图景: 不是屏蔽外界输入, 而是让熟悉、可预期、低压输入在竞争里自然变弱。</p><p class='evidence'>熟悉背景 tick [3, 4, 5, 34]; 背景抢注意 tick []; 突发注意 tick [6..33]。</p><a href='../p1l13_multitask_inattention_stability/APV21_p1l13_multitask_inattention_stability.html'>打开源实验</a></article><article class='card'><div class='kicker'>P1-L-12 / P1-L-13</div><h3>3. teacher-off 阶段没有老师扶着走</h3><p>最终长 episode 中, 教师不再给行动参数、状态提示或反馈。AP 仍然完成回想、回读、局部修订和最终提交。</p><p><strong>哲学含义</strong>: 教育系统只负责前期塑形和审计, 关闭后不能变成替 AP 写答案的外置模块。</p><p class='evidence'>P1-L-12 action_bias=0, state_items=0, feedback=0; P1-L-13 action_bias=0, state_items=0, feedback=0; 两者最终提交均为 `黄色香蕉在右边`。</p><a href='../p1l13_multitask_inattention_stability/APV21_p1l13_multitask_inattention_stability.html'>打开源实验</a></article><article class='card'><div class='kicker'>P1-L-13</div><h3>4. 出现手滑后, 通过回读和局部替换修正</h3><p>实验里故意让一次文本插入行动发生参数噪声, 类似人写字时手滑。AP 回读当前文本框后, 让现实文本和预测文本之间的冲突进入状态场, 再触发局部替换。</p><p><strong>哲学含义</strong>: 修错不是按目标答案硬替换, 而是让查看文本、违和感、虚实冲突、行动后果学习共同参与召回。</p><p class='evidence'>P1-L-13 操作顺序包含 reread/replace; slip 记录 [{&#x27;schema_id&#x27;: &#x27;p1l10_motor_slip/v1&#x27;, &#x27;plan_index&#x27;: 3, &#x27;expected_token&#x27;: &#x27;蕉&#x27;, &#x27;actual_token&#x27;: &#x27;球&#x27;}]; reread_before_repair=True。</p><a href='../p1l13_multitask_inattention_stability/APV21_p1l13_multitask_inattention_stability.html'>打开源实验</a></article><article class='card'><div class='kicker'>Text action / P1-L-12 / P1-L-13</div><h3>5. 提交后文本框清空, 已发送内容进短期记忆</h3><p>同一草稿不能每个 tick 重复提交。现在 commit 的行动后果会把可见输入框清空, 同时把已发送文本作为 sent memory 进入短期记忆。</p><p><strong>哲学含义</strong>: 这不是硬 veto 提交行动, 而是行动后果改变了外界可见状态; 后续 tick 面对的是空文本框。</p><p class='evidence'>P1-L-12 commit tick [45], visible_text_after=``; P1-L-13 commit tick [54], clear_after_commit=True。</p><a href='../p1l13_multitask_inattention_stability/APV21_p1l13_multitask_inattention_stability.html'>打开源实验</a></article><article class='card'><div class='kicker'>P1-L-12 / P1-L-13 audit</div><h3>6. 审计阻止“先错发再重写”的假通过</h3><p>如果 AP 先提交半截草稿, 清空后又重写正确答案, 现在会被判失败。通过条件要求只有最终闭合时提交一次。</p><p><strong>哲学含义</strong>: 这保证展示的不是工程漏洞, 而是连续认知、回想、修订、闭合这条链真正成立。</p><p class='evidence'>P1-L-12 premature_commit_ticks=[]; P1-L-13 premature_commit_ticks=[]。</p><a href='../p1l13_multitask_inattention_stability/APV21_p1l13_multitask_inattention_stability.html'>打开源实验</a></article></div>
+  </section>
+  <section class="panel">
+    <h2>给小白看的过程拆解</h2>
+    <table><thead><tr><th>步骤</th><th>发生了什么</th><th>证据 trace</th></tr></thead><tbody><tr><td>输入</td><td>主线任务是看图/听短语后写一句描述: 黄色香蕉在右边。</td><td><code>视觉对象、音频短语、草稿文本、行动反馈都作为状态场材料进入 AP。</code></td></tr><tr><td>熟悉背景</td><td>背景出现但很熟悉, 所以日常稳定情绪下不该抢注意。</td><td><code>P1-L-13 familiar_background_ticks=[3, 4, 5, 34], capture=[]</code></td></tr><tr><td>突发打断</td><td>突发警示制造高认知压, 让注意力从草稿切到眼前事件。</td><td><code>P1-L-12 interrupt=[3..25]; P1-L-13 interrupt=[6..33]</code></td></tr><tr><td>无参回想</td><td>事件安静后, AP 通过短期记忆中未完成痕迹回想刚刚没写完的内容。</td><td><code>P1-L-13 recall=[35..54], main_recall=[35..54]</code></td></tr><tr><td>回读修订</td><td>看到自己写过的文本后, 如果现实文本和预测场不一致, 更容易触发局部替换。</td><td><code>operation_order=[&#x27;insert&#x27;, &#x27;insert&#x27;, &#x27;insert&#x27;, &#x27;insert&#x27;, &#x27;reread&#x27;, &#x27;replace&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;reread&#x27;, &#x27;insert&#x27;, &#x27;insert&#x27;, &#x27;insert&#x27;, &#x27;reread&#x27;, &#x27;commit&#x27;]</code></td></tr><tr><td>闭合提交</td><td>只有在草稿读起来足够闭合时提交; 提交后文本框清空, 已发送内容进入短期记忆。</td><td><code>commit=[{&#x27;local_tick&#x27;: 54, &#x27;phase&#x27;: &#x27;resume_write&#x27;, &#x27;token&#x27;: &#x27;黄色香蕉在右边&#x27;, &#x27;visible_text_before&#x27;: &#x27;黄色香蕉在右边&#x27;, &#x27;visible_text_after&#x27;: &#x27;&#x27;, &#x27;clear_after_commit&#x27;: True, &#x27;notes&#x27;: [&#x27;direct_text_commit_action&#x27;, &#x27;commit_is_internal_buffer_trace_only&#x27;, &#x27;commit_clears_visible_text_buffer&#x27;]}]</code></td></tr></tbody></table>
+  </section>
+  <section class="panel">
+    <h2>摘要图对比</h2>
+    <div class="shots">
+      <a href="../p1l12_interruption_recall_teacher_off/APV21_P1L12_interruption_recall_teacher_off.html"><img src="../p1l12_interruption_recall_teacher_off/APV21_P1L12_summary.png" alt="P1-L-12 summary"></a>
+      <a href="../p1l13_multitask_inattention_stability/APV21_p1l13_multitask_inattention_stability.html"><img src="../p1l13_multitask_inattention_stability/APV21_P1L13_summary.png" alt="P1-L-13 summary"></a>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>和 Transformer / 普通 LLM 的区别</h2>
+    <table><thead><tr><th>维度</th><th>Transformer / LLM</th><th>APV2.1</th></tr></thead><tbody><tr><td>时间形态</td><td>通常是一次 prompt 到一次 response, 连续性多由外部 agent 框架维护。</td><td>AP 以 tick 运行, 每个 tick 都能保留状态、行动反馈、短期记忆和注意变化。</td></tr><tr><td>行动后果</td><td>工具调用结果通常作为下一轮文本上下文出现。</td><td>行动后果直接改变可见状态并回到状态场, 例如 commit 后文本框清空。</td></tr><tr><td>不注意</td><td>主要依赖提示词里写明哪些信息重要。</td><td>熟悉输入、惊、违和、短期疲劳、未完成痕迹都能作为状态竞争的一部分。</td></tr><tr><td>审计方式</td><td>通常只能看输入输出和少量日志。</td><td>可以导出 tick、状态场、行动候选、文本事件、commit 事件和 premature audit。</td></tr><tr><td>关系</td><td>非常适合做语言教师、审计员、解释器。</td><td>适合做持续认知和行动反馈底座; LLM 可以辅助教学, 但不应替 AP 主链代写。</td></tr></tbody></table>
+  </section>
+  <section class="two">
+    <section class="panel yes"><h2>能证明什么</h2><ul><li>当前原型已经能在受控场景中展示: 写作主线被打断后, 在 teacher-off 阶段通过短期记忆回想继续。</li><li>熟悉背景输入不是被屏蔽, 而是进入状态场后因为低认知压没有抢注意; 大违和/惊输入会赢得注意竞争。</li><li>回读、手滑、局部修订、提交清空这些行动后果能够形成可审计的连续闭环。</li><li>提交清空语义更接近真实文本框: 已发送内容进入短期记忆, 不再躺在输入框里导致重复发送。</li><li>P1-L-12/13 的最终阶段没有教师 action_bias/state_items/feedback, 说明展示不是老师实时代写。</li></ul></section>
+    <section class="panel no"><h2>还不能证明什么</h2><ul><li>这还不是开放世界桌宠或真实微信/桌面控制能力, 当前仍是受控实验。</li><li>commit 是内部草稿闭合 trace, 不是现实网络发送。</li><li>当前修订机会仍有受控 C* 代理成分, 后续需要更长、更开放的数据来验证泛化稳定性。</li><li>这不能宣称 AP 已经超过 Transformer; 更严谨的说法是两条路线不同, AP 强在持续状态/行动/反馈白箱闭环。</li><li>这也不能证明所有错法都会自动修好; 后续还要测多未完成任务、多次打断和更长 teacher-off 保持。</li></ul></section>
+  </section>
+  <section class="panel"><h2>下一步建议</h2><div class="grid"><article class='mini'><h3>P1-L-14: 更长多任务交错与多个未完成想法</h3><p>P1-L-13 证明一次主线被打断后能恢复; 下一步应测多个主线、多次突发、多次熟悉背景, 看 AP 是否能在更真实的几十秒流程中稳定切换。</p><p class='evidence'>teacher-off 下没有隐藏队列, 能按状态场和短期记忆软偏置恢复合适主线, 仍只在真正闭合时提交。</p></article><article class='mini'><h3>P1-L-15: 多种错法的开放草稿修订长测</h3><p>当前主要证明了局部替换型手滑。还应覆盖少字、多字、顺序错、语义近似但不够好、多处冲突。</p><p class='evidence'>修订行为来自回读后的虚实冲突/违和感/行动后果召回, 而不是每种错法各写一个 if-else。</p></article><article class='mini'><h3>P1-M-0: 桌宠软沙箱前置设计</h3><p>等受控实验更稳后, 可以规划截图视觉、麦克风/扬声器听觉、键鼠软沙箱和 LLM 教师接入。</p><p class='evidence'>先定义安全边界和观测接口, 不急着让 AP 控制真实应用。</p></article></div></section>
+  <section class="two">
+    <section class="panel"><h2>源证据入口</h2><ul><li><a href='../p1l12_interruption_recall_teacher_off/APV21_P1L12_interruption_recall_teacher_off.html'>p1l12_html</a></li><li><a href='../p1l12_interruption_recall_teacher_off/APV21_P1L12_interruption_recall_teacher_off.md'>p1l12_markdown</a></li><li><a href='../p1l12_interruption_recall_teacher_off/APV21_P1L12_summary.png'>p1l12_summary_png</a></li><li><a href='../p1l13_multitask_inattention_stability/APV21_p1l13_multitask_inattention_stability.html'>p1l13_html</a></li><li><a href='../p1l13_multitask_inattention_stability/APV21_p1l13_multitask_inattention_stability.md'>p1l13_markdown</a></li><li><a href='../p1l13_multitask_inattention_stability/APV21_P1L13_summary.png'>p1l13_summary_png</a></li></ul></section>
+    <section class="panel"><h2>Public-5 自检项</h2><ul><li><code>source_p1l12_passed</code><b class="pass">PASS</b></li><li><code>source_p1l13_passed</code><b class="pass">PASS</b></li><li><code>all_sources_read_only</code><b class="pass">PASS</b></li><li><code>p1l12_teacher_off_no_teacher_signal</code><b class="pass">PASS</b></li><li><code>p1l13_teacher_off_no_teacher_signal</code><b class="pass">PASS</b></li><li><code>p1l13_familiar_background_does_not_capture_attention</code><b class="pass">PASS</b></li><li><code>p1l13_interrupt_then_recall</code><b class="pass">PASS</b></li><li><code>p1l12_no_premature_commit</code><b class="pass">PASS</b></li><li><code>p1l13_no_premature_commit</code><b class="pass">PASS</b></li><li><code>p1l12_commit_clears_textbox</code><b class="pass">PASS</b></li><li><code>p1l13_commit_clears_textbox</code><b class="pass">PASS</b></li><li><code>has_beginner_flow</code><b class="pass">PASS</b></li><li><code>has_claim_cards</code><b class="pass">PASS</b></li><li><code>has_transformer_comparison</code><b class="pass">PASS</b></li><li><code>has_next_steps</code><b class="pass">PASS</b></li></ul></section>
+  </section>
+</main>
+</body>
+</html>
